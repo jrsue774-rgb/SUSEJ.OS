@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.8] - 2026-11-24
+
+- ISO reconstruida con los cambios de Etapa 3 (`pkexec bash /home/carmen/Projects/susej/scripts/build.sh perfil-wayland`, `build_exit=0`). Resultado: `out/susej-2026.11.24-DIAGFIX2-x86_64.iso` — 3.181.559.808 bytes (~3,0 GB), etiqueta `SUSEJ_202611`, SHA-256 `3256166e051dbf084e95e5cc263766aa30d1496818538c99a94488d84708b52f`. Espacio libre: 73 G.
+- Verificado sin montar: `Tok.qml` con `accentRaw: "#a855f7"` y `shell.qml` con `text: "SUSEJ OS"`, hashes idénticos vendor↔ISO. Sin errores de paquetes (14 `mkinitcpio` warnings de firmware, normales).
+- Limpieza autorizada: borrada la ISO previa `out/susej-2026.11.23-diag-x86_64.iso`; en `out/` queda una sola ISO.
+
 ## [0.3.7] - 2026-11-24
 
 - Etapa 3: identidad visual violeta/púrpura. `Tok.qml`: `accentRaw` de `#63c7dd` (cian) a `#a855f7` (violet); todo el ramp — `accent`, `bg`, `surface`, `raised`, `ink`, `rule`, `glassFill` — se deriva del nuevo hue, sin tocar semántica `ok`/`warn`/`crit`. `shell.qml`: agregado `Text` "SUSEJ OS" (`lid: lgSusej`) al cluster izquierdo de la barra, color `Tok.accent` (neón púrpura), `Tok.sans`, peso DemiBold. Sincronizado a `airootfs/root/.config/quickshell/sea-shell/` (329 archivos, hashes idénticos vendor↔airootfs). Glass ya estaba en `frosted` (alpha 0.78) y se mantiene. Sin reconstruir ISO.
