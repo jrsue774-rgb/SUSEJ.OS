@@ -195,3 +195,12 @@ gtk3
 # Terminal y notificaciones (Wofi/Hyprlock/Hyprpaper ya sustituyeron a rofi/swaylock/swaybg)
 kitty
 mako
+
+# SUSEJ OS — Sea Shell UI (Etapa 2)
+quickshell
+matugen
+ttf-material-symbols-variable
+ttf-nerd-fonts-symbols
+grim
+slurp
+cava

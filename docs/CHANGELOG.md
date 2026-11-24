@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.4] - 2026-11-24
+
+- Etapa 2 aplicada: `packages.x86_64` incorpora `quickshell`, `matugen`, `ttf-material-symbols-variable`, `ttf-nerd-fonts-symbols`, `grim`, `slurp` y `cava` (los 7 verificados en `extra`; **sin** `swww` ni `python-syncedlyrics`). La UI quedó en `airootfs/root/.config/quickshell/sea-shell/` (329 archivos, planos, con scripts `.sh`/`.py` ejecutables); `profiledef.sh` **sin cambios** porque `mkarchiso` ya copia `airootfs/`.
+- `hyprland.lua`: arranca `qs -c sea-shell &`; Waybar y Mako **comentados** (no borrados) con nota de reactivación; hyprpaper se mantiene; atajos: `Super+D/A/N/W/M/V/Escape`, `Super+Shift+S/W` y `Super+Shift+D` (Wofi). Emergencia `Super+Shift+B` lanza Waybar. `Super+Q` y `Super+Return` intactos.
+- `wallpaper next`: `sea-wallpaper-cycle.sh` → `sea-wallpaper-set.sh` → `sea-wallpaper-apply.sh`. Prefiere `swww`/`awww`, pero **no están incluidos**; con hyprpaper instalado usa la rama de fallback (`hyprctl hyprpaper preload/wallpaper`), así que funciona. Sin dependencia AUR nueva.
+- Verificado: no hay colisiones de nombres al aplanar `ui/`+`assets/`+`scripts/`; los QML no referencian rutas `assets/` (solo un comentario), y resuelven los scripts con `Qt.resolvedUrl("...")` desde la raíz plana.
+- **Nota de respaldo (NO aplicado):** si la shell sale negra o lenta en la VM, probar `env QT_QUICK_BACKEND=software qs -c sea-shell`.
+- Sin reconstruir ISO.
+
+## [0.3.3] - 2026-11-24
+
+- Commit inicial `0d8267c` «SUSEJ base antes de Sea Shell» y rama nueva `sea-shell-ui`. Identidad git local configurada como `SUSEJ <susej@localhost>`.
+- Etapa 1: creado `vendor/sea-shell/` con la UI de Sea Shell sin cambios de diseño: `ui/` (165 archivos: 157 QML, 6 SVG, 2 JS), `assets/` (74) y `scripts/` (88 referenciados por la UI, auditados; 29 mencionan `rm`/`sudo`/`pacman` sobre todo para limpieza de PID/temp o mensajes, **ninguno ejecutado**). Incluidos `LICENSE` (MIT, MiyukiVigil) y `README.md` con el crédito «Interfaz basada en Sea Shell de MiyukiVigil» y su enlace. No se copió la lista B (atajos, `hypr/`, `kitty/`, `starship/`, `fontconfig/`, `fastfetch/`, `native/`, `legacy/`, instaladores).
+- Verificado por SHA-256 que `.zprofile`, ambos `hyprland.lua`, Waybar, `packages.x86_64`, `profiledef.sh`, `build.sh`, `dev-setup.sh` y `personaliza.py` no cambiaron. Sin tocar la ISO ni reconstruir.
+
 ## [0.3.2] - 2026-11-24
 
 - Revertido todo el trabajo de Sea Shell (fases 1-3): eliminados `vendor/sea-shell/`, la UI copiada al perfil, `appearance.json`, `susej-seashell.service`, su symlink y los 4 paquetes añadidos. `packages.x86_64` vuelve a su estado anterior (verificado por SHA-256). Sin reconstruir ISO; FIXED5 y `SUSEJ-Wayland-Test` intactos.
