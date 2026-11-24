@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.9] - 2026-11-24
+
+- Ajuste de escala para laptops 1080p: `shell.qml` `cfgScale` de `0` (auto/1×) a `0.8` (80%). En pantallas 1920×1080 la UI se veía muy grande al 1×; ahora por defecto se reduce un 20 %. El usuario puede sobrescribirlo en `~/.config/sea-shell/appearance.json` con `"scale": <valor>`. Sincronizado a `airootfs/root/.config/quickshell/sea-shell/shell.qml` (hashes idénticos vendor↔airootfs). Sin reconstruir ISO.
+
 ## [0.3.8] - 2026-11-24
 
 - ISO reconstruida con los cambios de Etapa 3 (`pkexec bash /home/carmen/Projects/susej/scripts/build.sh perfil-wayland`, `build_exit=0`). Resultado: `out/susej-2026.11.24-DIAGFIX2-x86_64.iso` — 3.181.559.808 bytes (~3,0 GB), etiqueta `SUSEJ_202611`, SHA-256 `3256166e051dbf084e95e5cc263766aa30d1496818538c99a94488d84708b52f`. Espacio libre: 73 G.

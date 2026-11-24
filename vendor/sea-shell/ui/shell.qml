@@ -1673,7 +1673,7 @@ ShellRoot {
     // any positive value is a manual multiplier applied to every surface. Set in appearance.json
     // ("scale") and via Settings → Appearance. Applied as a Scale transform, so it needs no
     // per-widget edits and never shrinks below the native 1080p-tuned design.
-    property real cfgScale: 0
+    property real cfgScale: 0.8     // SUSEJ: laptops 1080p ven la UI muy grande al 1×; 0.8 la reduzca
     // effective scale for a given screen. Auto keeps ≤1440p untouched (the native design already
     // fits there) and grows past it, capped at 2.5× so an 8K panel doesn't become comical.
     // per-monitor overrides — { "eDP-1": { bar: true, scale: 0 }, ... }; scale 0 = inherit
