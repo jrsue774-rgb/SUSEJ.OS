@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.7] - 2026-11-24
+
+- Etapa 3: identidad visual violeta/púrpura. `Tok.qml`: `accentRaw` de `#63c7dd` (cian) a `#a855f7` (violet); todo el ramp — `accent`, `bg`, `surface`, `raised`, `ink`, `rule`, `glassFill` — se deriva del nuevo hue, sin tocar semántica `ok`/`warn`/`crit`. `shell.qml`: agregado `Text` "SUSEJ OS" (`lid: lgSusej`) al cluster izquierdo de la barra, color `Tok.accent` (neón púrpura), `Tok.sans`, peso DemiBold. Sincronizado a `airootfs/root/.config/quickshell/sea-shell/` (329 archivos, hashes idénticos vendor↔airootfs). Glass ya estaba en `frosted` (alpha 0.78) y se mantiene. Sin reconstruir ISO.
+
 ## [0.3.6] - 2026-11-24
 
 - Corregido el fallo real del DIAGFIX: `hyprland.lua` tenía `kms_swrast` en las 3 copias (`configs/`, `airootfs/root`, `airootfs/etc/skel`); ahora `llvmpipe` en todas. `.zprofile` usa `llvmpipe` de forma coherente y `/usr/bin/Hyprland --i-am-really-stupid`. Config validada con `hyprland --verify-config` → `config ok`.

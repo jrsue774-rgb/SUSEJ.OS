@@ -24,7 +24,7 @@ Singleton {
     id: tok
 
     // ---------------- raw config ----------------
-    property string accentRaw: "#63c7dd"
+    property string accentRaw: "#a855f7"
     property bool   light: false
     readonly property bool _hasInterVariable: Qt.fontFamilies().indexOf("Inter Variable") >= 0
     function resolveFont(name) {

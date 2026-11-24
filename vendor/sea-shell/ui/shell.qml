@@ -5943,6 +5943,13 @@ ShellRoot {
                         }
                     }
                     }
+                    Text { id: susejMark
+                        property string lid: "lgSusej"; x: leftGroup.xFor(lid); anchors.verticalCenter: parent.verticalCenter
+                        text: "SUSEJ OS"
+                        color: Tok.accent
+                        font.pixelSize: 12; font.family: Tok.sans; font.weight: Font.DemiBold
+                        Behavior on color { ColorAnimation { duration: Tok.mFast } }
+                    }
                     Grid { property string lid: "lgWork"; x: leftGroup.xFor(lid); anchors.verticalCenter: parent.verticalCenter
                         // A menu bar is long, and the left cluster is the only place it can go
                         // without running into the media pill. So the workspaces stand down for
