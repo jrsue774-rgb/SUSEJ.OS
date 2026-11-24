@@ -2,7 +2,7 @@
 -- VMware SVGA sin 3D: Hyprland necesita kms_swrast para inicializar EGL.
 -- Kitty hereda ese override y hace segfault en dri2_query_image,
 -- así que se lanza con llvmpipe.
-hl.env("MESA_LOADER_DRIVER_OVERRIDE", "kms_swrast")
+hl.env("MESA_LOADER_DRIVER_OVERRIDE", "llvmpipe")
 
 local terminal = "env MESA_LOADER_DRIVER_OVERRIDE=llvmpipe kitty"
 local launcher = "wofi --show drun"

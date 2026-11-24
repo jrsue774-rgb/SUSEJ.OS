@@ -36,8 +36,8 @@ distro/
 └── docs/
 
 ## Fase actual
-Fase 7 terminada (2026-11-22): ISO Wayland `out/susej-2026.11.22-x86_64.iso` construida con zstd y verificada (SHA-256 en `docs/CHANGELOG.md`).
-Siguiente: prueba en VM con entrada «SUSEJ (VirtualBox)», luego Fase 5 (`dev-setup.sh` perfil `wm`) y Fase 6.
+ISO actual (2026-11-24): `out/susej-2026.11.24-DIAGFIX2-x86_64.iso`, construida desde la fuente corregida (llvmpipe + Sea Shell). SHA-256 en `docs/CHANGELOG.md` §0.3.6.
+Verificada en `SUSEJ-Wayland-Test` (2026-11-24): arranca con «SUSEJ (VirtualBox)» + `noapic`, aparece el asistente de Sea Shell «A desktop for Hyprland» y, al cerrarlo con Esc, el escritorio con barra, batería y apagado. Siguiente: Etapa 3 (identidad visual violeta/púrpura), solo tras commit de este estado.
 
 ## Hecho
 - Fase 1 completada (2026-11-21): auditoría de solo lectura. ISO Wayland verificada

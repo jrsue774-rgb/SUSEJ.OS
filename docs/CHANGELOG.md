@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.6] - 2026-11-24
+
+- Corregido el fallo real del DIAGFIX: `hyprland.lua` tenía `kms_swrast` en las 3 copias (`configs/`, `airootfs/root`, `airootfs/etc/skel`); ahora `llvmpipe` en todas. `.zprofile` usa `llvmpipe` de forma coherente y `/usr/bin/Hyprland --i-am-really-stupid`. Config validada con `hyprland --verify-config` → `config ok`.
+- Causa de la lentitud de la build detectada y corregida: quedó un `proc` montado en `work/x86_64/airootfs/proc` de una sesión anterior; `mksquashfs` recorría `/proc` del host (3% en 20 min). Build abortada con `SIGTERM`, `proc` desmontado con `pkexec`, `work/` borrado y reconstruido limpio.
+- ISO final: `out/susej-2026.11.24-DIAGFIX2-x86_64.iso` — 3.181.559.808 bytes (~3,0 GB), `build_exit=0`, etiqueta `SUSEJ_202611`, publicador `SUSEJ OS`, app `SUSEJ OS LIVE/RESCUE DVD`, SHA-256 `3256166e051dbf084e95e5cc263766aa30d1496818538c99a94488d84708b52f`.
+- Verificación sin montar: `xorriso -extract /susej/x86_64/airootfs.sfs` + `unsquashfs -cat/-ll` → `.zprofile` con `llvmpipe` y `--i-am-really-stupid`, `hyprland.lua` con MD5 `4944b54f…` idéntico a `configs/wayland/hypr/hyprland.lua`, `usr/bin/qs` presente y `root/.config/quickshell/sea-shell/` con **329 archivos + 2 subdirectorios** (`input-prompts/`, `sounds/`): **331 entradas hijas / 332 contando la carpeta raíz**. Sin `proc` dentro del SFS.
+- Limpieza autorizada: borrados `out/susej-2026.11.23-diag-x86_64.iso` (la que fallaba), `work/` y el directorio temporal de verificación. En `out/` queda **una sola ISO**. Espacio libre: 74 G.
+- Pendiente: arrancar esta ISO en `SUSEJ-Wayland-Test` con entrada «SUSEJ OS Live (x86_64, BIOS)» y `noapic`; **no afirmar que el escritorio funciona hasta probarlo en la VM**.
+
 ## [0.3.5] - 2026-11-24
 
 - ISO reconstruida con `pkexec bash /home/carmen/Projects/susej/scripts/build.sh perfil-wayland` (`build_exit=0`). Primer intento abortado por el timeout del harness (`SIGPIPE` al cerrar `tee`), relanzado con salida directa a `/tmp/opencode/build-iso2.log` y prompts respondidos con el valor por defecto. **No había ISO previa en el repo**, así que no hubo nada que renombrar ni borrar.

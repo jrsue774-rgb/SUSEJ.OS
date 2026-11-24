@@ -5,7 +5,7 @@ iso_name="susej"
 iso_label="SUSEJ_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
 iso_publisher="SUSEJ OS"
 iso_application="SUSEJ OS Live/Rescue DVD"
-iso_version="2026.11.23-diag"
+iso_version="2026.11.24-DIAGFIX2"
 install_dir="susej"
 bootmodes=('bios.syslinux'
            'uefi.systemd-boot')
