@@ -1,0 +1,89 @@
+# Changelog
+
+## [0.3.2] - 2026-11-24
+
+- Revertido todo el trabajo de Sea Shell (fases 1-3): eliminados `vendor/sea-shell/`, la UI copiada al perfil, `appearance.json`, `susej-seashell.service`, su symlink y los 4 paquetes añadidos. `packages.x86_64` vuelve a su estado anterior (verificado por SHA-256). Sin reconstruir ISO; FIXED5 y `SUSEJ-Wayland-Test` intactos.
+
+## [0.2.9] - 2026-11-24
+
+- Eliminado, con confirmación explícita, el respaldo `out.root-20261122/susej-2026.11.19-x86_64.iso.respaldo-20261121` (1,6 G); la carpeta queda vacía y se conserva. Espacio libre total en la VM `arch`: 85 G. FIXED5, la VM `SUSEJ-Wayland-Test`, `.zprofile`, `configs/wayland/` y el resto de rutas protegidas siguen intactos. Los VDI en Windows los gestiona el usuario.
+
+## [0.2.8] - 2026-11-24
+
+- Limpieza de la VM `arch` (uso exclusivo: construir/personalizar SUSEJ OS). Borrados `scripts/__pycache__`, los 4 logs `docs/build-*.log`, `logs/dev-setup.log`, `docs/backups/`, `profiles/perfil-x11/`, `configs/x11/`, las carpetas vacías `airootfs/`, `tests/` y `assets/icons/`, y las cachés de `~/.cache` (~825 MB), excepto `opencode` por estar en uso. No se borraron `.npm`, `.cache/pip`, `draw.io-updater` ni `bluestacks-services-updater`: no existen. `/tmp` intacto por sockets activos.
+- Intactos: ISO FIXED5, VM `SUSEJ-Wayland-Test`, `/root/.zprofile`, `configs/wayland/`, `profiles/perfil-wayland/`, `scripts/`, `assets/`, `docs/`, `.git/`, `/opt/brave-bin`, `/media/susej_compartido` y el respaldo del ISO del 19. Sin cambios de configuración ni reinicios.
+
+## [0.2.7] - 2026-11-24
+
+- ISO de diagnóstico `out/susej-2026.11.23-diag-x86_64.iso` (SHA-256 `36b5600fdd1f020cdad290d252899baeb537aed3c575d0c644e485afeb1db848`), entregada a la compartida con hash idéntico. Añade `susej-diag.service` que monta vboxsf y escribe `/media/susej_compartido/susej-diag.txt` con `/proc/cmdline`, `.zprofile`, `/tmp/hyprland.log` y warnings del journal 15 s después del arranque. `.zprofile` usa `tee` para guardar la salida de Hyprland. Work anterior renombrado a `work.pre-diag-20261123`.
+
+## [0.2.6] - 2026-11-23
+
+- Arreglo del arranque de Hyprland: las variables de renderizado se movieron de `hyprland.lua` a `root/.zprofile`, antes de lanzar `/usr/bin/Hyprland`: `XDG_RUNTIME_DIR`, `MESA_LOADER_DRIVER_OVERRIDE=kms_swrast`, `LIBGL_ALWAYS_SOFTWARE=1`, `WLR_RENDERER_ALLOW_SOFTWARE=1`, `WLR_NO_HARDWARE_CURSORS=1`. Se quitaron bytes nulos del archivo.
+- Work anterior renombrado a `work.pre-zprofile-20261123` para evitar markers obsoletos. Reconstruida la ISO: `out/susej-2026.11.23-x86_64.iso`, SHA-256 `0564cb89c3279fb64cd9274aa0a9a851cd69ee3267e0ea7c685dba84be76bde9`. RC=0, log `docs/build-20261123.log`. ISO del 22 conservada.
+- Verificado dentro del squashfs que `.zprofile` contiene las variables nuevas. Avisos solo de firmware opcional de mkinitcpio.
+- ISO del 23 entregada a Windows en `/media/susej_compartido/susej-2026.11.23-x86_64.iso` con `cat` (vboxsf rechaza `cp`). Hash idéntico en origen y destino: `0564cb89…`. ISOs del 19 y 22 intactas.
+
+## [0.2.5] - 2026-11-23
+
+- Compartida `susej_compartido` montada en `/media/susej_compartido` por el usuario.
+- ISO nueva entregada a Windows: `/media/susej_compartido/susej-2026.11.22-x86_64.iso`, 3,0 G. `cp --no-clobber` falló en vboxsf (`Enlace cruzado entre dispositivos no permitido`, 626 M parciales); se completó con `cat`. SHA-256 idéntico en origen y destino: `ffa3828bdf4c7194f93b71fcd4d0237572b3240185805efc801432a2172041a4`. ISO vieja intacta.
+
+## [0.2.4] - 2026-11-22
+
+- **ISO Wayland terminada**: `out/susej-2026.11.22-x86_64.iso` (3.114.516.480 bytes). `file`: ISO 9660, DOS/MBR boot sector, etiqueta `SUSEJ_202611`, bootable. SHA-256 `ffa3828bdf4c7194f93b71fcd4d0237572b3240185805efc801432a2172041a4`.
+- Build con `zstd -Xcompression-level 3`, RC=0, log `docs/build-20261122-user.log`. `pkexec` falló por falta de agente polkit (RC=127); se construyó como usuario y los archivos dentro del squashfs quedan `root/root`.
+- Verificado dentro del ISO: `.zprofile`, `hyprland.lua`, entrada UEFI/BIOS «SUSEJ (VirtualBox)» con `noapic`, y `airootfs.sha512` coincide.
+- Avisos no críticos: caché pacman en `/tmp`, permisos de `dev/`, `.pacnew` de passwd/shadow/resolv.conf y firmware opcional de mkinitcpio. Sin errores `mkarchiso`.
+- Respaldos: ISO vieja en `out.root-20261122/`, work viejo en `work.root-20261122/`.
+
+## [0.2.3] - 2026-11-22
+
+- Creado `docs/CONTEXTO_IA.md`: documento autocontenido con objetivo, herramientas, entorno, decisiones, fases hechas, estado exacto del build, comandos y pendientes para que otra IA entre en contexto. `docs/HANDOFF.md` ahora apunta a él.
+- Auditoría completa de solo lectura: configs sincronizadas en `skel` y `root/.config`, Hyprland Lua válido, respaldos intactos. Corregido `AGENTS.md`, `PLAN.md` y `HANDOFF.md`: la build ya estaba autorizada y solo falta squashfs + ISO.
+- El usuario eligió **zstd**: `profiledef.sh` pasa a `('-comp' 'zstd' '-Xcompression-level' '3' '-b' '1M')`, validado con `mksquashfs -help-comp zstd`.
+- Build minimalista: eliminados `rofi`, `swaybg`, `swaylock` de `packages.x86_64` y sus configs activas junto con el `hyprland.conf` antiguo. Quedan en `docs/backups/wayland-configs-20261121/`.
+
+## [0.2.2] - 2026-11-21
+
+- Fase 0 verificada: la ISO Wayland arrancó en `SUSEJ-Wayland-Test` con `noapic`; sin él aparece el panic `IO-APIC + timer`. Llega a tty1 con login root automático y banner SUSEJ OS.
+- Anotado en `AGENTS.md`: **noapic necesario en VirtualBox**.
+- Auditoría de solo lectura: no hay `.zprofile`, `.bash_profile`, servicio de WM ni display manager en el perfil Wayland; por eso no inicia el escritorio solo. Sin cambios en configs ni en la ISO.
+- Actualizados `PLAN.md`, `DECISIONES.md` y `HANDOFF.md` con la spec WM (Hyprland, Wofi, Hyprpaper, Hyprlock, Hypridle, PipeWire/WirePlumber, Grim, Slurp, portales, apps y stack de desarrollo).
+- Confirmado en `mkarchiso 92-1`: existen `kernel_params_x86_64` y el marcador `%KERNEL_PARAMS%`; aun así, `noapic` **no** se puso global.
+- Creado `profiles/perfil-wayland/airootfs/root/.zprofile`: lanza Hyprland en tty1 sin `exec`, con `WLR_RENDERER_ALLOW_SOFTWARE=1` y `WLR_NO_HARDWARE_CURSORS=1`.
+- Creada la entrada UEFI «SUSEJ (VirtualBox)» con `noapic` (`efiboot/loader/entries/04-susej-virtualbox-linux.conf`) y equivalentes en Syslinux/GRUB. La entrada por defecto sigue sin `noapic`. Respaldos en `docs/backups/perfil-wayland-autostart-20261121/`.
+- Fase 3: verificados todos los paquetes de la spec con `pacman -Si` y ampliado `packages.x86_64` a 178 paquetes. `vscodium` y `opencli` no existen en repos oficiales: se usan `code` (VS Code OSS) y `opencode`. Sin reconstruir la ISO.
+- Fase 4: descubierto que Hyprland 0.57.2 lee `~/.config/hypr/hyprland.lua` (sintaxis Lua), no `hyprland.conf`. Creada config mínima en Lua con Super+Enter (Kitty) y Super+D (Wofi), autostart de Hyprpaper/Waybar/Mako/Hypridle; `hyprland --verify-config` devuelve `config ok`.
+- Creadas configs mínimas de Waybar, Kitty, Mako, Wofi, Hyprpaper, Hyprlock e Hypridle; sincronizadas entre `configs/wayland/` y el `skel` del perfil. `hyprland.conf`, `rofi/config.rasi` y `swaylock/config` se conservan sin borrar. Respaldos en `docs/backups/wayland-configs-20261121/`. ISO sin reconstruir.
+
+## [0.2.1] - 2026-11-19
+
+- Aplicado el menú de arranque «SUSEJ OS Live» a `perfil-x11` (7 archivos en `efiboot/`, `grub/` y `syslinux/`), copiando las versiones ya usadas en Wayland y conservando los identificadores internos `archlinux`.
+- Creados los respaldos de los originales en `docs/backups/perfil-x11-boot/`; verificados contra `/usr/share/archiso/configs/releng` y comparados con `perfil-wayland` (idénticos).
+- Actualizado `docs/HANDOFF.md` con el punto exacto de detención. La ISO X11 **no** se ha construido: requiere autorización y debe esperar a que termine la build Wayland.
+
+## [0.2.0] - 2026-11-19
+
+- Creada la identidad visual: monograma S prismático SVG/PNG, insignia, ASCII y fondo de bienvenida.
+- Actualizado `motd` en ambos perfiles con el eslogan.
+- Personalizados `profiledef.sh` de ambos perfiles con marca SUSEJ OS.
+- Registradas las decisiones de nombre, eslogan, paleta y logotipo.
+- Agregadas las listas de paquetes por edición.
+- Corregido el paquete `i3` a `i3-wm` tras verificar que en los repos actuales el WM se llama así.
+- Creadas las configuraciones del usuario live para ambas ediciones (Hyprland/Waybar/Rofi/Kitty/Mako/Swaylock e i3/Polybar/Picom/Alacritty/Feh).
+- Copiado el fondo de bienvenida a `usr/share/backgrounds` en ambos perfiles y verificados los paquetes con `pacman -Si`.
+- Creado `scripts/personaliza.py` con módulos `--wallpaper`, `--info` y `--gui`; probados `--info` y validación de errores. `--wallpaper` reporta correctamente la ausencia de `swaybg` en el equipo de desarrollo.
+- Creado `scripts/dev-setup.sh` con perfiles `web|editors|services|full`, selector `--wm hyprland|i3`, detección de Arch, logs y modo `--dry-run`. Probado con `bash -n` y simulaciones.
+- Creado `scripts/build.sh` para construir ISOs con `mkarchiso`. Validado con `bash -n` y rechazo de perfiles inválidos.
+- Verificado que el entorno de desarrollo ya es una invitada de VirtualBox sin VT-x; se descartó instalar VirtualBox dentro y se ajustó el plan para probar las ISOs en el anfitrión.
+- Preparación de la ISO Wayland: verificados espacio (87 GiB libres), RAM (4,5 GiB disponibles), perfil completo y todos sus paquetes en los repositorios; corregido `build.sh` para fijar el directorio de trabajo al proyecto; actualizado el menú de arranque a «SUSEJ OS Live» con respaldos en `docs/backups/perfil-wayland-boot/`.
+- **ISO Wayland construida y verificada**: `out/susej-2026.11.19-x86_64.iso` (1.629.126.656 bytes ≈ 1,6 GiB), ISO 9660 arrancable, etiqueta `SUSEJ_202611`, SHA-256 `8d74b9fc22a445b8a64a858a002a5e9031bae731b8e99a7f92549cc21832cebf`. No se construyó la edición X11; el usuario quiere probar Wayland primero.
+- Entrega de la ISO Wayland al anfitrión Windows completada: compartida `susej_compartido` montada en `/media/susej_compartido` y copia en `/media/susej_compartido/susej-2026.11.19-x86_64.iso` con `cp --no-clobber` (destino estaba vacío, nada sobrescrito). Verificado: 1.629.126.656 bytes y SHA-256 `8d74b9fc22a445b8a64a858a002a5e9031bae731b8e99a7f92549cc21832cebf` idénticos en original y copia. La ISO original permanece intacta en `out/`. Los nombres `susej-iso` y `SUSEJ-ISO` probados antes fallaron con `error -2` del anfitrión; el nombre correcto es `susej_compartido`.
+
+## [0.1.0] - 2026-11-18
+
+- Creada la estructura inicial del repositorio `susej`.
+- Inicializado el repositorio Git.
+- Copiado el perfil oficial `releng` a `profiles/perfil-wayland` y `profiles/perfil-x11`.
+- Creada la documentación inicial: README, AGENTS, PLAN, CHANGELOG y DECISIONES.
