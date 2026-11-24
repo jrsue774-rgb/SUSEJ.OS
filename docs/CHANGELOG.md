@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.5] - 2026-11-24
+
+- ISO reconstruida con `pkexec bash /home/carmen/Projects/susej/scripts/build.sh perfil-wayland` (`build_exit=0`). Primer intento abortado por el timeout del harness (`SIGPIPE` al cerrar `tee`), relanzado con salida directa a `/tmp/opencode/build-iso2.log` y prompts respondidos con el valor por defecto. **No había ISO previa en el repo**, así que no hubo nada que renombrar ni borrar.
+- Resultado: `out/susej-2026.11.23-diag-x86_64.iso` — 3.181.559.808 bytes (~3,0 GB). Espacio libre tras el build: 73 G.
+- Verificado sin montar (solo `xorriso -osirrox on -extract /susej/x86_64/airootfs.sfs` + `unsquashfs -l/-cat`): `usr/bin/qs`, `var/lib/pacman/local/quickshell-0.3.2-1`, `root/.config/quickshell/sea-shell/` con **329 archivos** (incluye `LICENSE`, `README.md`, `shell.qml` y `sea-wallpaper-cycle.sh`), y `root/.config/hypr/hyprland.lua` con el mismo SHA-256 que `configs/wayland/hypr/hyprland.lua` (`cc0f1dd8…`).
+- Warnings del log: 14 `==> WARNING: Possibly missing firmware` de `mkinitcpio` (comunes en initramfs) y 180 `up to date -- reinstalling` de pacman por reutilizar `work/`. **Sin errores de paquetes**.
+- Sincronizada la copia de `hyprland.lua` dentro de `airootfs` con la de `configs/` (hashes idénticos, `hyprland --verify-config` → `config ok`). Sigue sin aplicarse el respaldo `QT_QUICK_BACKEND=software`.
+
 ## [0.3.4] - 2026-11-24
 
 - Etapa 2 aplicada: `packages.x86_64` incorpora `quickshell`, `matugen`, `ttf-material-symbols-variable`, `ttf-nerd-fonts-symbols`, `grim`, `slurp` y `cava` (los 7 verificados en `extra`; **sin** `swww` ni `python-syncedlyrics`). La UI quedó en `airootfs/root/.config/quickshell/sea-shell/` (329 archivos, planos, con scripts `.sh`/`.py` ejecutables); `profiledef.sh` **sin cambios** porque `mkarchiso` ya copia `airootfs/`.
