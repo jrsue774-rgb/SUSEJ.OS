@@ -369,7 +369,7 @@ Scope {
                         }
                         IndText {
                             Layout.alignment: Qt.AlignHCenter
-                            text: "A desktop for Hyprland"; sz: 24; font.weight: Font.Bold; color: Tok.ink
+                            text: "Un escritorio para Hyprland"; sz: 24; font.weight: Font.Bold; color: Tok.ink
                         }
                         IndText {
                             Layout.fillWidth: true
@@ -379,9 +379,9 @@ Scope {
                             sz: Tok.tBody; color: Tok.ink2; lineHeight: 1.2
                             // Derived, not written out: the header beside it counts "01 / 5", and a
                             // hardcoded "Four screens" beside that reads as one of them being wrong.
-                            text: (root.steps - 1) + " short screens, about a minute. Everything you pick applies "
-                                + "straight away — you can watch the bar change behind this — and everything "
-                                + "here is in the control center afterwards if you change your mind."
+                            text: (root.steps - 1) + " pantallas cortas, aproximadamente un minuto. Todo lo que elijas se aplica "
+                                + "de inmediato — puedes ver la barra cambiar detrás de esto — y todo "
+                                + "aquí está en el centro de control después si cambias de opinión."
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -390,25 +390,25 @@ Scope {
                     ColumnLayout {
                         anchors.fill: parent; spacing: 12
                         visible: root.step === 1
-                        WSection { title: "Appearance" }
+                        WSection { title: "Apariencia" }
                         RowLayout {
                             spacing: 8
-                            WChip { label: "Dark";  on: root.curMode === "dark"
+                            WChip { label: "Oscuro";  on: root.curMode === "dark"
                                     onPicked: root.set("mode=dark") }
-                            WChip { label: "Light"; on: root.curMode === "light"
+                            WChip { label: "Claro"; on: root.curMode === "light"
                                     onPicked: root.set("mode=light") }
                             Item { Layout.fillWidth: true }
                         }
 
-                        WSection { title: "Accent colour" }
+                        WSection { title: "Color de acento" }
                         IndText {
                             sz: Tok.tDense; color: Tok.ink2; Layout.fillWidth: true
                             wrapMode: Text.WordWrap
-                            text: "Match colours pulls a palette out of your wallpaper and re-themes the shell, "
-                                + "kitty, starship and the window borders every time it changes."
+                            text: "Coincidir colores extrae una paleta de tu fondo de pantalla y re-tema la shell, "
+                                + "kitty, starship y los bordes de ventana cada vez que cambia."
                         }
                         WToggle {
-                            label: "Match colours from the wallpaper"
+                            label: "Coincidir colores del fondo de pantalla"
                             on: root.curMatugen
                             onToggled: {
                                 root.set("matugen=" + (root.curMatugen ? "false" : "true"));
@@ -449,15 +449,15 @@ Scope {
                     ColumnLayout {
                         anchors.fill: parent; spacing: 12
                         visible: root.step === 2
-                        WSection { title: "Wallpaper" }
+                        WSection { title: "Fondo de pantalla" }
                         IndText {
                             sz: Tok.tDense; color: Tok.ink2; Layout.fillWidth: true
                             wrapMode: Text.WordWrap
                             text: root.papers.length
-                                  ? (root.papers.length + " in " + root.curWpDir
-                                     + ". Super Shift W opens the picker, Super N cycles.")
-                                  : ("Nothing in " + root.curWpDir
-                                     + ". Point it somewhere else in Settings → Bar → Wallpaper.")
+                                  ? (root.papers.length + " en " + root.curWpDir
+                                     + ". Super+Shift+W abre el seleccionador, Super+N cambia.")
+                                  : ("Nada en " + root.curWpDir
+                                     + ". Apúntalo a otro lado en Ajustes → Barra → Fondo de pantalla.")
                         }
                         GridLayout {
                             Layout.fillWidth: true
@@ -500,29 +500,29 @@ Scope {
                     ColumnLayout {
                         anchors.fill: parent; spacing: 10
                         visible: root.step === 3
-                        WSection { title: "Bar shape" }
+                        WSection { title: "Forma de la barra" }
                         RowLayout {
                             spacing: 8
-                            WChip { label: "One bar"; on: root.curBarShape === "bar"
+                            WChip { label: "Una barra"; on: root.curBarShape === "bar"
                                     onPicked: root.set("barShape=bar") }
-                            WChip { label: "Pills";   on: root.curBarShape === "pills"
+                            WChip { label: "Píldoras";   on: root.curBarShape === "pills"
                                     onPicked: root.set("barShape=pills") }
                             Item { Layout.fillWidth: true }
                         }
 
-                        WSection { title: "Workspaces" }
+                        WSection { title: "Espacios de trabajo" }
                         RowLayout {
                             spacing: 8
-                            WChip { label: "Grow";    on: root.curWsStyle === "grow"
+                            WChip { label: "Crecer";    on: root.curWsStyle === "grow"
                                     onPicked: root.set("wsStyle=grow") }
-                            WChip { label: "Pills";   on: root.curWsStyle === "pill"
+                            WChip { label: "Píldoras";   on: root.curWsStyle === "pill"
                                     onPicked: root.set("wsStyle=pill") }
-                            WChip { label: "Circles"; on: root.curWsStyle === "circle"
+                            WChip { label: "Círculos"; on: root.curWsStyle === "circle"
                                     onPicked: root.set("wsStyle=circle") }
                             Item { Layout.fillWidth: true }
                         }
 
-                        WSection { title: "Numbering" }
+                        WSection { title: "Numeración" }
                         Flow {
                             Layout.fillWidth: true; spacing: 7
                             Repeater {
@@ -538,7 +538,7 @@ Scope {
                             }
                         }
 
-                        WSection { title: "Logo" }
+                        WSection { title: "Logotipo" }
                         Flow {
                             Layout.fillWidth: true; spacing: 7
                             Repeater {
@@ -578,35 +578,33 @@ Scope {
                     ColumnLayout {
                         anchors.fill: parent; spacing: 12
                         visible: root.step === 4
-                        WSection { title: "Menu bar" }
+                        WSection { title: "Barra de menú" }
                         IndText {
                             Layout.fillWidth: true; wrapMode: Text.WordWrap
                             sz: Tok.tDense; color: Tok.ink2
-                            text: "The bar can carry the focused window's own menus — file, edit, view — "
-                                + "instead of every window drawing its own. The workspace numbers step "
-                                + "aside while there is a menu to show and come straight back when there "
-                                + "isn't. Super M opens it from the keyboard; Super Shift M searches every "
-                                + "command in it."
+                            text: "La barra puede llevar los menús de la ventana enfocada — archivo, editar, ver — "
+                                + "en lugar de que cada ventana dibuje el suyo. Los números de espacio de trabajo "
+                                + "se apartan mientras hay un menú que mostrar y vuelven cuando no lo hay. "
+                                + "Super+M lo abre desde el teclado; Super+Shift+M busca todos los comandos en él."
                         }
                         WToggle {
-                            label: "Show the focused window's menus"
+                            label: "Mostrar menús de la ventana enfocada"
                             on: root.gmEnabled
                             onToggled: root.gmSet(!root.gmEnabled)
                         }
 
-                        WSection { title: "Apps"; visible: root.gmEnabled }
+                        WSection { title: "Aplicaciones"; visible: root.gmEnabled }
                         IndText {
                             visible: root.gmEnabled
                             Layout.fillWidth: true; wrapMode: Text.WordWrap
                             sz: Tok.tDense; color: Tok.ink2
                             text: root.gmApps.length === 0
-                                  ? "Looking at what is installed…"
+                                  ? "Viendo qué está instalado…"
                                   : (root.gmNeeds === 0
-                                     ? "Every app found here can already publish its menu. Qt and GTK apps need nothing at all."
-                                     : root.gmNeeds + " of " + root.gmApps.length + " apps need one small change first — "
-                                       + "Firefox two prefs, Electron apps a flag that runs them under XWayland so they can "
-                                       + "hand the menu over as data. Nothing else about them changes, and each one has to be "
-                                       + "restarted afterwards.")
+                                     ? "Todas las apps aquí ya pueden publicar su menú. Las apps Qt y GTK no necesitan nada."
+                                     : root.gmNeeds + " de " + root.gmApps.length + " apps necesitan un pequeño cambio primero — "
+                                       + "Firefox dos preferencias, las apps Electron una bandera que las ejecuta bajo XWayland para que puedan "
+                                       + "entregar el menú como datos. Nada más de ellas cambia, y cada una debe reiniciarse después.")
                         }
                         RowLayout {
                             visible: root.gmEnabled && root.gmNeeds > 0
@@ -616,8 +614,8 @@ Scope {
                                 enabled: !root.gmSetupBusy
                                 opacity: root.gmSetupBusy ? 0.6 : 1
                                 label: root.gmSetupBusy
-                                       ? "Setting up…"
-                                       : "Set up " + root.gmNeeds + " app" + (root.gmNeeds === 1 ? "" : "s")
+                                       ? "Configurando…"
+                                       : "Configurar " + root.gmNeeds + " app" + (root.gmNeeds === 1 ? "" : "s")
                                 onTapped: { root.gmSetupBusy = true; gmApply.running = true }
                             }
                             Item { Layout.fillWidth: true }
@@ -626,13 +624,13 @@ Scope {
                             visible: root.gmEnabled && root.gmSetupDone && root.gmNeeds === 0
                             Layout.fillWidth: true; wrapMode: Text.WordWrap
                             sz: Tok.tDense; color: Tok.ok
-                            text: "Done. Restart those apps and their menus turn up in the bar."
+                            text: "Listo. Reinicia esas apps y sus menús aparecen en la barra."
                         }
                         IndText {
                             visible: root.gmEnabled
                             Layout.fillWidth: true; wrapMode: Text.WordWrap
                             sz: Tok.tDense; color: Tok.ink2
-                            text: "App by app, and why each one is or is not ready, lives in Settings → Bar."
+                            text: "App por app, y por qué cada una está o no lista, vive en Ajustes → Barra."
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -641,14 +639,14 @@ Scope {
                     ColumnLayout {
                         anchors.fill: parent; spacing: 12
                         visible: root.step === 5
-                        WSection { title: "Which app opens what" }
+                        WSection { title: "Qué aplicación abre qué" }
                         IndText {
                             Layout.fillWidth: true; wrapMode: Text.WordWrap
                             sz: Tok.tDense; color: Tok.ink2
-                            text: "These are the machine's own associations — every application that asks "
-                                + "the system will follow them, not just this shell. The terminal is the "
-                                + "one exception: no standard covers it, so sea-shell keeps that answer "
-                                + "itself and uses it for “open in terminal”."
+                            text: "Estas son las asociaciones de la máquina — cada aplicación que pregunte "
+                                + "al sistema las seguirá, no solo esta shell. La terminal es la única "
+                                + "excepción: ningún estándar lo cubre, así que sea-shell guarda esa respuesta "
+                                + "misma y la usa para «abrir en terminal»."
                         }
 
                         Repeater {
@@ -671,7 +669,7 @@ Scope {
                                     Item { Layout.fillWidth: true }
                                     IndText {
                                         sz: Tok.tDense; color: Tok.ink2
-                                        text: root.defBusy === wRole.modelData ? "Setting…" : ""
+                                        text: root.defBusy === wRole.modelData ? "Configurando…" : ""
                                     }
                                 }
 
@@ -721,8 +719,8 @@ Scope {
                         IndText {
                             Layout.fillWidth: true; wrapMode: Text.WordWrap
                             sz: Tok.tDense; color: Tok.ink2
-                            text: "The rest (images, video, music, documents) are on the same page in "
-                                + "Settings → Default Apps, whenever you want them."
+                            text: "El resto (imágenes, video, música, documentos) está en la misma página de "
+                                + "Ajustes → Aplicaciones predeterminadas, cuando quieras."
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -734,19 +732,19 @@ Scope {
                         Item { Layout.fillHeight: true }
                         IndText {
                             Layout.alignment: Qt.AlignHCenter
-                            text: "You're all set"; sz: 24; font.weight: Font.Bold; color: Tok.ink
+                            text: "Todo listo"; sz: 24; font.weight: Font.Bold; color: Tok.ink
                         }
-                        WHint { k: "Super K";       v: "Every shortcut, with a description" }
-                        WHint { k: "Super M";       v: "The focused window's menus, from the keyboard" }
-                        WHint { k: "Super S";       v: "Settings: everything here, and the rest" }
-                        WHint { k: "Super Shift W"; v: "The wallpaper picker" }
-                        WHint { k: "Hub Moon";      v: "Parametric EQ and DAC control, if you want them" }
+                        WHint { k: "Super K";       v: "Todos los atajos, con descripción" }
+                        WHint { k: "Super M";       v: "Los menús de la ventana enfocada, desde el teclado" }
+                        WHint { k: "Super S";       v: "Ajustes: todo esto y el resto" }
+                        WHint { k: "Super Shift W"; v: "El seleccionador de fondo de pantalla" }
+                        WHint { k: "Hub Moon";      v: "Ecualizador paramétrico y control de DAC, si los quieres" }
                         IndText {
                             Layout.fillWidth: true; Layout.topMargin: 6
                             horizontalAlignment: Text.AlignHCenter
                             sz: Tok.tDense; color: Tok.ink2
                             wrapMode: Text.WordWrap
-                            text: "You can open this again from Settings → System."
+                            text: "Puedes abrir esto de nuevo desde Ajustes → Sistema."
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -756,7 +754,7 @@ Scope {
                 RowLayout {
                     Layout.fillWidth: true; spacing: 10
                     WBtn {
-                        label: "Back"; visible: root.step > 0
+                        label: "Atrás"; visible: root.step > 0
                         onTapped: root.step--
                     }
                     Item { Layout.fillWidth: true }
@@ -776,7 +774,7 @@ Scope {
                     }
                     Item { Layout.fillWidth: true }
                     WBtn {
-                        label: root.step === 0 ? "Get started" : root.step < root.steps - 1 ? "Continue" : "Done"
+                        label: root.step === 0 ? "Empezar" : root.step < root.steps - 1 ? "Continuar" : "Listo"
                         primary: true
                         onTapped: { if (root.step < root.steps - 1) root.step++; else root.finish() }
                     }
