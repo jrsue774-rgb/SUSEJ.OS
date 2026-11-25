@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.10] - 2026-11-24
+
+- Traducción al español del asistente de bienvenida (`welcome.qml`): pasos 0-6, footer y hints (`Un escritorio para Hyprland`, `Apariencia`, `Color de acento`, `Fondo de pantalla`, `Forma de la barra`, `Espacios de trabajo`, `Logotipo`, `Barra de menú`, `Aplicaciones`, `Qué aplicación abre qué`, `Todo listo`, atajos, etc.). Sincronizado a `airootfs/root/.config/quickshell/sea-shell/welcome.qml` (hashes idénticos vendor↔airootfs). Sin reconstruir ISO.
+
 ## [0.3.9] - 2026-11-24
 
 - Ajuste de escala para laptops 1080p: `shell.qml` `cfgScale` de `0` (auto/1×) a `0.8` (80%). En pantallas 1920×1080 la UI se veía muy grande al 1×; ahora por defecto se reduce un 20 %. El usuario puede sobrescribirlo en `~/.config/sea-shell/appearance.json` con `"scale": <valor>`. Sincronizado a `airootfs/root/.config/quickshell/sea-shell/shell.qml` (hashes idénticos vendor↔airootfs). Sin reconstruir ISO.
