@@ -3539,7 +3539,7 @@ Scope {
                             color: "#FF5F56"
                             border.width: 0.5; border.color: Qt.rgba(0, 0, 0, 0.22)
                             Sym {
-                                anchors.centerIn: parent; text: "close"; sz: 9
+                                anchors.centerIn: parent; text: "cerrar"; sz: 9
                                 color: "#4D0000"; visible: macCloseMa.containsMouse
                             }
                             MouseArea {
@@ -3589,7 +3589,7 @@ Scope {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: !navIn.text.length
-                                text: "Search"
+                                text: "Buscar"
                                 color: Tok.ink3; font.pixelSize: 12; font.family: Tok.sans
                             }
                         }
@@ -3598,7 +3598,7 @@ Scope {
                             anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
                             width: 18; height: 18
                             visible: navIn.text.length > 0
-                            Sym { anchors.centerIn: parent; text: "cancel"; sz: 14; color: navClrMa.containsMouse ? Tok.ink : Tok.ink3 }
+                            Sym { anchors.centerIn: parent; text: "cancelar"; sz: 14; color: navClrMa.containsMouse ? Tok.ink : Tok.ink3 }
                             MouseArea {
                                 id: navClrMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: { navIn.text = ""; navIn.forceActiveFocus() }
@@ -3616,7 +3616,7 @@ Scope {
                         ProfileCard {
                             id: meCard; width: parent.width; compact: true; flat: true
                             profile: root.userProfile
-                            subtitle: root.sysInfo.host ? ("Local Account · " + root.sysInfo.host) : "Your Profile"
+                            subtitle: root.sysInfo.host ? ("Cuenta local · " + root.sysInfo.host) : "Tu perfil"
                         }
                         MouseArea {
                             id: meMa; anchors.fill: parent; hoverEnabled: true; preventStealing: true
@@ -3644,7 +3644,7 @@ Scope {
                         Text {
                             visible: root.navHits.length === 0
                             Layout.fillWidth: true; Layout.topMargin: 12; Layout.leftMargin: 6
-                            text: "No results for \u201c" + root.navQuery + "\u201d"
+                            text: "No hay resultados para \u201c" + root.navQuery + "\u201d"
                             color: Tok.ink3; font.pixelSize: 12; font.family: Tok.sans; wrapMode: Text.WordWrap
                         }
                         Repeater {
@@ -3824,7 +3824,7 @@ Scope {
                     Rectangle {
                         implicitWidth: 26; implicitHeight: 26; radius: 13
                         color: closeMa.containsMouse ? root.rowHover : "transparent"
-                        Sym { anchors.centerIn: parent; text: "close"; sz: 16; color: closeMa.containsMouse ? Tok.ink : Tok.ink3 }
+                        Sym { anchors.centerIn: parent; text: "cerrar"; sz: 16; color: closeMa.containsMouse ? Tok.ink : Tok.ink3 }
                         MouseArea {
                             id: closeMa; anchors.fill: parent; hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor; onClicked: root.closePanel()
@@ -3957,26 +3957,26 @@ Scope {
                         RowLayout { Layout.fillWidth: true; spacing: 10
                             Sym { text: root.kbAdding ? "add_circle" : "keyboard"; sz: 20; color: theme.frost }
                             Text { Layout.fillWidth: true; elide: Text.ElideRight
-                                text: root.kbAdding ? "New keybind" : (root.kbRec ? root.kbRec.desc : "")
+                                text: root.kbAdding ? "Nuevo atajo de teclado" : (root.kbRec ? root.kbRec.desc : "")
                                 color: theme.text; font.pixelSize: 15; font.family: Tok.sans; font.bold: true }
                             Rectangle { implicitWidth: 28; implicitHeight: 28; radius: Tok.r
                                 color: kbXMa.containsMouse ? theme.a(theme.bad,0.25) : "transparent"
-                                Sym { anchors.centerIn: parent; text: "close"; sz: 16; color: kbXMa.containsMouse ? theme.bad : theme.faint }
+                                Sym { anchors.centerIn: parent; text: "cerrar"; sz: 16; color: kbXMa.containsMouse ? theme.bad : theme.faint }
                                 MouseArea { id: kbXMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.kbCloseEditor() } }
                         }
                         // add-mode only: description + action inputs
                         ColumnLayout { visible: root.kbAdding; spacing: 4; Layout.fillWidth: true
-                            Text { text: "Description"; color: theme.faint; font.pixelSize: 11; font.family: Tok.sans }
+                            Text { text: "Descripción"; color: theme.faint; font.pixelSize: 11; font.family: Tok.sans }
                             Rectangle { Layout.fillWidth: true; implicitHeight: 32; radius: Tok.r; color: theme.a(theme.line,0.4); border.width: 1; border.color: kbDescIn2.activeFocus ? theme.iris : theme.a(theme.iris,0.14)
                                 TextInput { id: kbDescIn2; anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 8; verticalAlignment: TextInput.AlignVCenter; color: theme.text; font.pixelSize: 12; font.family: Tok.sans; clip: true; text: root.kbAddDesc; onTextChanged: root.kbAddDesc = text
-                                    Text { visible: kbDescIn2.text===""; text: "E.g. Launch Firefox"; color: theme.faint; font.pixelSize: 12; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } } }
-                            Text { text: "Action / command"; color: theme.faint; font.pixelSize: 11; font.family: Tok.sans; Layout.topMargin: 4 }
+                                    Text { visible: kbDescIn2.text===""; text: "Ej. Iniciar Firefox"; color: theme.faint; font.pixelSize: 12; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } } }
+                            Text { text: "Acción / comando"; color: theme.faint; font.pixelSize: 11; font.family: Tok.sans; Layout.topMargin: 4 }
                             Rectangle { Layout.fillWidth: true; implicitHeight: 32; radius: Tok.r; color: theme.a(theme.line,0.4); border.width: 1; border.color: kbActIn2.activeFocus ? theme.iris : theme.a(theme.iris,0.14)
                                 TextInput { id: kbActIn2; anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 8; verticalAlignment: TextInput.AlignVCenter; color: theme.text; font.pixelSize: 12; font.family: Tok.sans; clip: true; text: root.kbAddAction; onTextChanged: root.kbAddAction = text } }
                         }
                         // edit-mode: what the bind actually runs
                         ColumnLayout { visible: !root.kbAdding && root.kbRec !== null; spacing: 4; Layout.fillWidth: true
-                            Text { text: root.kbRec && root.kbRec.isExec ? "Command" : "Action (read-only)"
+                            Text { text: root.kbRec && root.kbRec.isExec ? "Comando" : "Acción (solo lectura)"
                                 color: theme.faint; font.pixelSize: 11; font.family: Tok.sans }
                             Rectangle { Layout.fillWidth: true; implicitHeight: 32; radius: Tok.r
                                 color: theme.a(theme.line, root.kbRec && root.kbRec.isExec ? 0.4 : 0.22)
@@ -4104,7 +4104,7 @@ Scope {
                         Rectangle {
                             implicitWidth: 32; implicitHeight: 32; radius: Tok.r
                             color: fbCloseMa.containsMouse ? theme.a(theme.bad, 0.25) : "transparent"
-                            Sym { anchors.centerIn: parent; text: "close"; sz: 18; color: fbCloseMa.containsMouse ? theme.bad : theme.faint }
+                            Sym { anchors.centerIn: parent; text: "cerrar"; sz: 18; color: fbCloseMa.containsMouse ? theme.bad : theme.faint }
                             MouseArea { id: fbCloseMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: root.fileBrowserOpen = false } }
                     }
