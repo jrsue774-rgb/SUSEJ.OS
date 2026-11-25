@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.13] - 2026-11-24
+
+- Traducción al español de más textos de ajustes (`settings.qml`): "cerrar" (3 botones), "Buscar", "cancelar", "Tu perfil" / "Cuenta local", "No hay resultados para", "Nuevo atajo de teclado", "Descripción", "Ej. Iniciar Firefox", "Acción / comando", "Comando", "Acción (solo lectura)". Sincronizado a `airootfs/root/.config/quickshell/sea-shell/settings.qml` (hashes idénticos vendor↔airootfs). Sin reconstruir ISO.
+
 ## [0.3.12] - 2026-11-24
 
 - Traducción al español de textos del centro de control (`settings.qml`): pestañas (ya en 0.3.11), botón "cerrar", placeholder "Buscar", botón "cancelar", perfil "Tu perfil" / "Cuenta local", y búsqueda "No hay resultados para". Sincronizado a `airootfs/root/.config/quickshell/sea-shell/settings.qml` (hashes idénticos vendor↔airootfs). Sin reconstruir ISO.

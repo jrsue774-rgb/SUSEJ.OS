@@ -3824,7 +3824,7 @@ Scope {
                     Rectangle {
                         implicitWidth: 26; implicitHeight: 26; radius: 13
                         color: closeMa.containsMouse ? root.rowHover : "transparent"
-                        Sym { anchors.centerIn: parent; text: "close"; sz: 16; color: closeMa.containsMouse ? Tok.ink : Tok.ink3 }
+                        Sym { anchors.centerIn: parent; text: "cerrar"; sz: 16; color: closeMa.containsMouse ? Tok.ink : Tok.ink3 }
                         MouseArea {
                             id: closeMa; anchors.fill: parent; hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor; onClicked: root.closePanel()
@@ -3957,26 +3957,26 @@ Scope {
                         RowLayout { Layout.fillWidth: true; spacing: 10
                             Sym { text: root.kbAdding ? "add_circle" : "keyboard"; sz: 20; color: theme.frost }
                             Text { Layout.fillWidth: true; elide: Text.ElideRight
-                                text: root.kbAdding ? "New keybind" : (root.kbRec ? root.kbRec.desc : "")
+                                text: root.kbAdding ? "Nuevo atajo de teclado" : (root.kbRec ? root.kbRec.desc : "")
                                 color: theme.text; font.pixelSize: 15; font.family: Tok.sans; font.bold: true }
                             Rectangle { implicitWidth: 28; implicitHeight: 28; radius: Tok.r
                                 color: kbXMa.containsMouse ? theme.a(theme.bad,0.25) : "transparent"
-                                Sym { anchors.centerIn: parent; text: "close"; sz: 16; color: kbXMa.containsMouse ? theme.bad : theme.faint }
+                                Sym { anchors.centerIn: parent; text: "cerrar"; sz: 16; color: kbXMa.containsMouse ? theme.bad : theme.faint }
                                 MouseArea { id: kbXMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.kbCloseEditor() } }
                         }
                         // add-mode only: description + action inputs
                         ColumnLayout { visible: root.kbAdding; spacing: 4; Layout.fillWidth: true
-                            Text { text: "Description"; color: theme.faint; font.pixelSize: 11; font.family: Tok.sans }
+                            Text { text: "Descripción"; color: theme.faint; font.pixelSize: 11; font.family: Tok.sans }
                             Rectangle { Layout.fillWidth: true; implicitHeight: 32; radius: Tok.r; color: theme.a(theme.line,0.4); border.width: 1; border.color: kbDescIn2.activeFocus ? theme.iris : theme.a(theme.iris,0.14)
                                 TextInput { id: kbDescIn2; anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 8; verticalAlignment: TextInput.AlignVCenter; color: theme.text; font.pixelSize: 12; font.family: Tok.sans; clip: true; text: root.kbAddDesc; onTextChanged: root.kbAddDesc = text
-                                    Text { visible: kbDescIn2.text===""; text: "E.g. Launch Firefox"; color: theme.faint; font.pixelSize: 12; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } } }
-                            Text { text: "Action / command"; color: theme.faint; font.pixelSize: 11; font.family: Tok.sans; Layout.topMargin: 4 }
+                                    Text { visible: kbDescIn2.text===""; text: "Ej. Iniciar Firefox"; color: theme.faint; font.pixelSize: 12; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } } }
+                            Text { text: "Acción / comando"; color: theme.faint; font.pixelSize: 11; font.family: Tok.sans; Layout.topMargin: 4 }
                             Rectangle { Layout.fillWidth: true; implicitHeight: 32; radius: Tok.r; color: theme.a(theme.line,0.4); border.width: 1; border.color: kbActIn2.activeFocus ? theme.iris : theme.a(theme.iris,0.14)
                                 TextInput { id: kbActIn2; anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 8; verticalAlignment: TextInput.AlignVCenter; color: theme.text; font.pixelSize: 12; font.family: Tok.sans; clip: true; text: root.kbAddAction; onTextChanged: root.kbAddAction = text } }
                         }
                         // edit-mode: what the bind actually runs
                         ColumnLayout { visible: !root.kbAdding && root.kbRec !== null; spacing: 4; Layout.fillWidth: true
-                            Text { text: root.kbRec && root.kbRec.isExec ? "Command" : "Action (read-only)"
+                            Text { text: root.kbRec && root.kbRec.isExec ? "Comando" : "Acción (solo lectura)"
                                 color: theme.faint; font.pixelSize: 11; font.family: Tok.sans }
                             Rectangle { Layout.fillWidth: true; implicitHeight: 32; radius: Tok.r
                                 color: theme.a(theme.line, root.kbRec && root.kbRec.isExec ? 0.4 : 0.22)
@@ -4104,7 +4104,7 @@ Scope {
                         Rectangle {
                             implicitWidth: 32; implicitHeight: 32; radius: Tok.r
                             color: fbCloseMa.containsMouse ? theme.a(theme.bad, 0.25) : "transparent"
-                            Sym { anchors.centerIn: parent; text: "close"; sz: 18; color: fbCloseMa.containsMouse ? theme.bad : theme.faint }
+                            Sym { anchors.centerIn: parent; text: "cerrar"; sz: 18; color: fbCloseMa.containsMouse ? theme.bad : theme.faint }
                             MouseArea { id: fbCloseMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: root.fileBrowserOpen = false } }
                     }
