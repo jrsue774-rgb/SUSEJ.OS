@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.12] - 2026-11-24
+
+- Traducción al español de textos del centro de control (`settings.qml`): pestañas (ya en 0.3.11), botón "cerrar", placeholder "Buscar", botón "cancelar", perfil "Tu perfil" / "Cuenta local", y búsqueda "No hay resultados para". Sincronizado a `airootfs/root/.config/quickshell/sea-shell/settings.qml` (hashes idénticos vendor↔airootfs). Sin reconstruir ISO.
+
 ## [0.3.11] - 2026-11-24
 
 - Traducción al español de las pestañas del centro de control (`settings.qml` `tabMeta`): Sonido, Pantallas, Red, Clima, Apariencia, Acciones rápidas, Batería y energía, Teclado, General, Bluetooth, Bloqueo de pantalla, Calendario, Widgets de la barra, Perfiles de tema, Vínculo telefónico, Ratón y panel táctil, Escritorio y dock, Reglas de ventana, Tiempo de pantalla, Almacenamiento, Barra de menú, Fondo de pantalla, Apps y calendario, Tu perfil, Notificaciones, Juegos, Accesibilidad, Privacidad y seguridad, Acerca de, Actualización de software, Elementos de inicio y arranque, Fecha y hora, Idioma y región, Copia de seguridad y restauración, Comprobación de estado, Efectos de ventana. Sincronizado a `airootfs/root/.config/quickshell/sea-shell/settings.qml` (hashes idénticos vendor↔airootfs). Sin reconstruir ISO.

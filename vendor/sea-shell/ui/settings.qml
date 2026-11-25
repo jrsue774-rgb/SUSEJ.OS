@@ -3539,7 +3539,7 @@ Scope {
                             color: "#FF5F56"
                             border.width: 0.5; border.color: Qt.rgba(0, 0, 0, 0.22)
                             Sym {
-                                anchors.centerIn: parent; text: "close"; sz: 9
+                                anchors.centerIn: parent; text: "cerrar"; sz: 9
                                 color: "#4D0000"; visible: macCloseMa.containsMouse
                             }
                             MouseArea {
@@ -3589,7 +3589,7 @@ Scope {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: !navIn.text.length
-                                text: "Search"
+                                text: "Buscar"
                                 color: Tok.ink3; font.pixelSize: 12; font.family: Tok.sans
                             }
                         }
@@ -3598,7 +3598,7 @@ Scope {
                             anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
                             width: 18; height: 18
                             visible: navIn.text.length > 0
-                            Sym { anchors.centerIn: parent; text: "cancel"; sz: 14; color: navClrMa.containsMouse ? Tok.ink : Tok.ink3 }
+                            Sym { anchors.centerIn: parent; text: "cancelar"; sz: 14; color: navClrMa.containsMouse ? Tok.ink : Tok.ink3 }
                             MouseArea {
                                 id: navClrMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: { navIn.text = ""; navIn.forceActiveFocus() }
@@ -3616,7 +3616,7 @@ Scope {
                         ProfileCard {
                             id: meCard; width: parent.width; compact: true; flat: true
                             profile: root.userProfile
-                            subtitle: root.sysInfo.host ? ("Local Account · " + root.sysInfo.host) : "Your Profile"
+                            subtitle: root.sysInfo.host ? ("Cuenta local · " + root.sysInfo.host) : "Tu perfil"
                         }
                         MouseArea {
                             id: meMa; anchors.fill: parent; hoverEnabled: true; preventStealing: true
@@ -3644,7 +3644,7 @@ Scope {
                         Text {
                             visible: root.navHits.length === 0
                             Layout.fillWidth: true; Layout.topMargin: 12; Layout.leftMargin: 6
-                            text: "No results for \u201c" + root.navQuery + "\u201d"
+                            text: "No hay resultados para \u201c" + root.navQuery + "\u201d"
                             color: Tok.ink3; font.pixelSize: 12; font.family: Tok.sans; wrapMode: Text.WordWrap
                         }
                         Repeater {
