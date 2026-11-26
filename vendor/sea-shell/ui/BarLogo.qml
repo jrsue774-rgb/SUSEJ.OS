@@ -35,6 +35,7 @@ Item {
     // build its picker from the same list — one definition of what is offerable.
     readonly property var glyphs: ({
         "arch":        "",
+        "susej":       "S",
         "alpine":      "",
         "artix":       "",
         "debian":      "",
@@ -97,7 +98,8 @@ Item {
         font.family: root.nerdFamily
         // Glyphs are drawn on the text baseline with their own bearing, so matching the
         // drawn logos' visual weight means going a little larger than the box.
-        font.pixelSize: Math.round(root.size * 0.92)
+        font.pixelSize: Math.round(root.size * (root.kind === "susej" ? 1.0 : 0.92))
+        font.bold: root.kind === "susej"
         color: root.accent
     }
 

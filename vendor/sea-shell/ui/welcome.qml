@@ -364,21 +364,23 @@ Scope {
                         Item { Layout.fillHeight: true }
                         BarLogo {
                             Layout.alignment: Qt.AlignHCenter
-                            size: 92; kind: root.autoLogo
+                            size: 92; kind: "susej"
                             card: Tok.surface; accent: Tok.accent; highlight: Tok.ink; rim: Tok.accent
                         }
                         IndText {
                             Layout.alignment: Qt.AlignHCenter
-                            text: "Un escritorio para Hyprland"; sz: 24; font.weight: Font.Bold; color: Tok.ink
+                            text: "SUSEJ OS"; sz: 24; font.weight: Font.Bold; color: Tok.ink
+                        }
+                        IndText {
+                            Layout.alignment: Qt.AlignHCenter
+                            text: "Simple, libre y muy tuyo."; sz: Tok.tBody; color: Tok.accent; font.weight: Font.Medium
                         }
                         IndText {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap
                             Layout.leftMargin: 60; Layout.rightMargin: 60
-                            sz: Tok.tBody; color: Tok.ink2; lineHeight: 1.2
-                            // Derived, not written out: the header beside it counts "01 / 5", and a
-                            // hardcoded "Four screens" beside that reads as one of them being wrong.
+                            sz: Tok.tDense; color: Tok.ink3; lineHeight: 1.2
                             text: (root.steps - 1) + " pantallas cortas, aproximadamente un minuto. Todo lo que elijas se aplica "
                                 + "de inmediato — puedes ver la barra cambiar detrás de esto — y todo "
                                 + "aquí está en el centro de control después si cambias de opinión."

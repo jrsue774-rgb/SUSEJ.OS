@@ -2,17 +2,29 @@
 // Quick toggles (2x4 grid including Game Mode + Ultra/Hibernate), live Volume & Brightness
 // sliders, Power Profile & Fan presets, and Dashboard/Settings shortcuts.
 import QtQuick
+import QtQuick.Controls
 import Quickshell
 import Quickshell.Services.Pipewire
 
-Column {
+Flickable {
     id: cc
     property var shellRoot: null
     property var audioSink: null
+    anchors.fill: parent
+    contentWidth: width
+    contentHeight: ccCol.implicitHeight
+    clip: true
+    flickableDirection: Flickable.VerticalFlick
+    boundsBehavior: Flickable.StopAtBounds
+    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+
+    Column {
+    id: ccCol
+    width: parent.width
     spacing: 10
 
     DropHeader {
-        title: "Quick settings"
+        title: "Ajustes rápidos"
         status: shellRoot && shellRoot.gameOn
             ? (shellRoot.cfgSuspendShellGaming ? "Game mode · Zero-shell" : "Game mode · Hibernated")
             : (shellRoot ? (shellRoot.powerProfile === "power-saver" ? "Power saver" : shellRoot.powerProfile === "performance" ? "Performance" : "Balanced") : "")
@@ -27,14 +39,14 @@ Column {
         rowSpacing: 8
         Repeater {
             model: [
-                { k: "dark",  onI: "dark_mode",         offI: "light_mode",         l: "Dark mode" },
-                { k: "caf",   onI: "coffee",            offI: "coffee",             l: "Caffeine" },
-                { k: "dnd",   onI: "do_not_disturb_on", offI: "do_not_disturb_off", l: "Do not disturb" },
+                { k: "dark",  onI: "dark_mode",         offI: "light_mode",         l: "Modo oscuro" },
+                { k: "caf",   onI: "coffee",            offI: "coffee",             l: "Cafeína" },
+                { k: "dnd",   onI: "do_not_disturb_on", offI: "do_not_disturb_off", l: "No molestar" },
                 { k: "wifi",  onI: "wifi",              offI: "wifi_off",           l: "Wi-Fi" },
                 { k: "bt",    onI: "bluetooth",         offI: "bluetooth_disabled", l: "Bluetooth" },
-                { k: "night", onI: "nightlight",        offI: "nightlight",         l: "Night light" },
-                { k: "game",  onI: "sports_esports",    offI: "sports_esports",     l: "Game mode" },
-                { k: "ultra", onI: "bolt",              offI: "bolt",               l: shellRoot && shellRoot.cfgSuspendShellGaming ? "Zero-shell" : "Hibernate" }
+                { k: "night", onI: "nightlight",        offI: "nightlight",         l: "Luz nocturna" },
+                { k: "game",  onI: "sports_esports",    offI: "sports_esports",     l: "Modo juego" },
+                { k: "ultra", onI: "bolt",              offI: "bolt",               l: shellRoot && shellRoot.cfgSuspendShellGaming ? "Sin shell" : "Hibernar" }
             ]
             delegate: Rectangle {
                 required property var modelData
@@ -151,15 +163,15 @@ Column {
     }
 
     // ---- Power profile ----
-    DropSection { text: "Power profile"; rule: true }
+    DropSection { text: "Perfil de energía"; rule: true }
     Row {
         width: parent.width
         spacing: 6
         Repeater {
             model: [
-                { k: "power-saver", i: "eco",     l: "Saver" },
-                { k: "balanced",    i: "balance", l: "Balanced" },
-                { k: "performance", i: "bolt",    l: "Perf" }
+                { k: "power-saver", i: "eco",     l: "Ahorro" },
+                { k: "balanced",    i: "balance", l: "Equilibrado" },
+                { k: "performance", i: "bolt",    l: "Rendimiento" }
             ]
             delegate: Rectangle {
                 required property var modelData
@@ -183,7 +195,7 @@ Column {
     }
 
     // ---- Fan preset (when sea-fand / fan curve is available) ----
-    DropSection { visible: !!(shellRoot && shellRoot.hasFanCurve); text: "Fans"; note: "used in game mode"; rule: true }
+    DropSection { visible: !!(shellRoot && shellRoot.hasFanCurve); text: "Ventiladores"; note: "usado en modo juego"; rule: true }
     Row {
         visible: !!(shellRoot && shellRoot.hasFanCurve)
         width: parent.width
@@ -191,8 +203,8 @@ Column {
         Repeater {
             model: [
                 { k: "auto",  i: "auto_mode", l: "Auto" },
-                { k: "quiet", i: "mode_fan",  l: "Quiet" },
-                { k: "max",   i: "speed",     l: "Max" }
+                { k: "quiet", i: "mode_fan",  l: "Silencioso" },
+                { k: "max",   i: "speed",     l: "Máx" }
             ]
             delegate: Rectangle {
                 required property var modelData
@@ -225,7 +237,7 @@ Column {
             border.width: 1; border.color: Tok.alpha(Tok.rule, 0.65)
             Row { anchors.centerIn: parent; spacing: 6
                 Sym { anchors.verticalCenter: parent.verticalCenter; text: "space_dashboard"; sz: 15; color: Tok.ink2 }
-                Text { anchors.verticalCenter: parent.verticalCenter; text: "Dashboard"; color: Tok.ink; font.pixelSize: 12; font.family: Tok.sans } }
+                Text { anchors.verticalCenter: parent.verticalCenter; text: "Panel"; color: Tok.ink; font.pixelSize: 12; font.family: Tok.sans } }
             MouseArea { id: ccDashMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: if (shellRoot) { shellRoot.openPop = ""; shellRoot.toggleDash() } }
         }
@@ -235,9 +247,10 @@ Column {
             border.width: 1; border.color: Tok.alpha(Tok.rule, 0.65)
             Row { anchors.centerIn: parent; spacing: 6
                 Sym { anchors.verticalCenter: parent.verticalCenter; text: "settings"; sz: 15; color: Tok.ink2 }
-                Text { anchors.verticalCenter: parent.verticalCenter; text: "Settings"; color: Tok.ink; font.pixelSize: 12; font.family: Tok.sans } }
+                Text { anchors.verticalCenter: parent.verticalCenter; text: "Ajustes"; color: Tok.ink; font.pixelSize: 12; font.family: Tok.sans } }
             MouseArea { id: ccSetMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: if (shellRoot) { shellRoot.openPop = ""; shellRoot.openSettings(0) } }
         }
+    }
     }
 }

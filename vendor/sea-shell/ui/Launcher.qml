@@ -825,7 +825,8 @@ Scope {
 
         Rectangle {
             id: card
-            width: 900; height: 556
+            width: Math.min(900, Math.max(320, (win.width - 48) / win.ui))
+            height: Math.min(556, Math.max(240, (win.height - 48) / win.ui))
             anchors.horizontalCenter: parent.horizontalCenter
             y: Math.max(24, (parent.height - height * win.ui) * 0.28)
             radius: Tok.rCard

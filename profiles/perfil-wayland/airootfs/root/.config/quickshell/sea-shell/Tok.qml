@@ -38,7 +38,7 @@ Singleton {
     property string mono: "JetBrains Mono"
     // raw "roundness" from appearance.json — drives the whole radius scale below
     property real   radiusCfg: 14
-    property real   cfgScale: 0
+    property var    cfgScale: "auto"   // "auto" = escala según pantalla; número = fijo
     property var    cfgMonitors: ({})   // per-monitor overrides — { name: { scale } }
     property bool   reducedMotion: false
     property bool   loaded: false
@@ -244,9 +244,16 @@ Singleton {
     function uiFor(scr) {
         var mo = (scr && scr.name && tok.cfgMonitors[scr.name]) ? tok.cfgMonitors[scr.name].scale : 0;
         if (mo > 0) return mo;
-        if (tok.cfgScale > 0) return tok.cfgScale;
+        // Un número fijo del usuario manda; "auto" escala según alto Y ancho
+        // con 1920x1080 como referencia (1.0). Recalcula solo si cambia la pantalla.
+        var c = tok.cfgScale;
+        if (c !== "auto" && Number(c) > 0) return Number(c);
         var h = (scr && scr.height) ? scr.height : 0;
-        if (h <= 1440) return 1.0;
-        return Math.min(2.5, h / 1080);
+        var w = (scr && scr.width)  ? scr.width  : 0;
+        if (h <= 0) { var ss = Quickshell.screens; for (var i=0;i<ss.length;i++) if (ss[i] && ss[i].height > h) { h = ss[i].height; w = ss[i].width; } }
+        if (h <= 0) return 1.0;
+        var byH = h / 1080, byW = w / 1920;
+        var s = Math.min(byH, byW);
+        return Math.max(0.6, Math.min(2.0, s));
     }
 }

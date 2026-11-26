@@ -1673,7 +1673,7 @@ ShellRoot {
     // any positive value is a manual multiplier applied to every surface. Set in appearance.json
     // ("scale") and via Settings → Appearance. Applied as a Scale transform, so it needs no
     // per-widget edits and never shrinks below the native 1080p-tuned design.
-    property real cfgScale: 0.8     // SUSEJ: laptops 1080p ven la UI muy grande al 1×; 0.8 la reduzca
+    property var cfgScale: "auto"   // "auto" = escala según pantalla; número = fijo
     // effective scale for a given screen. Auto keeps ≤1440p untouched (the native design already
     // fits there) and grows past it, capped at 2.5× so an 8K panel doesn't become comical.
     // per-monitor overrides — { "eDP-1": { bar: true, scale: 0 }, ... }; scale 0 = inherit
@@ -1683,11 +1683,14 @@ ShellRoot {
     function uiFor(scr) {
         var mo = (scr && scr.name) ? root.monScale(scr.name) : 0;   // per-monitor scale wins
         if (mo > 0) return mo;
-        if (root.cfgScale > 0) return root.cfgScale;
+        var c = root.cfgScale;
+        if (c !== "auto" && Number(c) > 0) return Number(c);
         var h = (scr && scr.height) ? scr.height : 0;
-        if (h <= 0) { var ss = Quickshell.screens; for (var i=0;i<ss.length;i++) if (ss[i] && ss[i].height > h) h = ss[i].height; }
-        if (h <= 1440) return 1.0;
-        return Math.min(2.5, h / 1080);
+        var w = (scr && scr.width)  ? scr.width  : 0;
+        if (h <= 0) { var ss = Quickshell.screens; for (var i=0;i<ss.length;i++) if (ss[i] && ss[i].height > h) { h = ss[i].height; w = ss[i].width; } }
+        if (h <= 0) return 1.0;
+        var s = Math.min(h / 1080, w / 1920);
+        return Math.max(0.6, Math.min(2.0, s));
     }
     property string cfgAccent: "#a855f7"
     property string cfgFont: Tok.resolveFont("Inter")
@@ -2301,13 +2304,14 @@ ShellRoot {
         if (root.cfgBarLogo !== "auto") return root.cfgBarLogo;
         var id = root.distroId;
         if (id === "cachyos") return "cachy";
+        if (id === "arch") return "susej";   // SUSEJ OS usa la S, no la A de Arch
         var known = ["arch","alpine","artix","debian","endeavouros","fedora","gentoo",
                      "manjaro","mint","nixos","opensuse","pop","ubuntu","void"];
         if (known.indexOf(id) >= 0) return id;
         if (id === "linuxmint") return "mint";
         if (id.indexOf("opensuse") === 0) return "opensuse";
         if (id === "pop_os" || id === "popos") return "pop";
-        if (root.distroLike.indexOf("arch") >= 0) return "arch";
+        if (root.distroLike.indexOf("arch") >= 0) return "susej";
         if (root.distroLike.indexOf("debian") >= 0) return "debian";
         if (root.distroLike.indexOf("fedora") >= 0) return "fedora";
         return id.length ? "tux" : "sea";
@@ -5474,6 +5478,7 @@ ShellRoot {
         property alias card: cardBg
         property int cardW: 280
         property int cardH: 120
+        readonly property int effH: Math.max(80, Math.min(cardH, shN - root.cfgHeight - 24))
         property Item sidecar: null      // optional extra panel (e.g. lyrics) that must also receive clicks
         property Item sidecar2: null     // second optional panel (e.g. track details on the other side)
         color: "transparent"
@@ -5578,7 +5583,7 @@ ShellRoot {
         Glass {
             id: cardBg
             property real openAnimFactor: 0.0
-            width: dw.cardW; height: dw.cardH
+            width: dw.cardW; height: dw.effH
             // the card opens off the side the bar is docked to: below a top bar, above a
             // bottom bar, to the right of a left bar, to the left of a right bar. It slides
             // in FROM the bar (12px) and is clamped to stay on-screen on the free axis.
@@ -5590,8 +5595,8 @@ ShellRoot {
                 return Math.max(8, Math.min(dw.swN - dw.cardW - 8, dw.hostGX + dw.hostNW/2 - dw.cardW/2));
             }
             y: {
-                if (root.cfgEdge === "bottom") return dw.hostGY - dw.cardH - 8 + slide;
-                if (root.barVertical)          return Math.max(8, Math.min(dw.shN - dw.cardH - 8, dw.hostGY + dw.hostNH/2 - dw.cardH/2));
+                if (root.cfgEdge === "bottom") return dw.hostGY - dw.effH - 8 + slide;
+                if (root.barVertical)          return Math.max(8, Math.min(dw.shN - dw.effH - 8, dw.hostGY + dw.hostNH/2 - dw.effH/2));
                 return dw.hostGY + dw.hostNH + 8 - slide;   // top bar
             }
             radius: 18
@@ -7419,7 +7424,7 @@ ShellRoot {
                     // ---- CONTROL CENTER dropdown (modularized into ControlCenterDrop.qml) ----
                     LazyLoader { activeAsync: (root.openPop === "cc" && root.openBar === bar) || !!(item && item.visible); Drop { screen: bar.screen
                         id: ccDrop; host: root.barVertical ? ccPillVert : ccPill; shown: root.openPop === "cc" && root.openBar === bar
-                        cardW: 326; cardH: ccCol.implicitHeight + 28
+                        cardW: 326; cardH: Math.min(ccCol.implicitHeight + 28, Math.max(160, ccDrop.shN - root.cfgHeight - 24))
                         ControlCenterDrop {
                             id: ccCol
                             anchors { left: ccDrop.card.left; right: ccDrop.card.right; top: ccDrop.card.top; margins: 14 }
@@ -8047,6 +8052,14 @@ ShellRoot {
                                     if (e.button === Qt.RightButton) { launcher.toggle(); return }
                                     root.openPop = (root.openPop === "sea") ? "" : "sea";
                                 } }
+                        }
+
+                        Text { id: susejVert
+                            Layout.alignment: Qt.AlignHCenter
+                            Layout.preferredWidth: 14; Layout.preferredHeight: 64
+                            text: "SUSEJ OS"; color: Tok.accent
+                            font.pixelSize: 11; font.family: Tok.sans; font.weight: Font.DemiBold
+                            rotation: -90; transformOrigin: Item.Center
                         }
 
                         VRule {}

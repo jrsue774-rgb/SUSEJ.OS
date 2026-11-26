@@ -1,7 +1,7 @@
 {
   "accent": "#a855f7",
   "matugen": false,
-  "scale": 0.8,
+  "scale": "auto",
   "edge": "top",
   "glass": "frosted",
   "opacity": 0.80,
