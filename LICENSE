@@ -1,0 +1,40 @@
+SUSEJ OS — licencia del repositorio
+===================================
+
+Este repositorio contiene dos tipos de material con licencias distintas.
+
+1) Código y documentación creados para SUSEJ OS
+------------------------------------------------
+
+Los scripts propios (`scripts/build.sh`, `scripts/dev-setup.sh`,
+`scripts/personaliza.py`, `scripts/sync-ui.sh`), los servicios y configuraciones
+del perfil Archiso y la documentación de este repositorio se publican bajo la
+licencia GPL-3.0-or-later, salvo que un archivo indique lo contrario mediante
+la etiqueta SPDX correspondiente.
+
+Se concede permiso para usar, estudiar, modificar y redistribuir este material
+bajo los términos de la GNU General Public License, versión 3 o posterior.
+El texto completo de la licencia está disponible en:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+2) Componentes de terceros incluidos en el repositorio
+------------------------------------------------------
+
+`vendor/sea-shell/` es una copia de la interfaz Sea Shell de MiyukiVigil,
+distribuida bajo licencia MIT. Su aviso de copyright y licencia se conservan
+íntegramente en `vendor/sea-shell/LICENSE` y deben mantenerse en cualquier
+redistribución. No se ha modificado su licencia ni su crédito de autoría.
+
+La imagen ISO generada contiene cientos de paquetes de Arch Linux con sus
+propias licencias (GPL, LGPL, MIT, BSD, Apache y otras). Esas licencias se
+distribuyen dentro del propio sistema, principalmente en
+`/usr/share/licenses/` y `/usr/share/doc/`. La publicación de este repositorio
+no concede derechos sobre esos componentes más allá de los que sus autores
+conceden.
+
+3) Aviso
+--------
+
+SUSEJ OS es un proyecto de desarrollo y prueba. No se proporciona garantía
+alguna. Véase `docs/CHANGELOG.md` para el historial de cambios y
+`docs/troubleshooting.md` para las limitaciones conocidas.

@@ -1,0 +1,36 @@
+# SUSEJ OS — archivos que no deben publicarse en GitHub.
+# La ISO se entrega por GitHub Releases u otro medio; no se versiona.
+
+# Imágenes ISO y salida de build
+/out/
+/out.*/
+*.iso
+*.iso.sha512
+
+# Directorios de trabajo de mkarchiso (llegaron a ocupar >11 GB)
+/work/
+/work.*/
+work/
+work.*/
+
+# Logs de desarrollo
+/logs/
+*.log
+
+# Artefactos de Python y editores
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+*.swp
+
+# Archivos temporales del sistema
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Configuración local sensible (la shell la crea en tiempo de ejecución)
+github-token
+*.token
