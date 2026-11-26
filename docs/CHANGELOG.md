@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.14] - 2026-11-25
+
+- ISO reconstruida con todos los cambios de Etapas 2 y 3 y traducciones al español (`pkexec bash /home/carmen/Projects/susej/scripts/build.sh perfil-wayland`, `build_exit=0`). Resultado: `out/susej-2026.11.24-DIAGFIX2-x86_64.iso` — 3.158.835.200 bytes (~3,0 GB), etiqueta `SUSEJ_202611`. Verificado sin montar: `cfgScale: 0.8`, `accentRaw: "#a855f7"`, `text: "SUSEJ OS"`, textos en español (`Sonido`, `Pantallas`, `Apariencia`, `Un escritorio para Hyprland`, etc.), hashes idénticos vendor↔ISO. Sin errores de paquetes (14 `mkinitcpio` warnings de firmware, normales).
+
 ## [0.3.13] - 2026-11-24
 
 - Traducción al español de más textos de ajustes (`settings.qml`): "cerrar" (3 botones), "Buscar", "cancelar", "Tu perfil" / "Cuenta local", "No hay resultados para", "Nuevo atajo de teclado", "Descripción", "Ej. Iniciar Firefox", "Acción / comando", "Comando", "Acción (solo lectura)". Sincronizado a `airootfs/root/.config/quickshell/sea-shell/settings.qml` (hashes idénticos vendor↔airootfs). Sin reconstruir ISO.
