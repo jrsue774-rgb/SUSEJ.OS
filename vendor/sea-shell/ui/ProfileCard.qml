@@ -25,7 +25,7 @@ Rectangle {
         // monospace, and wide) is fair, so it takes the geometric mean of the two.
         FontMetrics { id: plainName; font.family: Tok.sans; font.pixelSize: 100; font.weight: Font.DemiBold }
         FontMetrics { id: chosenName; font.family: card.profile.font || Tok.sans; font.pixelSize: 100; font.weight: Font.DemiBold }
-        Text { width: parent.width; text: card.profile.name || "Welcome"; elide: Text.ElideRight
+        Text { width: parent.width; text: card.profile.name || "Bienvenido"; elide: Text.ElideRight
             readonly property real baseSize: card.compact ? 15 : (card.profile.nameSize || 22)
             readonly property real opticalScale: {
                 var plainW = plainName.tightBoundingRect(text).width, chosenW = chosenName.tightBoundingRect(text).width;

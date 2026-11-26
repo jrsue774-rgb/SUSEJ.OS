@@ -784,15 +784,15 @@ Item {
         { id: "games", l: "Games", i: "joystick" },
         { id: "perf", l: "Performance", i: "speed" },
         { id: "system", l: "System", i: "computer" },
-        { id: "power", l: "Power", i: "power_settings_new" }
+        { id: "power", l: "Energía", i: "power_settings_new" }
     ]
     readonly property var dockItems: [
         { id: "grid", l: "All games", i: "apps" },
         { id: "stats", l: "Stats", i: "bar_chart" },
         { id: "settings", l: "Settings", i: "settings" },
         { id: "steam", l: "Steam", mark: "steam" },
-        { id: "sleep", l: "Sleep", i: "bedtime" },
-        { id: "power", l: "Power", i: "power_settings_new" }
+        { id: "sleep", l: "Suspender", i: "bedtime" },
+        { id: "power", l: "Energía", i: "power_settings_new" }
     ]
     readonly property var guideItems: [
         { id: "home", l: "Home", i: "home" },
@@ -800,8 +800,8 @@ Item {
         { id: "stats", l: "Stats", i: "bar_chart" },
         { id: "settings", l: "Settings", i: "settings" },
         { id: "steam", l: "Steam", mark: "steam" },
-        { id: "sleep", l: "Sleep", i: "bedtime" },
-        { id: "power", l: "Power", i: "power_settings_new" }
+        { id: "sleep", l: "Suspender", i: "bedtime" },
+        { id: "power", l: "Energía", i: "power_settings_new" }
     ]
     readonly property var gameTabs: ["Launch options", "Runs", "Manage"]
     readonly property var statTabs: ["Playtime", "Library", "Runs", "Hardware"]
@@ -1698,12 +1698,12 @@ Item {
             }
             return list;
         }
-        if (id === "power") return (bp.session ? [] : [{ k: "action", id: "desktop", l: "Back to desktop", i: "desktop_windows" }]).concat([
-            { k: "hold", id: "logout", l: "Log out", i: "logout",
-              sub: bp.session ? "Back to the login screen. Pick Hyprland there for the desktop." : "Closes every app and ends the session." },
-            { k: "action", id: "suspend", l: "Suspend", i: "bedtime" },
-            { k: "hold", id: "reboot", l: "Restart", i: "restart_alt" },
-            { k: "hold", id: "off", l: "Shut down", i: "power_settings_new", dangerous: true }
+        if (id === "power") return (bp.session ? [] : [{ k: "action", id: "desktop", l: "Volver al escritorio", i: "desktop_windows" }]).concat([
+            { k: "hold", id: "logout", l: "Cerrar sesión", i: "logout",
+              sub: bp.session ? "Vuelve a la pantalla de acceso. Elige Hyprland para entrar al escritorio." : "Cierra todas las apps y termina la sesión." },
+            { k: "action", id: "suspend", l: "Suspender", i: "bedtime" },
+            { k: "hold", id: "reboot", l: "Reiniciar", i: "restart_alt" },
+            { k: "hold", id: "off", l: "Apagar", i: "power_settings_new", dangerous: true }
         ]);
         if (id === "game") return bp.gameTab === 0 ? bp.gameOptions() : bp.gameTab === 1 ? bp.gameRuns() : bp.gameManage();
         if (id === "stats") return bp.statRows();

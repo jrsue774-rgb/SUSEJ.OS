@@ -209,8 +209,8 @@ Item {
             { label: "Toggle Dark / Light Theme", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-toggle-theme.sh"] },
             { label: "Toggle Night Light", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-toggle-night.sh"] },
             { sep: true },
-            { label: "Lock Screen", key: "Super+L", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-lock.sh"] },
-            { label: "Power Menu", command: ["sh", "-c", "quickshell -p $HOME/.config/quickshell/sea-shell/power.qml"] }
+            { label: "Bloquear pantalla", key: "Super+L", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-lock.sh"] },
+            { label: "Menú de energía", command: ["sh", "-c", "quickshell -p $HOME/.config/quickshell/sea-shell/power.qml"] }
         ];
 
         if (isFm) {
