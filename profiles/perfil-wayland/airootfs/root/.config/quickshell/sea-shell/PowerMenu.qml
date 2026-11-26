@@ -70,14 +70,14 @@ Scope {
         stdout: StdioCollector { id: apOut; onStreamFinished: { try { var j=JSON.parse(apOut.text); if(j.scale!==undefined) root.cfgScale=j.scale; if(j.monitors) root.cfgMonitors=j.monitors } catch(e){} } } }
 
     property var actions: [
-        {i:"lock",       l:"Lock",      k:Qt.Key_L, c:"~/.config/quickshell/sea-shell/sea-lock.sh",  what:"Locks the screen. Everything stays open."},
-        {i:"bedtime",    l:"Suspend",   k:Qt.Key_S, c:"systemctl suspend",  what:"Sleeps. Everything stays open and comes back as it was."},
-        {i:"logout",     l:"Log out",   k:Qt.Key_O, c:"systemctl --user is-active -q 'wayland-wm@*.service' && uwsm stop || { hyprctl dispatch 'hl.dsp.exit()'; sleep 3; loginctl terminate-session self; }", hold:true, what:"Ends the session."},
-        {i:"restart_alt",l:"Restart",   k:Qt.Key_R, c:"systemctl reboot",   hold:true, what:"Restarts the computer."},
-        {i:"power_settings_new", l:"Shut down", k:Qt.Key_P, c:"systemctl poweroff", hold:true, crit:true, what:"Turns the computer off."}
+        {i:"lock",       l:"Bloquear",  k:Qt.Key_L, c:"~/.config/quickshell/sea-shell/sea-lock.sh",  what:"Bloquea la pantalla. Todo sigue abierto."},
+        {i:"bedtime",    l:"Suspender", k:Qt.Key_S, c:"systemctl suspend",  what:"Duerme el equipo. Todo sigue abierto y vuelve como estaba."},
+        {i:"logout",     l:"Cerrar sesión", k:Qt.Key_O, c:"systemctl --user is-active -q 'wayland-wm@*.service' && uwsm stop || { hyprctl dispatch 'hl.dsp.exit()'; sleep 3; loginctl terminate-session self; }", hold:true, what:"Termina la sesión."},
+        {i:"restart_alt",l:"Reiniciar", k:Qt.Key_R, c:"systemctl reboot",   hold:true, what:"Reinicia el equipo."},
+        {i:"power_settings_new", l:"Apagar", k:Qt.Key_P, c:"systemctl poweroff", hold:true, crit:true, what:"Apaga el equipo."}
     ]
-    readonly property var firmware: ({i:"memory", l:"restart into firmware setup", k:Qt.Key_F, c:"systemctl reboot --firmware-setup", hold:true, what:"Restarts into the UEFI firmware setup."})
-    readonly property var bigPic:   ({i:"sports_esports", l:"Big picture", k:Qt.Key_G, c:"qs -c sea-shell ipc call bigpicture open", what:"Opens the controller-friendly Big Picture gaming view."})
+    readonly property var firmware: ({i:"memory", l:"Entrar en la configuración UEFI", k:Qt.Key_F, c:"systemctl reboot --firmware-setup", hold:true, what:"Reinicia en la configuración UEFI."})
+    readonly property var bigPic:   ({i:"sports_esports", l:"Gran pantalla", k:Qt.Key_G, c:"qs -c sea-shell ipc call bigpicture open", what:"Abre la vista de juegos Gran pantalla."})
     function run(c) { Quickshell.execDetached(["sh","-c",c]); root.close() }
 
     // ---------- hold to confirm ----------
@@ -319,7 +319,7 @@ Scope {
                                 Text { anchors.horizontalCenter: parent.horizontalCenter; y: 76
                                     text: tile.modelData.l; color: Tok.ink; font.pixelSize: 14; font.family: Tok.sans }
                                 Text { anchors.horizontalCenter: parent.horizontalCenter; y: 96
-                                    text: (tile.modelData.hold ? "hold " : "") + String.fromCharCode(tile.modelData.k).toLowerCase()
+                                    text: (tile.modelData.hold ? "mantén " : "") + String.fromCharCode(tile.modelData.k).toLowerCase()
                                     color: tile.cur ? Tok.ink2 : Tok.ink3; font.pixelSize: 10; font.family: Tok.sans }
                                 MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                     onEntered: if (!root.holding) root.sel = tile.index
@@ -335,8 +335,8 @@ Scope {
                         width: parent.width; spacing: 10
                         Text {
                             width: parent.width; horizontalAlignment: Text.AlignHCenter
-                            text: root.holding ? "Keep holding to " + root.holding.l.toLowerCase() + ". Let go to cancel."
-                                               : root.showing.what + (root.showing.hold ? " Hold to confirm." : "")
+                            text: root.holding ? "Mantén pulsado para " + root.holding.l.toLowerCase() + ". Suelta para cancelar."
+                                               : root.showing.what + (root.showing.hold ? " Mantén pulsado para confirmar." : "")
                             color: root.holding ? (root.holding.crit ? Tok.crit : Tok.warn) : Tok.ink2
                             font.pixelSize: 12; font.family: Tok.sans
                         }
@@ -419,10 +419,10 @@ Scope {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             spacing: 6
                             Text { anchors.verticalCenter: parent.verticalCenter; rightPadding: 4
-                                text: root.laterAt ? "Shutting down at " + root.laterAt : "Shut down in"
+                                text: root.laterAt ? "Apagando a las " + root.laterAt : "Apagar en"
                                 color: root.laterAt ? Tok.warn : Tok.ink3; font.pixelSize: 12; font.family: Tok.sans }
                             Repeater {
-                                model: root.laterAt ? [{ l: "Cancel", m: 0 }] : [{ l: "15 min", m: 15 }, { l: "30 min", m: 30 }, { l: "1 h", m: 60 }]
+                                model: root.laterAt ? [{ l: "Cancelar", m: 0 }] : [{ l: "15 min", m: 15 }, { l: "30 min", m: 30 }, { l: "1 h", m: 60 }]
                                 delegate: Rectangle {
                                     required property var modelData
                                     width: lt.implicitWidth + 22; height: 32; radius: 16
@@ -439,7 +439,7 @@ Scope {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: card.bottom; anchors.topMargin: 16
-                text: "←→ select · ⏎ go · l s o r p · esc to close"
+                text: "←→ elegir · ⏎ aceptar · l s o r p · esc cerrar"
                 color: Qt.rgba(1, 1, 1, 0.55)
                 font.pixelSize: 12; font.family: Tok.sans
             }

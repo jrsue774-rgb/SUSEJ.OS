@@ -21,7 +21,7 @@ Rectangle {
     property real pdfZoom: 1.0
 
     readonly property bool isDark: backend && backend.theme ? backend.theme.isDark : true
-    readonly property color accentColor: backend && backend.theme ? backend.theme.accent : "#63c7dd"
+    readonly property color accentColor: backend && backend.theme ? backend.theme.accent : "#a855f7"
     // Category colours and the destructive-action red live in one place so a
     // context-menu glyph can never disagree with the file icon it acts on.
     readonly property var catColor: (backend && backend.categoryColors) ? backend.categoryColors : ({})

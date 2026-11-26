@@ -15,7 +15,7 @@ import QtQuick.Layouts
 
 ShellRoot {
     id: root
-    property string accent: "#63c7dd"
+    property string accent: "#a855f7"
     property bool cfgLight: false
     property real cfgScale: 0
     property var  cfgMonitors: ({})   // per-monitor overrides from appearance.json

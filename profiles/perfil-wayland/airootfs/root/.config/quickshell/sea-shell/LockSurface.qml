@@ -498,9 +498,9 @@ Item {
                 id: pmCol
                 anchors.centerIn: parent; width: parent.width - 12 * lk.u
                 Repeater {
-                    model: [ { a: "suspend", i: "bedtime", l: "Suspend", ask: false },
-                             { a: "reboot", i: "restart_alt", l: "Restart", ask: true },
-                             { a: "poweroff", i: "power_settings_new", l: "Shut down", ask: true } ]
+                    model: [ { a: "suspend", i: "bedtime", l: "Suspender", ask: false },
+                             { a: "reboot", i: "restart_alt", l: "Reiniciar", ask: true },
+                             { a: "poweroff", i: "power_settings_new", l: "Apagar", ask: true } ]
                     delegate: Rectangle {
                         required property var modelData
                         readonly property bool arm: powerMenu.armed === modelData.a

@@ -25,9 +25,9 @@ Item {
     property real size: 24
 
     property color card:      "#232634"
-    property color accent:    "#63c7dd"
+    property color accent:    "#a855f7"
     property color highlight: "#d7f0ef"
-    property color rim:       "#63c7dd"
+    property color rim:       "#a855f7"
 
     implicitWidth: size; implicitHeight: size
 

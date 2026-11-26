@@ -4,7 +4,7 @@ import QtQuick.Layouts
 Rectangle {
     id: preview
     property bool baseLight: false
-    property color baseAccent: "#63c7dd"
+    property color baseAccent: "#a855f7"
     property string baseFont: "sans-serif"
     property bool baseSolid: true
     property string baseIconTheme: "breeze"
@@ -13,7 +13,7 @@ Rectangle {
     property string barFill: "matugen"
     property bool editing: false
     property bool draftLight: false
-    property color draftAccent: "#63c7dd"
+    property color draftAccent: "#a855f7"
     property string draftFont: "sans-serif"
     property bool draftSolid: true
     property string draftIcons: "breeze"

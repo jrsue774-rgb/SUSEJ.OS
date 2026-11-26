@@ -97,7 +97,7 @@ Item {
     readonly property real cardFill: item.look === "glass" ? 0.55
         : item.look === "clear" ? Math.max(0, Math.min(0.6, (item.busy - 0.18) * 2.2)) : 1
     readonly property color accent: {
-        if (!item.pal) return "#63c7dd";
+        if (!item.pal) return "#a855f7";
         switch (item.tone) {
         case "plain": return item.pal.a(item.pal.text, 0.55);
         case "green": return item.pal.good;

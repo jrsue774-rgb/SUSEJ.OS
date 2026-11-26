@@ -50,7 +50,7 @@ Scope {
     }
 
     function hexToRgb(h) {
-        var s = ("" + (h || "#63c7dd")).replace("#", "");
+        var s = ("" + (h || "#a855f7")).replace("#", "");
         if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
         var n = parseInt(s.slice(0, 6), 16);
         if (isNaN(n)) return { r: 99, g: 199, b: 221 };
@@ -310,7 +310,7 @@ Scope {
                             width: 46; height: 46
                             Rectangle {
                                 anchors.fill: parent; anchors.margins: 4; radius: Tok.r
-                                color: modelData.hex || "#63c7dd"
+                                color: modelData.hex || "#a855f7"
                                 border.width: root.activeHex === modelData.hex ? 2 : 1
                                 border.color: root.activeHex === modelData.hex ? Tok.accent : Tok.ruleHard
                                 MouseArea {

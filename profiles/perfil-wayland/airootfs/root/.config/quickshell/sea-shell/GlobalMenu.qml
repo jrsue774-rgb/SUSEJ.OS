@@ -175,114 +175,114 @@ Item {
         var isMedia = c.indexOf("spot") >= 0 || c.indexOf("music") >= 0 || c.indexOf("mpv") >= 0 || c.indexOf("vlc") >= 0;
 
         var windowItems = [
-            { label: "Toggle Floating", key: "Super+V", dispatch: "hl.dsp.window.float({ action = 'toggle' })" },
-            { label: "Toggle Fullscreen", key: "Super+F", dispatch: "hl.dsp.window.fullscreen({ mode = 'maximized', action = 'toggle' })" },
-            { label: "Pin Window", dispatch: "pin" },
-            { label: "Center Window", dispatch: "hl.dsp.window.center()" },
+            { label: "Alternar flotante", key: "Super+V", dispatch: "hl.dsp.window.float({ action = 'toggle' })" },
+            { label: "Alternar pantalla completa", key: "Super+F", dispatch: "hl.dsp.window.fullscreen({ mode = 'maximized', action = 'toggle' })" },
+            { label: "Fijar ventana", dispatch: "pin" },
+            { label: "Centrar ventana", dispatch: "hl.dsp.window.center()" },
             { sep: true },
             {
-                label: "Move to Workspace",
+                label: "Mover a espacio de trabajo",
                 items: [
-                    { label: "Workspace 1", key: "Super+Shift+1", dispatch: "hl.dsp.window.move({ workspace = 1, follow = false })" },
-                    { label: "Workspace 2", key: "Super+Shift+2", dispatch: "hl.dsp.window.move({ workspace = 2, follow = false })" },
-                    { label: "Workspace 3", key: "Super+Shift+3", dispatch: "hl.dsp.window.move({ workspace = 3, follow = false })" },
-                    { label: "Workspace 4", key: "Super+Shift+4", dispatch: "hl.dsp.window.move({ workspace = 4, follow = false })" },
-                    { label: "Workspace 5", key: "Super+Shift+5", dispatch: "hl.dsp.window.move({ workspace = 5, follow = false })" },
-                    { label: "Workspace 6", key: "Super+Shift+6", dispatch: "hl.dsp.window.move({ workspace = 6, follow = false })" },
-                    { label: "Workspace 7", key: "Super+Shift+7", dispatch: "hl.dsp.window.move({ workspace = 7, follow = false })" },
-                    { label: "Workspace 8", key: "Super+Shift+8", dispatch: "hl.dsp.window.move({ workspace = 8, follow = false })" },
-                    { label: "Workspace 9", key: "Super+Shift+9", dispatch: "hl.dsp.window.move({ workspace = 9, follow = false })" },
+                    { label: "Espacio de trabajo 1", key: "Super+Shift+1", dispatch: "hl.dsp.window.move({ workspace = 1, follow = false })" },
+                    { label: "Espacio de trabajo 2", key: "Super+Shift+2", dispatch: "hl.dsp.window.move({ workspace = 2, follow = false })" },
+                    { label: "Espacio de trabajo 3", key: "Super+Shift+3", dispatch: "hl.dsp.window.move({ workspace = 3, follow = false })" },
+                    { label: "Espacio de trabajo 4", key: "Super+Shift+4", dispatch: "hl.dsp.window.move({ workspace = 4, follow = false })" },
+                    { label: "Espacio de trabajo 5", key: "Super+Shift+5", dispatch: "hl.dsp.window.move({ workspace = 5, follow = false })" },
+                    { label: "Espacio de trabajo 6", key: "Super+Shift+6", dispatch: "hl.dsp.window.move({ workspace = 6, follow = false })" },
+                    { label: "Espacio de trabajo 7", key: "Super+Shift+7", dispatch: "hl.dsp.window.move({ workspace = 7, follow = false })" },
+                    { label: "Espacio de trabajo 8", key: "Super+Shift+8", dispatch: "hl.dsp.window.move({ workspace = 8, follow = false })" },
+                    { label: "Espacio de trabajo 9", key: "Super+Shift+9", dispatch: "hl.dsp.window.move({ workspace = 9, follow = false })" },
                     { sep: true },
-                    { label: "Special Stash", key: "Super+Shift+`", dispatch: "hl.dsp.window.move({ workspace = 'special:scratch', follow = false })" }
+                    { label: "Guardado especial", key: "Super+Shift+`", dispatch: "hl.dsp.window.move({ workspace = 'special:scratch', follow = false })" }
                 ]
             },
-            { label: "Toggle Opacity", dispatch: "setprop, active, opaque, toggle" },
+            { label: "Alternar opacidad", dispatch: "setprop, active, opaque, toggle" },
             { sep: true },
-            { label: "Close Window", key: "Super+Q", dispatch: "hl.dsp.window.close()" }
+            { label: "Cerrar ventana", key: "Super+Q", dispatch: "hl.dsp.window.close()" }
         ];
 
         var toolsItems = [
-            { label: "Area Screenshot", key: "Super+Shift+S", command: ["sh", "-c", "grim -g \"$(slurp)\" - | wl-copy"] },
-            { label: "Full Screenshot", command: ["sh", "-c", "grim - | wl-copy"] },
-            { label: "Color Picker", command: ["sh", Quickshell.env("HOME") + "/.config/quickshell/sea-shell/sea-colorpick.sh"] },
+            { label: "Captura de área", key: "Super+Shift+S", command: ["sh", "-c", "grim -g \"$(slurp)\" - | wl-copy"] },
+            { label: "Captura completa", command: ["sh", "-c", "grim - | wl-copy"] },
+            { label: "Selector de color", command: ["sh", Quickshell.env("HOME") + "/.config/quickshell/sea-shell/sea-colorpick.sh"] },
             { sep: true },
-            { label: "Toggle Dark / Light Theme", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-toggle-theme.sh"] },
-            { label: "Toggle Night Light", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-toggle-night.sh"] },
+            { label: "Alternar tema oscuro / claro", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-toggle-theme.sh"] },
+            { label: "Alternar luz nocturna", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-toggle-night.sh"] },
             { sep: true },
-            { label: "Lock Screen", key: "Super+L", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-lock.sh"] },
-            { label: "Power Menu", command: ["sh", "-c", "quickshell -p $HOME/.config/quickshell/sea-shell/power.qml"] }
+            { label: "Bloquear pantalla", key: "Super+L", command: ["sh", "-c", "$HOME/.config/quickshell/sea-shell/sea-lock.sh"] },
+            { label: "Menú de energía", command: ["sh", "-c", "quickshell -p $HOME/.config/quickshell/sea-shell/power.qml"] }
         ];
 
         if (isFm) {
             return [
                 {
-                    label: "File",
+                    label: "Archivo",
                     enabled: true,
                     items: [
-                        { label: "New Window", key: "Ctrl+N", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\""] },
-                        { label: "Open in Terminal", key: "Ctrl+Alt+T", command: ["kitty"] },
+                        { label: "Nueva ventana", key: "Ctrl+N", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\""] },
+                        { label: "Abrir en terminal", key: "Ctrl+Alt+T", command: ["kitty"] },
                         { sep: true },
-                        { label: "Home Directory", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\" \"$HOME\""] },
-                        { label: "Downloads", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\" \"$HOME/Downloads\""] },
-                        { label: "Documents", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\" \"$HOME/Documents\""] }
+                        { label: "Directorio personal", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\" \"$HOME\""] },
+                        { label: "Descargas", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\" \"$HOME/Downloads\""] },
+                        { label: "Documentos", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\" \"$HOME/Documents\""] }
                     ]
                 },
                 {
-                    label: "Edit",
+                    label: "Editar",
                     enabled: true,
                     items: [
-                        { label: "Cut", key: "Ctrl+X" },
-                        { label: "Copy", key: "Ctrl+C" },
-                        { label: "Paste", key: "Ctrl+V" },
-                        { label: "Duplicate", key: "Ctrl+D" },
-                        { label: "Rename", key: "F2" },
+                        { label: "Cortar", key: "Ctrl+X" },
+                        { label: "Copiar", key: "Ctrl+C" },
+                        { label: "Pegar", key: "Ctrl+V" },
+                        { label: "Duplicar", key: "Ctrl+D" },
+                        { label: "Renombrar", key: "F2" },
                         { sep: true },
-                        { label: "Select All", key: "Ctrl+A" }
+                        { label: "Seleccionar todo", key: "Ctrl+A" }
                     ]
                 },
                 {
-                    label: "View",
+                    label: "Ver",
                     enabled: true,
                     items: [
-                        { label: "Grid View", key: "Ctrl+1" },
-                        { label: "List View", key: "Ctrl+2" },
-                        { label: "Toggle Hidden Files", key: "Ctrl+H" },
-                        { label: "Toggle Inspector", key: "Ctrl+I" },
+                        { label: "Vista de cuadrícula", key: "Ctrl+1" },
+                        { label: "Vista de lista", key: "Ctrl+2" },
+                        { label: "Mostrar archivos ocultos", key: "Ctrl+H" },
+                        { label: "Alternar inspector", key: "Ctrl+I" },
                     ]
                 },
-                { label: "Window", enabled: true, items: windowItems },
-                { label: "Tools", enabled: true, items: toolsItems }
+                { label: "Ventana", enabled: true, items: windowItems },
+                { label: "Herramientas", enabled: true, items: toolsItems }
             ];
         }
 
         var actionsItems = [];
         if (isTerm) {
             actionsItems = [
-                { label: "New Terminal Window", key: "Ctrl+Shift+N", command: ["kitty"] },
-                { label: "Split Horizontal", dispatch: "layoutmsg, splith" },
-                { label: "Split Vertical", dispatch: "layoutmsg, splitv" },
+                { label: "Nueva ventana de terminal", key: "Ctrl+Shift+N", command: ["kitty"] },
+                { label: "Dividir horizontalmente", dispatch: "layoutmsg, splith" },
+                { label: "Dividir verticalmente", dispatch: "layoutmsg, splitv" },
                 { sep: true },
-                { label: "Open File Manager", key: "Super+E", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\" \"$HOME\""] },
-                { label: "Toggle Floating", key: "Super+V", dispatch: "hl.dsp.window.float({ action = 'toggle' })" }
+                { label: "Abrir gestor de archivos", key: "Super+E", command: ["sh", "-c", "\"$HOME/.config/quickshell/sea-shell/sea-files-launch.sh\" \"$HOME\""] },
+                { label: "Alternar flotante", key: "Super+V", dispatch: "hl.dsp.window.float({ action = 'toggle' })" }
             ];
         } else if (isBrowser) {
             actionsItems = [
-                { label: "New Tab", key: "Ctrl+T" },
-                { label: "New Window", key: "Ctrl+N" },
-                { label: "New Private Window", key: "Ctrl+Shift+P" },
+                { label: "Nueva pestaña", key: "Ctrl+T" },
+                { label: "Nueva ventana", key: "Ctrl+N" },
+                { label: "Nueva ventana privada", key: "Ctrl+Shift+P" },
                 { sep: true },
-                { label: "Downloads", key: "Ctrl+J" },
-                { label: "History", key: "Ctrl+H" },
-                { label: "Reload Page", key: "Ctrl+R" }
+                { label: "Descargas", key: "Ctrl+J" },
+                { label: "Historial", key: "Ctrl+H" },
+                { label: "Recargar página", key: "Ctrl+R" }
             ];
         } else if (isEditor) {
             actionsItems = [
-                { label: "Command Palette", key: "Ctrl+Shift+P" },
-                { label: "New File", key: "Ctrl+N" },
-                { label: "Toggle Terminal", key: "Ctrl+`" },
-                { label: "Toggle Sidebar", key: "Ctrl+B" },
+                { label: "Paleta de comandos", key: "Ctrl+Shift+P" },
+                { label: "Nuevo archivo", key: "Ctrl+N" },
+                { label: "Alternar terminal", key: "Ctrl+`" },
+                { label: "Alternar barra lateral", key: "Ctrl+B" },
                 { sep: true },
-                { label: "Save All", key: "Ctrl+K S" }
+                { label: "Guardar todo", key: "Ctrl+K S" }
             ];
         } else if (isMedia) {
             actionsItems = [
@@ -307,8 +307,8 @@ Item {
 
         return [
             { label: "Actions", enabled: true, items: actionsItems },
-            { label: "Window", enabled: true, items: windowItems },
-            { label: "Tools", enabled: true, items: toolsItems }
+            { label: "Ventana", enabled: true, items: windowItems },
+            { label: "Herramientas", enabled: true, items: toolsItems }
         ];
     }
 
@@ -379,10 +379,10 @@ Item {
 
         out.push({ label: "Hide Window", key: "Super+Shift+`",
                    dispatch: "hl.dsp.window.move({ workspace = 'special:magic', follow = false })" });
-        out.push({ label: "Toggle Floating", key: "Super+V", dispatch: "hl.dsp.window.float({ action = 'toggle' })" });
-        out.push({ label: "Toggle Fullscreen", key: "Super+F", dispatch: "hl.dsp.window.fullscreen({ mode = 'maximized', action = 'toggle' })" });
+        out.push({ label: "Alternar flotante", key: "Super+V", dispatch: "hl.dsp.window.float({ action = 'toggle' })" });
+        out.push({ label: "Alternar pantalla completa", key: "Super+F", dispatch: "hl.dsp.window.fullscreen({ mode = 'maximized', action = 'toggle' })" });
         out.push({ sep: true });
-        out.push({ label: "Close Window", key: "Super+Q", dispatch: "hl.dsp.window.close()" });
+        out.push({ label: "Cerrar ventana", key: "Super+Q", dispatch: "hl.dsp.window.close()" });
         out.push({
             label: root.appWindowCount > 1
                    ? ("Quit " + root.appName + " — " + root.appWindowCount + " windows")
