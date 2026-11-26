@@ -8,7 +8,7 @@ Item {
     id: ring
     property real value: 0
     property string icon: ""
-    property color tint: "#63c7dd"
+    property color tint: "#a855f7"
     property color track: Qt.rgba(0.5, 0.5, 0.5, 0.22)
     property color ink: "white"
     property real stroke: 5

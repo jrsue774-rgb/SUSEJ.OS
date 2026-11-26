@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="sea" x1="0" y1="8" x2="64" y2="56" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#a2e2e8"/>
-      <stop offset="0.5" stop-color="#63c7dd"/>
+      <stop offset="0.5" stop-color="#a855f7"/>
       <stop offset="1" stop-color="#4a9fd4"/>
     </linearGradient>
   </defs>

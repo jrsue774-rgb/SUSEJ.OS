@@ -34,7 +34,7 @@ Scope {
     // machine, so it is read when that screen is reached rather than at startup.
     onStepChanged: if (step === 5 && root.defRoles.length === 0) root.defRefresh()
     readonly property int steps: 7
-    readonly property var stepNames: ["Welcome", "Look", "Wallpaper", "The bar", "Menus", "Default apps", "All set"]
+    readonly property var stepNames: ["Bienvenida", "Apariencia", "Fondo de pantalla", "La barra", "Menús", "Apps por defecto", "Todo listo"]
     readonly property color groupFill: Tok.surface
     readonly property color groupRule: Tok.alpha(Tok.ink, Tok.light ? 0.085 : 0.11)
     readonly property color rowHover:  Tok.alpha(Tok.ink, Tok.light ? 0.05 : 0.075)
@@ -63,7 +63,7 @@ Scope {
     // ---------- current values, so the tour opens on what is actually set ----------
     property string curMode: "dark"
     property bool   curMatugen: false
-    property string curAccent: "#63c7dd"
+    property string curAccent: "#a855f7"
     property string curWsStyle: "grow"
     property string curWsLabel: "arabic"
     property string curBarShape: "bar"

@@ -24,7 +24,7 @@ import QtQuick
 
 Scope {
     id: root
-    property string accent: "#63c7dd"
+    property string accent: "#a855f7"
     property bool cfgLight: false
     property real cfgRadius: 14
     property real cfgScale: 0
@@ -314,7 +314,7 @@ Scope {
         {l:"Screenshot",      s:"capture · copy · OCR",     i:"photo_camera",       c:"qs -c sea-shell ipc call screenshot toggle"},
         {l:"Record screen",   s:"screen recorder",          i:"videocam",           c:"qs -c sea-shell ipc call recorder toggle"},
         {l:"Keybinds",        s:"cheat-sheet",              i:"keyboard",           c:"~/.config/quickshell/sea-shell/sea-toggle.sh keybinds"},
-        {l:"Power menu",      s:"lock · suspend · off",     i:"power_settings_new", c:"~/.config/quickshell/sea-shell/sea-toggle.sh power"},
+        {l:"Menú de energía", s:"bloquear suspender apagar lock suspend off", i:"power_settings_new", c:"~/.config/quickshell/sea-shell/sea-toggle.sh power"},
         {l:"Caffeine mode",   s:"toggle screen idle sleeping",i:"coffee",            c:"qs -c sea-shell ipc call shell toggleIdle"},
         {l:"Pick a colour",   s:"copies the hex · SUPER+SHIFT+C",i:"colorize",       c:"sh ~/.config/quickshell/sea-shell/sea-colorpick.sh"},
         {l:"Color Studio",    s:"eyedropper history · contrast · ramp", i:"palette",  c:"qs -c sea-shell ipc call colors toggle"},
@@ -327,13 +327,13 @@ Scope {
         {l:"Screen Ruler",    s:"measure pixels & aspect · SUPER+ALT+R",i:"straighten",          c:"qs -c sea-shell ipc call ruler toggle"},
         {l:"OCR & Translate", s:"screen region translate · SUPER+SHIFT+T", i:"translate",        c:"qs -c sea-shell ipc call translate ocr"},
         {l:"Cast a bottle",   s:"delayed reminder · launcher !note", i:"sailing",     c:"qs -c sea-shell ipc call launcher bottle"},
-        {l:"Lock",            s:"loginctl lock-session",    i:"lock",               c:"~/.config/quickshell/sea-shell/sea-lock.sh"},
-        {l:"Suspend",         s:"systemctl suspend",        i:"bedtime",            c:"systemctl suspend"},
-        {l:"Reboot",          s:"systemctl reboot",         i:"restart_alt",        c:"systemctl reboot", warn:true},
-        {l:"Shut down",       s:"systemctl poweroff",       i:"mode_off_on",        c:"systemctl poweroff", warn:true},
-        {l:"Log out",         s:"end Hyprland session",     i:"logout",             c:"systemctl --user is-active -q 'wayland-wm@*.service' && uwsm stop || { hyprctl dispatch 'hl.dsp.exit()'; sleep 3; loginctl terminate-session self; }", warn:true},
-        {l:"Reload Hyprland", s:"hyprctl reload",           i:"refresh",            c:"hyprctl reload"},
-        {l:"Restart bar",     s:"seashell supervisor",      i:"replay",             c:"sh ~/.config/quickshell/sea-shell/sea-bar-supervisor.sh --restart"}
+        {l:"Bloquear",        s:"bloquear pantalla lock loginctl lock-session", i:"lock", c:"~/.config/quickshell/sea-shell/sea-lock.sh"},
+        {l:"Suspender",       s:"suspender suspend systemctl suspend", i:"bedtime", c:"systemctl suspend"},
+        {l:"Reiniciar",       s:"reiniciar reboot systemctl reboot", i:"restart_alt", c:"systemctl reboot", warn:true},
+        {l:"Apagar",          s:"apagar shut down poweroff systemctl poweroff", i:"mode_off_on", c:"systemctl poweroff", warn:true},
+        {l:"Cerrar sesión",   s:"cerrar sesión logout end Hyprland session", i:"logout", c:"systemctl --user is-active -q 'wayland-wm@*.service' && uwsm stop || { hyprctl dispatch 'hl.dsp.exit()'; sleep 3; loginctl terminate-session self; }", warn:true},
+        {l:"Recargar Hyprland", s:"recargar hyprland reload", i:"refresh", c:"hyprctl reload"},
+        {l:"Reiniciar barra", s:"reiniciar barra seashell supervisor", i:"replay", c:"sh ~/.config/quickshell/sea-shell/sea-bar-supervisor.sh --restart"}
     ]
 
     // ---------- process kill mode (:kill <query>) ----------

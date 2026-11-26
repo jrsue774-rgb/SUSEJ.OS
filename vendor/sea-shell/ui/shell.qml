@@ -1689,7 +1689,7 @@ ShellRoot {
         if (h <= 1440) return 1.0;
         return Math.min(2.5, h / 1080);
     }
-    property string cfgAccent: "#63c7dd"
+    property string cfgAccent: "#a855f7"
     property string cfgFont: Tok.resolveFont("Inter")
     property bool   cfgLight: false          // dark (default) ↔ light palette
     property string cfgBarFill: "matugen"    // top-bar fill: matugen (accent-tinted) · black · white
@@ -2530,7 +2530,7 @@ ShellRoot {
 
     // Popup readability is independent of bar transparency and the window behind it.
     readonly property real dropOpacity: Tok.glassAlpha
-    Process { running: true; command: ["sh","-c","d=\"$HOME/.config/sea-shell\"; mkdir -p \"$d\"; touch \"$d/kitty-matugen.conf\"; [ -f \"$d/appearance.json\" ] || printf '{\"radius\":14,\"opacity\":0.80,\"height\":42,\"accent\":\"#63c7dd\",\"font\":\"Inter\"}' > \"$d/appearance.json\"; echo \"$d/appearance.json\""]
+    Process { running: true; command: ["sh","-c","d=\"$HOME/.config/sea-shell\"; mkdir -p \"$d\"; touch \"$d/kitty-matugen.conf\"; [ -f \"$d/appearance.json\" ] || printf '{\"radius\":14,\"opacity\":0.80,\"height\":42,\"accent\":\"#a855f7\",\"font\":\"Inter\"}' > \"$d/appearance.json\"; echo \"$d/appearance.json\""]
         // Seeding only. It used to also be what TOLD the FileView below where the file is,
         // which meant the bar's own colours waited on a shell fork before they could even
         // start loading — the second half of the blue flash. The path is known without

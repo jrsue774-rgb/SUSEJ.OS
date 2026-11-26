@@ -9,7 +9,7 @@ import QtQuick.Shapes
 Item {
     id: root
     property real size: 24
-    property color color: "#63c7dd"
+    property color color: "#a855f7"
     implicitWidth: size; implicitHeight: size
 
     // authored at 64×64 then scaled to `size` from the top-left corner

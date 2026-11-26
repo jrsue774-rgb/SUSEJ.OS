@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.3.17] - 2026-11-26
+
+- Acento violeta fijo: `assets/logo.svg`, `shell.qml` (`cfgAccent` y `appearance.json` por defecto), `welcome.qml` (`curAccent`), y colores de reserva visibles en `BatteryRing`, `BarLogo`, `CachyLogo`, `AppearancePreview`, `Launcher`, `DesktopItem`, `ColorStudio`, `screenshot-editor` e `IndFilePreview` → `#a855f7`. **No se tocó** la paleta de opciones de `settings.qml` ni la de `welcome.qml:422`.
+- D lote 1: menú de energía y barra al español (`SettingsPagePower.qml`, `AudioDrop.qml`, `BatteryDrop.qml`).
+- Creado `scripts/sync-ui.sh` (sincroniza `vendor/sea-shell/{ui,assets,scripts}` → `airootfs/root/.config/quickshell/sea-shell/`, 329 archivos). Ejecutado.
+- Parche en caliente en `/media/susej_compartido/ui-patch/`: `apply.sh` (copia SOLO los archivos modificados + `appearance.json` y reinicia) y `set-edge.sh top|bottom|left|right` (usa `python3`, paquete `python` confirmado en `packages.x86_64`; `jq` NO está en la ISO).
+- Validación: `qmllint` sin errores en los 14 QML modificados. `qs` no está disponible en esta máquina, así que **no se cargó la shell de verdad**. Sin reconstruir ISO.
+
+## [0.3.16] - 2026-11-25
+
+- ISO reconstruida con español y textos de energía (`build_exit=0`) sobre el mismo nombre: `out/susej-2026.11.24-DIAGFIX2-x86_64.iso` — 3.158.835.200 bytes (~3,0 GB), SHA-256 `8e6e32e9ffa1affceadb3d98ce918fc7e81770205b231a7b823d5a1f6a477e95`.
+- Primer intento fallido: `locales` no existe en los repos actuales (`error: target not found: locales`). Corregido: `locale-gen` ya viene en `glibc`, así que se quitó el paquete. Segundo intento abortado: el script `customize_airootfs.sh` hacía que `arch-chroot` dejara `/proc` montado dentro de `work/`; se eliminó el script y su entrada en `file_permissions`, se desmontó y se reconstruyó limpio.
+- Verificado sin montar: `etc/locale.conf` con `LANG=es_ES.UTF-8` y categorías `LC_*`, `etc/locale.gen` con `es_ES.UTF-8 UTF-8`, `usr/lib/locale/locale-archive` presente y `LOCPATH=… locale -a` devuelve `es_ES.utf8`. Textos dentro del ISO: «Apagar», «Mantén pulsado para», «Bienvenida», «Idioma y región», «Menú de energía». `.zprofile` mantiene `llvmpipe` + `--i-am-really-stupid`.
+- Sin `customize_airootfs.sh` dentro del ISO. `out/` sigue con una sola ISO.
+- **No probado en VM todavía**: los clics de `Apagar`/`Reiniciar`/`Cerrar sesión` requieren mantener pulsado ~0,75 s por diseño; los textos ahora lo indican en español.
+
+## [0.3.15] - 2026-11-25 (sin reconstruir ISO)
+
+- España real en el arranque: `locale.conf` pasa de `C.UTF-8` a `LANG=es_ES.UTF-8` + categorías `LC_*`; nuevo `etc/locale.gen` con `es_ES.UTF-8 UTF-8`; añadido paquete `locales`; nuevo `root/customize_airootfs.sh` (contenido: `#!/usr/bin/env bash`, `set -euo pipefail`, `locale-gen`) que mkarchiso ejecuta en el chroot para generar el locale durante la build.
+- Traducidos los textos visibles que faltaban: `PowerMenu.qml` (Bloquear, Suspender, Cerrar sesión, Reiniciar, Apagar, UEFI, Gran pantalla y descripciones), `LockSurface.qml` (Suspender/Reiniciar/Apagar), `Launcher.qml` (Menú de energía, Bloquear, Suspender, Reiniciar, Apagar, Cerrar sesión, Recargar Hyprland, Reiniciar barra + palabras clave en español), `welcome.qml` stepNames (Bienvenida, Apariencia, Fondo de pantalla, La barra, Menús, Apps por defecto, Todo listo), `ProfileCard.qml` (Bienvenido), `GlobalMenu.qml` (Bloquear pantalla, Menú de energía), `BigPictureScene.qml` (Energía, Suspender, Volver al escritorio, Cerrar sesión, Reiniciar, Apagar) y `SettingsPageLanguage.qml` (Idioma y región, Idioma del sistema, etc.).
+- Sincronizados `vendor/sea-shell/ui` ↔ `airootfs/root/.config/quickshell/sea-shell` (8 archivos, hashes idénticos).
+- Causa de «los botones no funcionan» identificada en `PowerMenu.qml`: `Cerrar sesión`, `Reiniciar` y `Apagar` son `hold:true` y se ejecutan solo si se mantiene pulsado ~750 ms (`onPressed` + `NumberAnimation`); un clic rápido llama a `press()` y luego a `release()`, que cancela la acción. `Bloquear` y `Suspender` sí actúan con un clic. Textos visibles restantes traducidos: «Mantén pulsado para …», «Suelta para cancelar», «Mantén pulsado para confirmar.», «Apagando a las …», «Apagar en», «Cancelar» y «←→ elegir · ⏎ aceptar · l s o r p · esc cerrar». **Pendiente de autorización para reconstruir la ISO**: los cambios aún no están en `out/`.
+
 ## [0.3.14] - 2026-11-25
 
 - ISO reconstruida con todos los cambios de Etapas 2 y 3 y traducciones al español (`pkexec bash /home/carmen/Projects/susej/scripts/build.sh perfil-wayland`, `build_exit=0`). Resultado: `out/susej-2026.11.24-DIAGFIX2-x86_64.iso` — 3.158.835.200 bytes (~3,0 GB), etiqueta `SUSEJ_202611`. Verificado sin montar: `cfgScale: 0.8`, `accentRaw: "#a855f7"`, `text: "SUSEJ OS"`, textos en español (`Sonido`, `Pantallas`, `Apariencia`, `Un escritorio para Hyprland`, etc.), hashes idénticos vendor↔ISO. Sin errores de paquetes (14 `mkinitcpio` warnings de firmware, normales).
