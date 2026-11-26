@@ -7926,12 +7926,12 @@ ShellRoot {
                         Column { id: pwrCol; anchors.fill: pwrDrop.card; anchors.margins: 12; spacing: 8
                             ProfileCard { width: parent.width; height: Math.max(60, implicitHeight - 14); compact: true; flat: true
                                 profile: root.userProfile
-                                subtitle: "Up " + pwrDrop.up + (UPower.displayDevice && UPower.displayDevice.isLaptopBattery
+                                subtitle: "Activo " + pwrDrop.up + (UPower.displayDevice && UPower.displayDevice.isLaptopBattery
                                     ? "  ·  " + Math.round((UPower.displayDevice.percentage || 0) * 100) + "%" : "")
                             }
                             // the two that lose nothing, side by side
                             Row { width: parent.width; spacing: 8
-                                Repeater { model: [{i:"lock",l:"Lock",c:root.seaScripts + "sea-lock.sh"}, {i:"bedtime",l:"Suspend",c:"systemctl suspend"}]
+                                Repeater { model: [{i:"lock",l:"Bloquear",c:root.seaScripts + "sea-lock.sh"}, {i:"bedtime",l:"Suspender",c:"systemctl suspend"}]
                                     delegate: Rectangle { required property var modelData
                                         width: (pwrCol.width - 8) / 2; height: 58; radius: Tok.rCard
                                         color: qma.pressed ? Tok.alpha(Tok.accent, 0.2) : qma.containsMouse ? Tok.alpha(Tok.ink, 0.1) : Tok.alpha(Tok.ink, 0.06)
@@ -7942,9 +7942,9 @@ ShellRoot {
                                         MouseArea { id: qma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                             onClicked: pwrDrop.go(modelData.c) } } } }
                             // the three that end your work: hold
-                            Repeater { model: [{i:"logout",l:"Log out",c:"systemctl --user is-active -q 'wayland-wm@*.service' && uwsm stop || { hyprctl dispatch 'hl.dsp.exit()'; sleep 3; loginctl terminate-session self; }",col:Tok.warn},
-                                               {i:"restart_alt",l:"Restart",c:"systemctl reboot",col:Tok.warn},
-                                               {i:"power_settings_new",l:"Shut down",c:"systemctl poweroff",col:Tok.crit}]
+                            Repeater { model: [{i:"logout",l:"Cerrar sesión",c:"systemctl --user is-active -q 'wayland-wm@*.service' && uwsm stop || { hyprctl dispatch 'hl.dsp.exit()'; sleep 3; loginctl terminate-session self; }",col:Tok.warn},
+                                               {i:"restart_alt",l:"Reiniciar",c:"systemctl reboot",col:Tok.warn},
+                                               {i:"power_settings_new",l:"Apagar",c:"systemctl poweroff",col:Tok.crit}]
                                 delegate: Rectangle { required property var modelData
                                     readonly property bool held: pwrDrop.holdL === modelData.l
                                     width: parent.width; height: 38; radius: Tok.r; clip: true
@@ -7955,26 +7955,26 @@ ShellRoot {
                                     Row { anchors.left: parent.left; anchors.leftMargin: 12; anchors.verticalCenter: parent.verticalCenter; spacing: 12
                                         Sym { anchors.verticalCenter: parent.verticalCenter; text: modelData.i; sz: 18; color: held || pw.containsMouse ? modelData.col : Tok.ink2 }
                                         Text { anchors.verticalCenter: parent.verticalCenter
-                                            text: held ? "Keep holding to " + modelData.l.toLowerCase() : modelData.l
+                                            text: held ? "Mantén pulsado para " + modelData.l.toLowerCase() : modelData.l
                                             color: held ? modelData.col : Tok.ink; font.pixelSize: 13; font.family: Tok.sans } }
                                     Text { anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter
-                                        visible: pw.containsMouse && !held; text: "Hold"; color: Tok.ink3; font.pixelSize: 11; font.family: Tok.sans }
+                                        visible: pw.containsMouse && !held; text: "Mantén"; color: Tok.ink3; font.pixelSize: 11; font.family: Tok.sans }
                                     MouseArea { id: pw; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                         onPressed: { pwrDrop.holdL = modelData.l; pwrHold.cmd = modelData.c; pwrHold.restart() }
                                         onReleased: pwrDrop.release(); onCanceled: pwrDrop.release() } } }
                             Rectangle { width: parent.width; height: 1; color: Tok.alpha(Tok.ink, 0.08) }
                             Item { width: parent.width; height: 26
                                 Text { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                                    text: pwrDrop.laterAt ? "Shutting down at " + pwrDrop.laterAt : ""
+                                    text: pwrDrop.laterAt ? "Apagando a las " + pwrDrop.laterAt : ""
                                     color: Tok.warn; font.pixelSize: 11; font.family: Tok.sans }
                                 Rectangle { anchors.left: parent.left; anchors.leftMargin: 120; anchors.verticalCenter: parent.verticalCenter
                                     visible: pwrDrop.laterAt !== ""; width: cxT.implicitWidth + 16; height: 24; radius: 12
                                     color: cxMa.containsMouse ? Tok.alpha(Tok.ink, 0.08) : Tok.alpha(Tok.ink, 0.04); border.width: 0
-                                    Text { id: cxT; anchors.centerIn: parent; text: "Cancel"; color: Tok.ink; font.pixelSize: 11; font.family: Tok.sans }
+                                    Text { id: cxT; anchors.centerIn: parent; text: "Cancelar"; color: Tok.ink; font.pixelSize: 11; font.family: Tok.sans }
                                     MouseArea { id: cxMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                         onClicked: { Quickshell.execDetached(["sh","-c","systemctl --user stop sea-shutdown.timer && notify-send -i system-shutdown 'Shutdown cancelled'"]); pwrDrop.laterAt = "" } } }
                                 Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                                    text: "More options  ›"; color: moreMa.containsMouse ? Tok.accent : Tok.ink2; font.pixelSize: 11; font.family: Tok.sans
+                                    text: "Más opciones  ›"; color: moreMa.containsMouse ? Tok.accent : Tok.ink2; font.pixelSize: 11; font.family: Tok.sans
                                     MouseArea { id: moreMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                         onClicked: { root.openPop = ""; powerMenu.open() } } } } } }
                     }
