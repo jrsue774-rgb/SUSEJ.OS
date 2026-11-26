@@ -980,7 +980,7 @@ Scope {
                             spacing: Tok.s4
 
                             Group {
-                                title: "System"
+                                title: "Sistema"
                                 note: (root.loadAvg !== "—" ? "Load " + root.loadAvg : "")
                                       + (root.swapInfo !== "—" ? " · swap " + root.swapInfo : "")
                                       + ((root.netRx > 0 || root.netTx > 0) ? " · ↓ " + root.netFmt(root.netRx) + " ↑ " + root.netFmt(root.netTx) : "")
@@ -991,10 +991,10 @@ Scope {
                                     Ring { label: "CPU"; amount: root.cpuPct; tone: root.pctTone(root.cpuPct)
                                         baseColor: Tok.accent
                                         sub: root.cpuTemp > 0 ? root.cpuTemp + "°C" : "" }
-                                    Ring { label: "Memory"; amount: root.ramPct; tone: root.pctTone(root.ramPct)
+                                    Ring { label: "Memoria"; amount: root.ramPct; tone: root.pctTone(root.ramPct)
                                         baseColor: root.memColor
                                         sub: root.ramUsed + " / " + root.ramTotal + " GiB" }
-                                    Ring { label: "Disk"; amount: root.diskPct; tone: root.pctTone(root.diskPct)
+                                    Ring { label: "Disco"; amount: root.diskPct; tone: root.pctTone(root.diskPct)
                                         baseColor: root.diskColor
                                         sub: root.diskUsed }
                                     Ring { visible: root.gpuName !== ""; label: "GPU"; amount: root.gpuUtil
@@ -1014,10 +1014,10 @@ Scope {
                                     Layout.fillWidth: true
                                     Layout.topMargin: 2
                                     spacing: Tok.s3
-                                    IndText { text: "Last minute"; sz: Tok.tData; color: Tok.ink2; font.weight: Font.DemiBold }
+                                    IndText { text: "Último minuto"; sz: Tok.tData; color: Tok.ink2; font.weight: Font.DemiBold }
                                     IndText {
                                         visible: root.cpuHistory.length < 4
-                                        text: "Sampling…"
+                                        text: "Muestreando…"
                                         sz: Tok.tLabel; color: Tok.ink3
                                     }
                                     Item { Layout.fillWidth: true }
@@ -1072,7 +1072,7 @@ Scope {
                             }
 
                             Group {
-                                title: "Graphics"
+                                title: "Gráficos"
                                 note: root.gpuName
                                 notePill: true
                                 visible: root.gpuName !== ""
@@ -1080,13 +1080,13 @@ Scope {
                                 RowLayout {
                                     Layout.fillWidth: true
                                     spacing: Tok.s3
-                                    Fact { icon: "device_thermostat"; label: "Temperature"; turn: -0.08
+                                    Fact { icon: "device_thermostat"; label: "Temperatura"; turn: -0.08
                                         value: root.gpuTemp + "°C"; tone: root.tempTone(root.gpuTemp) }
                                     Rectangle { implicitWidth: 1; Layout.fillHeight: true; Layout.topMargin: 2; Layout.bottomMargin: 2; color: Tok.rule }
-                                    Fact { icon: "bolt"; label: "Power"; turn: 0.12
+                                    Fact { icon: "bolt"; label: "Energía"; turn: 0.12
                                         value: root.gpuPower + " W" }
                                     Rectangle { implicitWidth: 1; Layout.fillHeight: true; Layout.topMargin: 2; Layout.bottomMargin: 2; color: Tok.rule }
-                                    Fact { icon: "memory"; label: "Video memory"; turn: 0.28
+                                    Fact { icon: "memory"; label: "Memoria de vídeo"; turn: 0.28
                                         value: root.gpuVramUsed + " GB"; sub: "/ " + root.gpuVramTotal
                                         tone: root.pctTone(root.vramPct)
                                         barAmount: root.vramPct / 100 }
@@ -1094,7 +1094,7 @@ Scope {
                             }
 
                             Group {
-                                title: "Processes"
+                                title: "Procesos"
                                 fill: true
                                 headerExtra: [
                                     Rectangle {
@@ -1141,7 +1141,7 @@ Scope {
                                     Layout.leftMargin: 6
                                     Layout.rightMargin: 6
                                     spacing: Tok.s3
-                                    IndText { text: "Name"; sz: Tok.tLabel; color: Tok.ink3; font.weight: Font.Medium; Layout.fillWidth: true }
+                                    IndText { text: "Nombre"; sz: Tok.tLabel; color: Tok.ink3; font.weight: Font.Medium; Layout.fillWidth: true }
                                     IndText { text: "CPU"; sz: Tok.tLabel; font.weight: root.procSort === "cpu" ? Font.DemiBold : Font.Medium
                                         color: root.procSort === "cpu" ? Tok.ink2 : Tok.ink3
                                         Layout.preferredWidth: 100 + Tok.s3 + 52; horizontalAlignment: Text.AlignRight }
@@ -1215,7 +1215,7 @@ Scope {
                                                     IndText {
                                                         anchors.centerIn: parent
                                                         visible: procRow.armed
-                                                        text: "Kill?"; sz: 10; font.weight: Font.DemiBold; color: "white"
+                                                        text: "¿Matar?"; sz: 10; font.weight: Font.DemiBold; color: "white"
                                                     }
                                                     Sym {
                                                         anchors.centerIn: parent
@@ -1253,7 +1253,7 @@ Scope {
                                     Layout.fillWidth: true
                                     Layout.leftMargin: 2
                                     Layout.rightMargin: 2
-                                    IndText { text: "Controls"; sz: Tok.tDense; font.weight: Font.DemiBold; color: Tok.ink }
+                                    IndText { text: "Controles"; sz: Tok.tDense; font.weight: Font.DemiBold; color: Tok.ink }
                                     Item { Layout.fillWidth: true }
                                 }
 
@@ -1268,19 +1268,19 @@ Scope {
                                     Tile { icon: root.btOn ? "bluetooth" : "bluetooth_disabled"; label: "Bluetooth"
                                         on: root.btOn; status: root.btOn ? "On" : "Off"
                                         onClicked: root.setBt(!root.btOn) }
-                                    Tile { icon: "coffee"; label: "Caffeine"
+                                    Tile { icon: "coffee"; label: "Cafeína"
                                         on: root.cafOn; status: root.cafOn ? "Screen awake" : "Off"
                                         onClicked: root.setCaf(!root.cafOn) }
-                                    Tile { icon: root.muted ? "volume_off" : "volume_up"; label: "Sound"
+                                    Tile { icon: root.muted ? "volume_off" : "volume_up"; label: "Sonido"
                                         on: !root.muted; status: root.muted ? "Muted" : "On"
                                         onClicked: root.setMute(!root.muted) }
                                 }
                                 RowLayout {
                                     Layout.fillWidth: true
                                     spacing: Tok.s2
-                                    Action { icon: "lock"; label: "Lock"
+                                    Action { icon: "lock"; label: "Bloquear"
                                         onClicked: { Quickshell.execDetached(["sh","-c","~/.config/quickshell/sea-shell/sea-lock.sh"]); root.close() } }
-                                    Action { icon: "wallpaper"; label: "Wallpapers"
+                                    Action { icon: "wallpaper"; label: "Fondos de pantalla"
                                         onClicked: { Quickshell.execDetached(["sh","-c","~/.config/quickshell/sea-shell/sea-toggle.sh wallpaper"]); root.close() } }
                                 }
 
@@ -1411,7 +1411,7 @@ Scope {
                             }
 
                             Group {
-                                title: "Today"
+                                title: "Hoy"
                                 note: root.usageRows.length > 0 ? root.usageFmt(root.usageTotal) + " active" : ""
 
                                 ColumnLayout {
@@ -1446,13 +1446,13 @@ Scope {
                                 }
                                 IndText {
                                     visible: root.usageRows.length === 0
-                                    text: "No app focus recorded yet today."
+                                    text: "Aún no se registró el enfoque de ninguna app hoy."
                                     sz: Tok.tDense; color: Tok.ink3
                                 }
                             }
 
                             Group {
-                                title: "Tasks"
+                                title: "Tareas"
                                 note: root.todoList.length ? root.todoOpen + " of " + root.todoList.length + " open" : ""
                                 fill: true
 
@@ -1492,7 +1492,7 @@ Scope {
                                             IndText {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 visible: tdIn.text === ""
-                                                text: "New task · @YYYY-MM-DD"
+                                                text: "Nueva tarea · @YYYY-MM-DD"
                                                 sz: Tok.tDense
                                                 color: Tok.ink3
                                             }
@@ -1594,11 +1594,11 @@ Scope {
                                         }
                                         IndText {
                                             anchors.horizontalCenter: parent.horizontalCenter
-                                            text: "All clear"; sz: Tok.tDense; font.weight: Font.Medium; color: Tok.ink2
+                                            text: "Todo despejado"; sz: Tok.tDense; font.weight: Font.Medium; color: Tok.ink2
                                         }
                                         IndText {
                                             anchors.horizontalCenter: parent.horizontalCenter
-                                            text: "Type a task above and press Enter"; sz: Tok.tLabel; color: Tok.ink3
+                                            text: "Escribe una tarea arriba y pulsa Enter"; sz: Tok.tLabel; color: Tok.ink3
                                         }
                                     }
                                 }

@@ -542,18 +542,18 @@ ShellRoot {
     // clear of the word they belong to. It was noise that read as a rendering fault, so the
     // shortcut column carries the information instead.
     readonly property var seaMenuItems: [
-        { id: "about",    label: "About sea-shell",  icon: "" },
-        { id: "settings", label: "Settings",      icon: "tune",             key: "Super+S" },
+        { id: "about",    label: "Acerca de sea-shell",  icon: "" },
+        { id: "settings", label: "Ajustes",       icon: "tune",             key: "Super+S" },
         { sep: true },
-        { id: "dash",     label: "Dashboard",        icon: "space_dashboard",  key: "Super+D" },
-        { id: "wall",     label: "Wallpaper",     icon: "wallpaper",        key: "Super+Shift+W" },
-        { id: "keys",     label: "Keybinds",      icon: "keyboard",         key: "Super+K" },
+        { id: "dash",     label: "Panel",          icon: "space_dashboard",  key: "Super+D" },
+        { id: "wall",     label: "Fondo de pantalla", icon: "wallpaper",        key: "Super+Shift+W" },
+        { id: "keys",     label: "Atajos",        icon: "keyboard",         key: "Super+K" },
         { sep: true },
-        { id: "launcher", label: "Applications",  icon: "apps",             key: "Super+Space" },
+        { id: "launcher", label: "Aplicaciones",  icon: "apps",             key: "Super+Space" },
         { sep: true },
-        { id: "lock",     label: "Lock Screen",      icon: "lock",             key: "Super+Alt+L" },
-        { id: "sleep",    label: "Sleep",            icon: "bedtime" },
-        { id: "power",    label: "Power",         icon: "power_settings_new", key: "Super+Esc" }
+        { id: "lock",     label: "Bloquear pantalla", icon: "lock",             key: "Super+Alt+L" },
+        { id: "sleep",    label: "Suspender",       icon: "bedtime" },
+        { id: "power",    label: "Energía",        icon: "power_settings_new", key: "Super+Esc" }
     ]
     function seaMenuRun(id) {
         root.openPop = "";
@@ -4638,7 +4638,7 @@ ShellRoot {
         var title = "" + ((t.wayland && t.wayland.title) || ipc.title || "");
         var m = id.match(/steam_app_(\d+)/);
         if (m) return { appid: m[1], title: title.length ? title : ("Steam " + m[1]) };
-        if (/gamescope/i.test(id)) return { appid: "", title: title.length ? title : "Game" };
+        if (/gamescope/i.test(id)) return { appid: "", title: title.length ? title : "Juego" };
         // Lutris and Twintail games run under Wine/Proton: the class is the .exe (or Proton's
         // steam_app_default), and Minecraft's is its version; none says which game, so the
         // process is asked once.
@@ -5077,7 +5077,7 @@ ShellRoot {
         var all = root.notes.slice();
         for (var k in root.noteObjs) root.noteRelease(k);
         root.notes = []; popupModel.clear(); root.saveNotes();
-        if (all.length) { root.noteUndo = { label: "Cleared " + all.length + " notifications", items: all }; noteUndoT.restart() }
+        if (all.length) { root.noteUndo = { label: "Se borraron " + all.length + " notificaciones", items: all }; noteUndoT.restart() }
     }
 
     // ---------- OSD (volume + brightness) ----------
@@ -6293,7 +6293,7 @@ ShellRoot {
                                 Sym { anchors.verticalCenter: parent.verticalCenter
                                     text: "volume_up"; sz: 13; color: theme.sub }
                                 Text { anchors.verticalCenter: parent.verticalCenter
-                                    text: "Output"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                    text: "Salida"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                 Text { anchors.verticalCenter: parent.verticalCenter
                                     text: root.outputLabel; elide: Text.ElideRight
                                     color: theme.sub
@@ -6330,7 +6330,7 @@ ShellRoot {
                                 width: parent.width; height: 24
                                 Text { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                                     width: Math.max(0,parent.width-lyricHeaderActions.width-12); elide: Text.ElideRight
-                                    text: "Lyrics"; color: theme.text; font.pixelSize: 12; font.bold: true; font.family: Tok.sans }
+                                    text: "Letra"; color: theme.text; font.pixelSize: 12; font.bold: true; font.family: Tok.sans }
                                 Row { id: lyricHeaderActions; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; spacing: 6
                                     Repeater { model: [{k:"r",l:"あ→a"},{k:"t",l:"EN"}]
                                         delegate: Rectangle { required property var modelData
@@ -6343,15 +6343,15 @@ ShellRoot {
                                         }
                                     }
                                     Text { anchors.verticalCenter: parent.verticalCenter; visible: root.lyricsState==="ok"
-                                        text: "Synced"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                        text: "Sincronizada"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                 }
                             }
                             Rectangle { width: parent.width; height: 1; color: theme.a(theme.iris,0.2) }
                             // height was hardcoded to `- 34` against a header that has since grown a
                             // row of 18px chips, so the list ran past the bottom of the panel
                             Item { width: parent.width; height: parent.height - 44
-                                Text { anchors.centerIn: parent; visible: root.lyricsState==="loading"; text: "Fetching lyrics…"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
-                                Text { anchors.centerIn: parent; visible: root.lyricsState==="none"; text: "No lyrics found"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                Text { anchors.centerIn: parent; visible: root.lyricsState==="loading"; text: "Buscando letra…"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                Text { anchors.centerIn: parent; visible: root.lyricsState==="none"; text: "No se encontró letra"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                 // synced: follows playback, current line highlighted, click to seek
                                 ListView { id: lyrView; anchors.fill: parent; visible: root.lyricsState==="ok"; clip: true
                                     model: root.lyrics; spacing: 3
@@ -6413,7 +6413,7 @@ ShellRoot {
                         Column { id: detailsCol; width: infoScroll.width; spacing: 6
                             Row { width: parent.width; spacing: 6
                                 Sym { anchors.verticalCenter: parent.verticalCenter; text: "info"; sz: 15; color: theme.iris }
-                                Text { anchors.verticalCenter: parent.verticalCenter; text: "Track details"; color: theme.text; font.pixelSize: 12; font.bold: true; font.family: Tok.sans } }
+                                Text { anchors.verticalCenter: parent.verticalCenter; text: "Detalles de la pista"; color: theme.text; font.pixelSize: 12; font.bold: true; font.family: Tok.sans } }
                             Rectangle { width: parent.width; height: 1; color: theme.a(theme.iris,0.2) }
                             // detail rows (static ones via a model; live time rows bound directly so they don't rebuild the list)
                             Column { id: infoRows; width: parent.width; spacing: 6
@@ -6461,11 +6461,11 @@ ShellRoot {
                                             mono: true; sz: 11; text: modelData.v; color: theme.text } }
                                 }
                                 Item { width: infoRows.width; height: 16
-                                    Text { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; text: "Elapsed"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                    Text { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; text: "Transcurrido"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                     Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; horizontalAlignment: Text.AlignRight
                                         text: root.fmtTime(root.mprisPos); color: theme.text; font.pixelSize: 11; font.family: Tok.sans } }
                                 Item { width: infoRows.width; height: 16
-                                    Text { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; text: "Remaining"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                    Text { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; text: "Restante"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                     Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; horizontalAlignment: Text.AlignRight
                                         text: "-" + root.fmtTime(Math.max(0,(root.player?root.player.length:0)-root.mprisPos)); color: theme.text; font.pixelSize: 11; font.family: Tok.sans } } }
                         }
@@ -6889,7 +6889,7 @@ ShellRoot {
                                 Item { Layout.fillWidth: true; width: parent.width - x - refreshLbl.width - 4; height: 1 }
                                 Text {
                                     id: refreshLbl
-                                    text: "Refresh"
+                                    text: "Actualizar"
                                     color: theme.sub; font.pixelSize: 11; font.family: Tok.sans
                                     anchors.verticalCenter: parent.verticalCenter
                                     MouseArea { anchors.fill: parent; anchors.margins: -6; cursorShape: Qt.PointingHandCursor; onClicked: root.refreshGithub(true) }
@@ -6972,7 +6972,7 @@ ShellRoot {
                             Column {
                                 width: parent.width; spacing: 4
                                 visible: root.github && (root.github.repos || []).length
-                                Text { text: "Watched"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                Text { text: "Visto"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                 Repeater {
                                     model: (root.github && root.github.repos) ? root.github.repos.slice(0, 4) : []
                                     delegate: Row {
@@ -7005,7 +7005,7 @@ ShellRoot {
                                 width: parent.width; spacing: 6
                                 Text {
                                     width: parent.width
-                                    text: "Focus"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans
+                                    text: "Enfoque"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans
                                 }
                                 Flow {
                                     width: parent.width; spacing: 6
@@ -7067,7 +7067,7 @@ ShellRoot {
                                     Text {
                                         anchors.fill: parent; verticalAlignment: Text.AlignVCenter
                                         visible: !totemSearch.text && !totemSearch.activeFocus
-                                        text: "Search accounts…"
+                                        text: "Buscar cuentas…"
                                         color: theme.faint; font.pixelSize: 12; font.family: Tok.sans
                                     }
                                 }
@@ -7174,7 +7174,7 @@ ShellRoot {
                                 Rectangle {
                                     height: 28; radius: 8; width: openLbl.implicitWidth + 16
                                     color: Tok.alpha(Tok.ink, 0.08)
-                                    Text { id: openLbl; anchors.centerIn: parent; text: "Open Totem"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                    Text { id: openLbl; anchors.centerIn: parent; text: "Abrir Totem"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.openTotemApp() }
                                 }
                             }
@@ -7281,7 +7281,7 @@ ShellRoot {
                             Column {
                                 width: parent.width; spacing: 6
                                 visible: aiDays.count > 1
-                                Text { text: "This week"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                Text { text: "Esta semana"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                 Row {
                                     width: parent.width
                                     Repeater {
@@ -7352,14 +7352,14 @@ ShellRoot {
                         cardW: 340; cardH: updCol.implicitHeight + 30
                         Column { id: updCol; anchors.fill: updDrop.card; anchors.margins: 15; spacing: 10
                             Row { width: parent.width
-                                Text { text: "Updates"; color: theme.text; font.pixelSize: 15; font.family: Tok.sans; font.bold: true }
+                                Text { text: "Actualizaciones"; color: theme.text; font.pixelSize: 15; font.family: Tok.sans; font.bold: true }
                                 Item { width: parent.width - 120; height: 1 }
                                 Text { text: root.updChecking ? "checking…" : (root.updRepo + " repo · " + root.updAur + " aur")
                                     color: theme.sub; font.pixelSize: 11; font.family: Tok.mono } }
                             Rectangle { width: parent.width; height: 1; color: theme.a(theme.iris, 0.16) }
 
                             Text { visible: root.updTotal === 0 && !root.updChecking
-                                text: "Everything is up to date"; color: theme.sub; font.pixelSize: 12; font.family: Tok.sans }
+                                text: "Todo está actualizado"; color: theme.sub; font.pixelSize: 12; font.family: Tok.sans }
 
                             // Capped, but the footer says by how much — a list that silently stops
                             // at 12 reads as "12 updates" when it might be 90.
@@ -7398,7 +7398,7 @@ ShellRoot {
                                     Row { anchors.centerIn: parent; spacing: 7
                                         Sym { anchors.verticalCenter: parent.verticalCenter; text: "download"; sz: 15
                                             color: updGoMa.containsMouse ? Tok.accentInk : theme.frost }
-                                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Update now"
+                                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Actualizar ahora"
                                             color: updGoMa.containsMouse ? Tok.accentInk : theme.text; font.pixelSize: 12; font.family: Tok.sans } }
                                     MouseArea { id: updGoMa; anchors.fill: parent; hoverEnabled: true
                                         enabled: root.updTotal > 0
@@ -7408,7 +7408,7 @@ ShellRoot {
                                     border.width: 0; border.color: theme.a(theme.iris, 0.16)
                                     Row { anchors.centerIn: parent; spacing: 6
                                         Sym { anchors.verticalCenter: parent.verticalCenter; text: "refresh"; sz: 15; color: theme.frost }
-                                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Check"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans } }
+                                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Comprobar"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans } }
                                     MouseArea { id: updReMa; anchors.fill: parent; hoverEnabled: true
                                         cursorShape: Qt.PointingHandCursor; onClicked: root.updRefresh() } }
                             }
@@ -7453,7 +7453,7 @@ ShellRoot {
                                     try { return !trayMenu.children || !trayMenu.children.values || trayMenu.children.values.length === 0 }
                                     catch (e) { return true }
                                 }
-                                text: "No menu"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans; leftPadding: 6; topPadding: 4
+                                text: "Sin menú"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans; leftPadding: 6; topPadding: 4
                             }
                             Repeater { model: { try { return trayMenu.children ? trayMenu.children : [] } catch(e) { return [] } }
                                 delegate: Rectangle { required property var modelData
@@ -7568,7 +7568,7 @@ ShellRoot {
                                                         delegate: Rectangle { required property int index
                                                             width: 3; height: 4 + index*2; radius: 1; anchors.bottom: parent.bottom
                                                             color: (kdeCol.dev && index < kdeCol.dev.signal) ? theme.frost : theme.a(theme.faint,0.35) } } } } } }
-                                    StatBar { width: parent.width; label: "Battery"
+                                    StatBar { width: parent.width; label: "Batería"
                                         visible: kdeCol.dev && kdeCol.dev.charge >= 0
                                         value: kdeCol.dev ? kdeCol.dev.charge : 0
                                         barColor: !kdeCol.dev ? theme.iris : (kdeCol.dev.isCharging ? theme.good : (kdeCol.dev.charge <= 20 ? theme.bad : theme.iris))
@@ -7577,7 +7577,7 @@ ShellRoot {
                             Grid { id: kdeActs; width: parent.width; columns: 2; columnSpacing: 8; rowSpacing: 8
                                 visible: root.kdeActive
                                 readonly property real cw: (width - columnSpacing) / 2
-                                KdeAct { width: kdeActs.cw; icon: "ring_volume"; label: "Ring"; tint: theme.warn
+                                KdeAct { width: kdeActs.cw; icon: "ring_volume"; label: "Timbre"; tint: theme.warn
                                     enabled: kdeCol.dev !== null && kdeCol.dev.canRing
                                     onAct: root.kdeRun(["--ring", kdeCol.dev.id]) }
                                 KdeAct { width: kdeActs.cw; icon: "wifi_tethering"; label: "Ping"
@@ -7586,13 +7586,13 @@ ShellRoot {
                                 KdeAct { width: kdeActs.cw; icon: "upload_file"; label: "send file"
                                     enabled: kdeCol.dev !== null && kdeCol.dev.canShare
                                     onAct: { root.openPop = ""; root.kdeRun(["--send-file", kdeCol.dev.id]) } }
-                                KdeAct { width: kdeActs.cw; icon: "content_paste_go"; label: "Clipboard"
+                                KdeAct { width: kdeActs.cw; icon: "content_paste_go"; label: "Portapapeles"
                                     enabled: kdeCol.dev !== null && kdeCol.dev.canShare
                                     onAct: root.kdeRun(["--send-clipboard", kdeCol.dev.id]) }
-                                KdeAct { width: kdeActs.cw; icon: "folder_open"; label: "Browse files"
+                                KdeAct { width: kdeActs.cw; icon: "folder_open"; label: "Explorar archivos"
                                     enabled: kdeCol.dev !== null && kdeCol.dev.canBrowse
                                     onAct: { root.openPop = ""; root.kdeRun(["--browse", kdeCol.dev.id]) } }
-                                KdeAct { width: kdeActs.cw; icon: "sms"; label: "Messages"
+                                KdeAct { width: kdeActs.cw; icon: "sms"; label: "Mensajes"
                                     enabled: kdeCol.dev !== null && kdeCol.dev.canSms
                                     onAct: { root.openPop = ""; root.kdeRun(["--sms", kdeCol.dev.id]) } } }
                             // Pairing — the only thing that matters until the handshake is done
@@ -7604,26 +7604,26 @@ ShellRoot {
                                     color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                 Row { width: parent.width; spacing: 8
                                     visible: kdeCol.dev && kdeCol.dev.isPairRequestedByPeer
-                                    KdeAct { width: (kdeCol.width - 8)/2; icon: "check_circle"; label: "Accept"; tint: theme.good
+                                    KdeAct { width: (kdeCol.width - 8)/2; icon: "check_circle"; label: "Aceptar"; tint: theme.good
                                         onAct: root.kdeRun(["--accept", kdeCol.dev.id]) }
-                                    KdeAct { width: (kdeCol.width - 8)/2; icon: "cancel"; label: "Reject"; tint: theme.bad
+                                    KdeAct { width: (kdeCol.width - 8)/2; icon: "cancel"; label: "Rechazar"; tint: theme.bad
                                         onAct: root.kdeRun(["--reject", kdeCol.dev.id]) } }
-                                KdeAct { width: parent.width; icon: "link"; label: "Pair with this device"; tint: theme.iris
+                                KdeAct { width: parent.width; icon: "link"; label: "Vincular con este dispositivo"; tint: theme.iris
                                     visible: kdeCol.dev && kdeCol.dev.isReachable && !kdeCol.dev.isPairRequested && !kdeCol.dev.isPairRequestedByPeer
                                     onAct: root.kdeRun(["--pair", kdeCol.dev.id]) }
                                 Text { visible: kdeCol.dev && !kdeCol.dev.isReachable
-                                    text: "Not on this network — open the app on the device"
+                                    text: "No está en esta red — abre la app en el dispositivo"
                                     color: theme.sub; font.pixelSize: 11; font.family: Tok.sans } }
                             // Unpair sits at the bottom, small and out of the way of the shortcuts
                             Item { width: parent.width; height: 16; visible: kdeCol.dev !== null && kdeCol.dev.isPaired
                                 Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                                    text: "Unpair"; color: unpMa.containsMouse ? theme.bad : theme.a(theme.faint, 0.8)
+                                    text: "Desvincular"; color: unpMa.containsMouse ? theme.bad : theme.a(theme.faint, 0.8)
                                     font.pixelSize: 11; font.family: Tok.sans
                                     MouseArea { id: unpMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true
                                         cursorShape: Qt.PointingHandCursor; onClicked: root.kdeRun(["--unpair", kdeCol.dev.id]) } } }
                             // Nothing at all — usually the daemon just hasn't seen the phone yet
                             Column { width: parent.width; spacing: 3; visible: root.kdeDevices.length === 0
-                                Text { text: "No devices"; color: theme.sub; font.pixelSize: 12; font.family: Tok.sans }
+                                Text { text: "Sin dispositivos"; color: theme.sub; font.pixelSize: 12; font.family: Tok.sans }
                                 Text { width: parent.width; wrapMode: Text.WordWrap
                                     text: "open KDE Connect on your phone, make sure it's on the same network, then hit refresh"
                                     color: theme.sub; font.pixelSize: 11; font.family: Tok.sans } } } }
@@ -7635,10 +7635,10 @@ ShellRoot {
                             // Header
                             Item { width: parent.width; height: 20
                                 Text { anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left
-                                    text: "System"; color: theme.text; font.pixelSize: 15; font.family: Tok.sans; font.bold: true }
+                                    text: "Sistema"; color: theme.text; font.pixelSize: 15; font.family: Tok.sans; font.bold: true }
                                 Row { anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right; spacing: 4
                                     Sym { anchors.verticalCenter: parent.verticalCenter; text: "developer_board"; sz: 13; color: theme.sub }
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Live"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans } } }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "En vivo"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans } } }
                             Rectangle { width: parent.width; height: 1; color: theme.a(theme.line, 0.6) }
                             // CPU
                             StatBar { width: parent.width; label: "CPU"
@@ -7657,7 +7657,7 @@ ShellRoot {
                                     Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                                         width: parent.width - 40; elide: Text.ElideLeft; horizontalAlignment: Text.AlignRight
                                         text: root.gpuName; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans } }
-                                StatBar { width: parent.width; label: "Usage"
+                                StatBar { width: parent.width; label: "Uso"
                                     value: root.gpuUsage; barColor: root.loadColor(root.gpuUsage, 70, 90)
                                     rightText: Math.round(root.gpuUsage)+"%  ·  "+Math.round(root.gpuTemp)+"°C" }
                                 StatBar { width: parent.width; label: "VRAM"; barColor: theme.frost
@@ -7665,7 +7665,7 @@ ShellRoot {
                                     rightText: root.gpuMemUsed.toFixed(1)+" / "+root.gpuMemTotal.toFixed(1)+" GB" }
                                 Item { width: parent.width; height: 15
                                     Text { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                                        text: "Power draw"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                        text: "Consumo"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                     Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                                         text: root.gpuPower.toFixed(1)+" W"; color: theme.text; font.pixelSize: 11; font.family: Tok.sans; font.bold: true } } } } }
                     }
@@ -7763,7 +7763,7 @@ ShellRoot {
                             Rectangle { width: parent.width; height: 1; color: theme.a(theme.iris, 0.15) }
                             Column {
                                 width: parent.width; spacing: 5
-                                CalHead { skey: "up"; title: "Upcoming"
+                                CalHead { skey: "up"; title: "Próximos"
                                     summary: root.calUpcoming.length === 0 ? "None"
                                            : root.calUpcoming.length + (root.calUpcoming.length > 4 ? " · +" + (root.calUpcoming.length - 4) + " more" : "") }
                                 Column { width: parent.width; spacing: 5; visible: !root.calFolded("up")
@@ -7806,7 +7806,7 @@ ShellRoot {
                                         Column { anchors.verticalCenter: parent.verticalCenter; spacing: 1
                                             Text { text: root.pomoActive ? (root.pomoPhase==="focus"?"Focus":(root.pomoPhase==="long"?"Long break":"Break")) : "Timer"
                                                 color: (root.pomoActive && root.pomoPhase!=="focus") ? theme.good : theme.iris; font.pixelSize: 12; font.family: Tok.sans; font.bold: true }
-                                            Text { visible: root.tmrPaused; text: "Paused"; color: theme.warn; font.pixelSize: 11; font.family: Tok.sans } } }
+                                            Text { visible: root.tmrPaused; text: "Pausado"; color: theme.warn; font.pixelSize: 11; font.family: Tok.sans } } }
                                     Rectangle { width: parent.width; height: 5; radius: 2.5; color: theme.a(theme.line,0.7)
                                         Rectangle { height: parent.height; radius: 2.5
                                             width: parent.width * (root.tmrTotal>0 ? Math.max(0,Math.min(1, 1 - root.tmrRemain/root.tmrTotal)) : 0)
@@ -7822,13 +7822,13 @@ ShellRoot {
                                             color: tsMa.containsMouse ? theme.a(theme.iris,0.25) : theme.a(theme.line,0.4); border.width:1; border.color: theme.a(theme.iris,0.2)
                                             Row { anchors.centerIn: parent; spacing: 5
                                                 Sym { anchors.verticalCenter: parent.verticalCenter; text: "skip_next"; sz: 14; color: theme.frost }
-                                                Text { anchors.verticalCenter: parent.verticalCenter; text: "Skip"; color: theme.text; font.pixelSize: 11; font.family: Tok.sans } }
+                                                Text { anchors.verticalCenter: parent.verticalCenter; text: "Saltar"; color: theme.text; font.pixelSize: 11; font.family: Tok.sans } }
                                             MouseArea { id: tsMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pomoSkip() } }
                                         Rectangle { width: root.pomoActive ? (parent.width-12)/3 : (parent.width-6)/2; height: 30; radius: Tok.r
                                             color: txMa.containsMouse ? theme.a(theme.bad,0.22) : theme.a(theme.line,0.4); border.width:1; border.color: theme.a(theme.bad,0.25)
                                             Row { anchors.centerIn: parent; spacing: 5
                                                 Sym { anchors.verticalCenter: parent.verticalCenter; text: "stop"; sz: 14; color: theme.bad }
-                                                Text { anchors.verticalCenter: parent.verticalCenter; text: "Stop"; color: theme.text; font.pixelSize: 11; font.family: Tok.sans } }
+                                                Text { anchors.verticalCenter: parent.verticalCenter; text: "Detener"; color: theme.text; font.pixelSize: 11; font.family: Tok.sans } }
                                             MouseArea { id: txMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.tmrStop() } } } }
 
                                 // ---- idle: quick timers + pomodoro ----
@@ -7843,12 +7843,12 @@ ShellRoot {
                                         color: psMa.containsMouse ? theme.iris : theme.a(theme.iris,0.22); border.width:1; border.color: theme.iris
                                         Row { anchors.centerIn: parent; spacing: 7
                                             Sym { anchors.verticalCenter: parent.verticalCenter; text: "local_fire_department"; sz: 16; color: psMa.containsMouse?theme.bg:theme.frost }
-                                            Text { anchors.verticalCenter: parent.verticalCenter; text: "Start Pomodoro · " + root.pomoFocusMin + "/" + root.pomoBreakMin; color: psMa.containsMouse?theme.bg:theme.frost; font.pixelSize: 12; font.family: Tok.sans; font.bold: true } }
+                                            Text { anchors.verticalCenter: parent.verticalCenter; text: "Iniciar Pomodoro · " + root.pomoFocusMin + "/" + root.pomoBreakMin; color: psMa.containsMouse?theme.bg:theme.frost; font.pixelSize: 12; font.family: Tok.sans; font.bold: true } }
                                         MouseArea { id: psMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pomoStart() } }
                                     // compact config: focus / break steppers + DND toggle
                                     Row { width: parent.width; spacing: 8
                                         Row { spacing: 3
-                                            Text { anchors.verticalCenter: parent.verticalCenter; text: "Focus"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                            Text { anchors.verticalCenter: parent.verticalCenter; text: "Enfoque"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                             Rectangle { width: 20; height: 20; radius: Tok.r; color: fmMa.containsMouse?theme.a(theme.iris,0.2):theme.a(theme.line,0.4)
                                                 Sym { anchors.centerIn: parent; text: "remove"; sz: 12; color: theme.frost }
                                                 MouseArea { id: fmMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.pomoFocusMin = Math.max(5, root.pomoFocusMin-5); root.tmrSaveCfg() } } }
@@ -7857,7 +7857,7 @@ ShellRoot {
                                                 Sym { anchors.centerIn: parent; text: "add"; sz: 12; color: theme.frost }
                                                 MouseArea { id: fpMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.pomoFocusMin = Math.min(120, root.pomoFocusMin+5); root.tmrSaveCfg() } } } }
                                         Row { spacing: 3
-                                            Text { anchors.verticalCenter: parent.verticalCenter; text: "Break"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
+                                            Text { anchors.verticalCenter: parent.verticalCenter; text: "Descanso"; color: theme.sub; font.pixelSize: 11; font.family: Tok.sans }
                                             Rectangle { width: 20; height: 20; radius: Tok.r; color: bmMa.containsMouse?theme.a(theme.iris,0.2):theme.a(theme.line,0.4)
                                                 Sym { anchors.centerIn: parent; text: "remove"; sz: 12; color: theme.frost }
                                                 MouseArea { id: bmMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.pomoBreakMin = Math.max(1, root.pomoBreakMin-1); root.tmrSaveCfg() } } }

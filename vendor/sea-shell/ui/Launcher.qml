@@ -470,7 +470,7 @@ Scope {
         return root.settingDestinations.filter(function(d) {
             return words.every(function(w) { return d.k.indexOf(w) >= 0 });
         }).map(function(d) {
-            return {type:"setting", title:esc(d.l), sub:"Open settings · " + d.l, mi:d.i, tab:d.t};
+            return {type:"setting", title:esc(d.l), sub:"Abrir ajustes · " + d.l, mi:d.i, tab:d.t};
         });
     }
 
@@ -491,13 +491,13 @@ Scope {
                     mi: "dangerous", warn: true
                 });
             }
-            if (!out.length) out = [{ type: "hint", title: "Kill process", sub: root.killHits.length ? "no matching process" : "loading processes…", mi: "memory" }];
+            if (!out.length) out = [{ type: "hint", title: "Terminar proceso", sub: root.killHits.length ? "sin coincidencias" : "cargando procesos…", mi: "memory" }];
         } else if (q.startsWith(">")) {
             var cmd = q.slice(1).trim();
             if (cmd !== "") out = [
                 {type:"run",  title:esc(cmd),  sub:"run command  ·  ⏎ detached", mi:"terminal", exec:cmd},
                 {type:"term", title:esc(cmd),  sub:"run in kitty  ·  stays open", mi:"monitor",  exec:cmd}];
-            else out = [{type:"hint", title:"Run shell command", sub:"type a command · ⏎ detached · Ctrl+⏎ in kitty", mi:"terminal"}];
+            else out = [{type:"hint", title:"Ejecutar comando", sub:"escribe un comando · ⏎ separado · Ctrl+⏎ en kitty", mi:"terminal"}];
         } else if (q.startsWith("=")) {
             var r = calc(q.slice(1));
             out = [{type:"calc", title: r !== null ? "= " + esc(r) : "…", sub: r !== null ? "⏎ copy result" : "keep typing", mi:"calculate", exec:r}];
@@ -507,7 +507,7 @@ Scope {
                 var p = root.fileHits[i];
                 out.push({type:"file", title:esc(p.split("/").pop()), sub:"~/" + esc(p), mi: p.indexOf(".")<0 ? "folder" : "description", exec:p});
             }
-            if (!out.length) out = [{type:"hint", title:"Search files in ~", sub:"powered by fd — keep typing", mi:"folder_open"}];
+            if (!out.length) out = [{type:"hint", title:"Buscar archivos en ~", sub:"con fd — sigue escribiendo", mi:"folder_open"}];
         } else if (q.startsWith(";")) {
             var cq = q.slice(1).trim();
             for (i=0;i<root.clipLines.length;i++) {
@@ -520,7 +520,7 @@ Scope {
                 out.push({type:"clip", title: img ? esc(label) : highlight(label, m.pos),
                           sub: img ? "⏎ copy image" : "⏎ copy text", mi: img ? "image" : "content_paste", exec: cid, clipImg: img});
             }
-            if (!out.length) out = [{type:"hint", title:"Clipboard history", sub: root.clipLines.length ? "no match" : "history is empty", mi:"content_paste"}];
+            if (!out.length) out = [{type:"hint", title:"Historial del portapapeles", sub: root.clipLines.length ? "sin coincidencias" : "el historial está vacío", mi:"content_paste"}];
         } else if (root.gamesMode(q)) {
             var gq = q.slice(1).trim();
             gameSearchDebounce.restart();
@@ -529,8 +529,8 @@ Scope {
                 var sub = gg.seconds > 0 ? Math.round(gg.seconds / 60) + " min played" : "Steam · appid " + gg.appid;
                 out.push({ type: "game", title: esc(gg.name), sub: sub, mi: "sports_esports", appid: gg.appid });
             }
-            if (!out.length) out = [{ type: "hint", title: "Steam library", sub: gq === "" ? "loading installed games…" : "no match", mi: "sports_esports" }];
-            out.push({ type: "act", title: "Gaming dashboard", sub: "Super+D · library & profiles", mi: "dashboard",
+            if (!out.length) out = [{ type: "hint", title: "Biblioteca de Steam", sub: gq === "" ? "cargando juegos instalados…" : "sin coincidencias", mi: "sports_esports" }];
+            out.push({ type: "act", title: "Panel de juegos", sub: "Super+D · biblioteca y perfiles", mi: "dashboard",
                        exec: "qs -c sea-shell ipc call dashboard gaming" });
         } else if (root.githubMode(q)) {
             var ghql = q.toLowerCase();
@@ -547,15 +547,15 @@ Scope {
                                mi: h.mi || "link", exec: h.url || "" });
                 }
             }
-            if (!out.length) out = [{ type: "hint", title: "GitHub", sub: ghq === "" ? "loading…" : "no match", mi: "commit" }];
+            if (!out.length) out = [{ type: "hint", title: "GitHub", sub: ghq === "" ? "cargando…" : "sin coincidencias", mi: "commit" }];
         } else if (root.bottleMode(q)) {
             var note = q.slice(1).trim();
             bottleListProc.running = true;
             if (note !== "") {
-                out.push({ type: "bottle", title: "Cast bottle", sub: "\"" + note + "\" · washes up in 20 min–6 h",
+                out.push({ type: "bottle", title: "Botella mensaje", sub: "\"" + note + "\" · llega en 20 min–6 h",
                            mi: "sailing", exec: note });
             } else {
-                out.push({ type: "hint", title: "Message in a bottle", sub: "type ! then your reminder — it washes up later", mi: "sailing" });
+                out.push({ type: "hint", title: "Mensaje en una botella", sub: "escribe ! y tu recordatorio — llega después", mi: "sailing" });
             }
             for (i = 0; i < root.bottleHits.length; i++) {
                 var bb = root.bottleHits[i];
@@ -579,7 +579,7 @@ Scope {
         } else if (q.startsWith(":")) {
             var aq = q.slice(1).trim();
             if (aq === "" || "kill".indexOf(aq.toLowerCase()) === 0)
-                out.push({type:"mode", title:"Kill process", sub:"search & end running processes (:kill)", mi:"dangerous", prefix:":kill ", warn:true});
+                out.push({type:"mode", title:"Terminar proceso", sub:"busca y termina procesos (:kill)", mi:"dangerous", prefix:":kill ", warn:true});
             root.sysActions.forEach(a => {
                 var m = aq==="" ? {score:0,pos:[]} : fuzzy(aq, a.l);
                 if (m) out.push({type:"act", title:highlight(a.l, m.pos), sub:a.s, mi:a.i, exec:a.c, warn:!!a.warn});
@@ -864,7 +864,7 @@ Scope {
                     selectionColor: Tok.alpha(Tok.accent, 0.35); selectedTextColor: Tok.ink
                     clip: true
                     onTextChanged: root.query = text
-                    Text { text: "Search apps, windows, files, math, #colors…"; visible: field.text === ""
+                    Text { text: "Buscar apps, ventanas, archivos, cálculos, #colores…"; visible: field.text === ""
                         color: Tok.ink3; font: field.font; anchors.verticalCenter: parent.verticalCenter }
                     Keys.onEscapePressed: {
                         if (field.text !== "") { field.text = ""; return }
@@ -1054,7 +1054,7 @@ Scope {
                 }
                 Text {
                     anchors.centerIn: parent; visible: root.results.length === 0
-                    text: "Nothing matches"; color: Tok.ink3; font.pixelSize: 13; font.family: Tok.sans
+                    text: "Sin coincidencias"; color: Tok.ink3; font.pixelSize: 13; font.family: Tok.sans
                 }
             }
 
@@ -1293,12 +1293,12 @@ Scope {
                             }
                             DetailBtn {
                                 visible: detail.t === "kill"
-                                danger: true; icon: "dangerous"; label: "Force kill"
+                                danger: true; icon: "dangerous"; label: "Forzar cierre"
                                 onTapped: root.activate(root.sel, true)
                             }
                             DetailBtn {
                                 visible: detail.t === "window"
-                                danger: true; icon: "close"; label: "Close window"
+                                danger: true; icon: "close"; label: "Cerrar ventana"
                                 onTapped: {
                                     if (detail.c && detail.c.address)
                                         Hyprland.dispatch("hl.dsp.window.close({ window = 'address:" + detail.c.address + "' })");
@@ -1307,7 +1307,7 @@ Scope {
                             }
                             DetailBtn {
                                 visible: detail.t === "file"
-                                icon: "folder_open"; label: "Reveal folder"
+                                icon: "folder_open"; label: "Mostrar carpeta"
                                 onTapped: {
                                     var p = detail.c.exec || "";
                                     var dir = p.indexOf("/") >= 0 ? p.slice(0, p.lastIndexOf("/")) : "";
@@ -1317,7 +1317,7 @@ Scope {
                             }
                             DetailBtn {
                                 visible: detail.t === "file"
-                                icon: "content_copy"; label: "Copy path"
+                                icon: "content_copy"; label: "Copiar ruta"
                                 onTapped: { root.copyText(Quickshell.env("HOME") + "/" + (detail.c.exec || "")); root.close() }
                             }
                         }
@@ -1359,7 +1359,7 @@ Scope {
                     anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
                     spacing: 14
                     Row { spacing: 5; KeyCap { text: "↑↓"; anchors.verticalCenter: parent.verticalCenter }
-                        Text { text: "Move"; color: Tok.ink3; font.pixelSize: 11; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } }
+                        Text { text: "Mover"; color: Tok.ink3; font.pixelSize: 11; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } }
                     Row { visible: root.cur !== null && root.curType !== "hint"; spacing: 5
                         KeyCap { text: "⏎"; anchors.verticalCenter: parent.verticalCenter }
                         Text { text: root.enterVerb; color: Tok.ink2; font.pixelSize: 11; font.weight: Font.Medium; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } }
@@ -1367,7 +1367,7 @@ Scope {
                         KeyCap { text: "Ctrl+⏎"; anchors.verticalCenter: parent.verticalCenter }
                         Text { text: root.curType === "kill" ? "Force" : "Kitty"; color: Tok.ink3; font.pixelSize: 11; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } }
                     Row { spacing: 5; KeyCap { text: "Esc"; anchors.verticalCenter: parent.verticalCenter }
-                        Text { text: "Close"; color: Tok.ink3; font.pixelSize: 11; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } }
+                        Text { text: "Cerrar"; color: Tok.ink3; font.pixelSize: 11; font.family: Tok.sans; anchors.verticalCenter: parent.verticalCenter } }
                 }
             }
         }

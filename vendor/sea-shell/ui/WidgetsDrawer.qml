@@ -191,11 +191,11 @@ PanelWindow {
                 Rectangle { implicitWidth: tidyRow.implicitWidth + 24 * drawer.ui; implicitHeight: 32 * drawer.ui; radius: height / 2; color: tidyMa.containsMouse ? Tok.alpha(Tok.ink, 0.11) : Tok.alpha(Tok.ink, 0.055)
                     Row { id: tidyRow; anchors.centerIn: parent; spacing: 5 * drawer.ui
                         Text { text: "dashboard"; font.family: "Material Symbols Rounded"; font.pixelSize: 16 * drawer.ui; color: Tok.ink2; anchors.verticalCenter: parent.verticalCenter }
-                        Text { text: "Tidy up"; color: Tok.ink; font.family: Tok.sans; font.pixelSize: 12 * drawer.ui; anchors.verticalCenter: parent.verticalCenter } }
+                        Text { text: "Ordenar"; color: Tok.ink; font.family: Tok.sans; font.pixelSize: 12 * drawer.ui; anchors.verticalCenter: parent.verticalCenter } }
                     MouseArea { id: tidyMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                         onClicked: Quickshell.execDetached(["python3", Qt.resolvedUrl("sea-desktop.py").toString().replace("file://", ""), "--tidy"]) } }
                 Rectangle { implicitWidth: moreT.implicitWidth + 24 * drawer.ui; implicitHeight: 32 * drawer.ui; radius: height / 2; color: moreMa.containsMouse ? Tok.alpha(Tok.ink, 0.11) : Tok.alpha(Tok.ink, 0.055)
-                    Text { id: moreT; anchors.centerIn: parent; text: "Desktop settings"; color: Tok.ink; font.family: Tok.sans; font.pixelSize: 12 * drawer.ui }
+                    Text { id: moreT; anchors.centerIn: parent; text: "Ajustes del escritorio"; color: Tok.ink; font.family: Tok.sans; font.pixelSize: 12 * drawer.ui }
                     MouseArea { id: moreMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { drawer.requested(false); drawer.settingsRequested() } } }
                 Rectangle { implicitWidth: 32 * drawer.ui; implicitHeight: 32 * drawer.ui; radius: width / 2; color: tuckMa.containsMouse ? Tok.alpha(Tok.ink, 0.11) : Tok.alpha(Tok.ink, 0.055)
                     Text { anchors.centerIn: parent; text: "keyboard_arrow_down"; color: Tok.ink; font.family: "Material Symbols Rounded"; font.pixelSize: 21 * drawer.ui }
@@ -298,7 +298,7 @@ PanelWindow {
         color: drawer.overCancel ? Tok.critWash : Tok.bg; border.width: 1; border.color: drawer.overCancel ? Tok.crit : Tok.alpha(Tok.ink, 0.10)
         Row { anchors.centerIn: parent; spacing: 6 * drawer.ui
             Text { text: "close"; color: drawer.overCancel ? Tok.crit : Tok.ink2; font.family: "Material Symbols Rounded"; font.pixelSize: 18 * drawer.ui; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: "Drop here to cancel"; color: drawer.overCancel ? Tok.crit : Tok.ink2; font.family: Tok.sans; font.pixelSize: 12 * drawer.ui; anchors.verticalCenter: parent.verticalCenter } }
+            Text { text: "Suelta aquí para cancelar"; color: drawer.overCancel ? Tok.crit : Tok.ink2; font.family: Tok.sans; font.pixelSize: 12 * drawer.ui; anchors.verticalCenter: parent.verticalCenter } }
     }
 
     // The handle sits where the drawer comes from: the BOTTOM edge, left of the dock. It used to
