@@ -116,10 +116,10 @@ ColumnLayout {
     Section { title: "Session"; icon: "power_settings_new" }
     GridLayout {
         columns: 2; columnSpacing: 10; rowSpacing: 8; Layout.fillWidth: true
-        Row2 { icon: "lock"; label: "Lock"; cmd: "~/.config/quickshell/sea-shell/sea-lock.sh"; quitAfter: true }
-        Row2 { icon: "bedtime"; label: "Suspend"; cmd: "systemctl suspend"; quitAfter: true }
-        Row2 { icon: "logout"; label: "Logout"; cmd: "systemctl --user is-active -q 'wayland-wm@*.service' && uwsm stop || { hyprctl dispatch 'hl.dsp.exit()'; sleep 3; loginctl terminate-session self; }"; quitAfter: true }
-        Row2 { icon: "restart_alt"; label: "Reboot"; cmd: "systemctl reboot"; tint: theme.bad; quitAfter: true }
-        Row2 { icon: "power_settings_new"; label: "Shutdown"; cmd: "systemctl poweroff"; tint: theme.bad; quitAfter: true }
+        Row2 { icon: "lock"; label: "Bloquear"; cmd: "~/.config/quickshell/sea-shell/sea-lock.sh"; quitAfter: true }
+        Row2 { icon: "bedtime"; label: "Suspender"; cmd: "systemctl suspend"; quitAfter: true }
+        Row2 { icon: "logout"; label: "Cerrar sesión"; cmd: "systemctl --user is-active -q 'wayland-wm@*.service' && uwsm stop || { hyprctl dispatch 'hl.dsp.exit()'; sleep 3; loginctl terminate-session self; }"; quitAfter: true }
+        Row2 { icon: "restart_alt"; label: "Reiniciar"; cmd: "systemctl reboot"; tint: theme.bad; quitAfter: true }
+        Row2 { icon: "power_settings_new"; label: "Apagar"; cmd: "systemctl poweroff"; tint: theme.bad; quitAfter: true }
     }
 }

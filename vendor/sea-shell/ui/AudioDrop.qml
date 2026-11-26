@@ -15,10 +15,10 @@ Column {
     spacing: 5
 
     DropHeader {
-        title: "Sound"
+        title: "Sonido"
         status: (ad.audioSink && ad.audioSink.muted)
             ? "Muted"
-            : (Pipewire.defaultAudioSink && shellRoot ? "Playing on " + shellRoot.sinkLabel(Pipewire.defaultAudioSink) : "No output")
+            : (Pipewire.defaultAudioSink && shellRoot ? "Playing on " + shellRoot.sinkLabel(Pipewire.defaultAudioSink) : "Sin salida")
         tone: (ad.audioSink && ad.audioSink.muted) ? "warn" : "neutral"
         value: ad.volPct + "%"
     }
@@ -87,7 +87,7 @@ Column {
 
     // ---- Output devices ----
     DropSection {
-        text: "Output"; rule: true
+        text: "Salida"; rule: true
         note: shellRoot && shellRoot.sinks.length > 1 ? shellRoot.sinks.length + " devices" : ""
     }
     Repeater {

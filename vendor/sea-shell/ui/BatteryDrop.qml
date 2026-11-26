@@ -60,12 +60,12 @@ Column {
         value: bd.pct + "%"
     }
 
-    DropSection { text: "Power profile" }
+    DropSection { text: "Perfil de energía" }
     Repeater {
         model: [
             { k: "performance", i: "speed",   l: "Performance", d: "Fastest, fans and battery work harder" },
             { k: "balanced",    i: "balance", l: "Balanced",    d: "The everyday default" },
-            { k: "power-saver", i: "eco",     l: "Power saver", d: "Slower, quieter, longer on battery" }
+            { k: "power-saver", i: "eco",     l: "Ahorro de energía", d: "Slower, quieter, longer on battery" }
         ]
         delegate: DropRow {
             required property var modelData
