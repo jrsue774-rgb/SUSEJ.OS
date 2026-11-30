@@ -103,6 +103,23 @@ Item {
             if (dock.items[n].key === dock.hoverKey) { dock.hoverIndex = n; break }
     }
 
+    // SUSEJ: anclar/desanclar desde fuera del dock (clic derecho en el lanzador) sin editar dock.json.
+    //   qs -c sea-shell ipc call dock toggle <id-del-.desktop>
+    IpcHandler {
+        target: "dock"
+        function toggle(key: string): void {
+            var k = ("" + key).replace(/\.desktop$/i, "");
+            if (!k) return;
+            var was = dock.isPinned(k);
+            dock.togglePin(k);
+            var e = dock.entryIndex[k];
+            var name = (e && e.name) ? e.name : k;
+            Quickshell.execDetached(["notify-send", "-a", "SUSEJ", "Dock",
+                name + (was ? " quitado del dock" : " anclado al dock")]);
+        }
+        function list(): string { return JSON.stringify(dock.pinned) }
+    }
+
     // ---------- desktop entry index ----------
     // Two passes on purpose: a generic exec basename (`electron`, `sh`) must never outrank a
     // real StartupWMClass, so exec keys are only claimed after every strong key is taken.
@@ -238,8 +255,8 @@ Item {
     function launchNew(it) { if (it && it.entry) it.entry.execute(); }
 
     // ---------- geometry / overlap ----------
-    readonly property int pad: 9
-    readonly property int slot: dock.iconSize + 12
+    readonly property int pad: Math.max(5, Math.round(dock.iconSize * 0.2))   // SUSEJ: proporcional
+    readonly property int slot: dock.iconSize + Math.max(8, Math.round(dock.iconSize * 0.28))   // SUSEJ: proporcional
     readonly property int thickness: dock.iconSize + dock.pad * 2
     readonly property int headroom: Math.round(dock.iconSize * 0.62)   // zoom growth + label
     readonly property int gap: 8

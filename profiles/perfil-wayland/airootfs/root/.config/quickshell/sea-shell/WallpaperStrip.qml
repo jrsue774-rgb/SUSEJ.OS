@@ -16,10 +16,15 @@ Scope {
     id: root
     property bool shown: false
     signal picked(string path)
+    // SUSEJ: el panel baja desde arriba (debajo de la barra). topInset = alto de la barra
+    // si está arriba; lo fija shell.qml. fromTop: false recupera la tira original abajo.
+    property bool fromTop: true
+    property real topInset: 0
 
     // a moment after a cycle; longer when asked for directly
     function flash() { root.place(); root.shown = true; hideTimer.interval = 2600; hideTimer.restart() }
-    function open()  { root.place(); root.shown = true; hideTimer.interval = 6000; hideTimer.restart() }
+    function open()  { root.place(); root.shown = true; hideTimer.interval = 10000; hideTimer.restart() }
+    function toggle() { if (root.shown) root.close(); else root.open() }
     function close() { root.shown = false }
     Timer { id: hideTimer; onTriggered: if (!hover.hovered) root.shown = false }
 
@@ -36,6 +41,12 @@ Scope {
     }
 
     WallStills { id: stills; active: root.shown || win.visible }
+    // SUSEJ: el índice (wallindex.tsv) solo lo creaba el selector completo; sin él la tira
+    // salía vacía. Se rehace al abrir (rápido para imágenes) y WallStills lo recarga solo.
+    Process {
+        id: indexProc
+        command: ["python3", Quickshell.env("HOME") + "/.config/quickshell/sea-shell/sea-wallpaper-index.py"]
+    }
     property string current: ""
     FileView {
         path: Quickshell.env("HOME") + "/.config/sea-shell/wallpaper"
@@ -48,13 +59,16 @@ Scope {
         return -1;
     }
     onCurIxChanged: if (curIx >= 0) strip.positionViewAtIndex(curIx, ListView.Center)
-    onShownChanged: if (shown && curIx >= 0) strip.positionViewAtIndex(curIx, ListView.Center)
+    onShownChanged: {
+        if (shown && !indexProc.running) indexProc.running = true;   // SUSEJ: índice al abrir
+        if (shown && curIx >= 0) strip.positionViewAtIndex(curIx, ListView.Center)
+    }
 
     PanelWindow {
         id: win
         readonly property real ui: Tok.uiFor(win.screen)
-        anchors { bottom: true; left: true; right: true }
-        implicitHeight: 200
+        anchors { bottom: !root.fromTop; top: root.fromTop; left: true; right: true }
+        implicitHeight: 200 + (root.fromTop ? root.topInset * win.ui : 0)
         // Unmapped while it is closed. A 1920-wide surface still holds a buffer when the
         // pictures on it are invisible.
         visible: root.shown || sheet.opacity > 0
@@ -82,9 +96,13 @@ Scope {
             id: sheet
             readonly property real k: win.ui
             anchors.horizontalCenter: parent.horizontalCenter
-            anchors.bottom: parent.bottom
+            anchors.bottom: root.fromTop ? undefined : parent.bottom
             anchors.bottomMargin: (root.shown ? 28 : 12) * k
             Behavior on anchors.bottomMargin { NumberAnimation { duration: Tok.reducedMotion ? 0 : 200; easing.type: Easing.OutCubic } }
+            // SUSEJ: desde arriba se desliza hacia abajo (sale de detrás de la barra)
+            anchors.top: root.fromTop ? parent.top : undefined
+            anchors.topMargin: root.shown ? (root.topInset + 12) * k : -height
+            Behavior on anchors.topMargin { NumberAnimation { duration: Tok.reducedMotion ? 0 : 240; easing.type: Easing.OutCubic } }
             width: Math.min(parent.width - 48 * k, Math.max(600 * k, stills.list.length * 154 * k + 14 * k))
             height: 146 * k
             radius: Tok.rCard * k
@@ -138,15 +156,15 @@ Scope {
                 id: capRow
                 anchors { left: parent.left; leftMargin: 20 * sheet.k; bottom: parent.bottom; bottomMargin: 12 * sheet.k }
                 spacing: 8 * sheet.k
-                IndText { text: root.curIx >= 0 ? stills.list[root.curIx].cap : "Wallpapers"; sz: Math.round(13 * sheet.k)
+                IndText { text: root.curIx >= 0 ? stills.list[root.curIx].cap : "Fondos de pantalla"; sz: Math.round(13 * sheet.k)
                     font.weight: Font.DemiBold; elide: Text.ElideRight; width: Math.min(implicitWidth, sheet.width * 0.6) }
-                IndText { text: root.curIx >= 0 ? (root.curIx + 1) + " of " + stills.list.length : stills.list.length + " wallpapers"
+                IndText { text: root.curIx >= 0 ? (root.curIx + 1) + " de " + stills.list.length : stills.list.length + " fondos"
                     sz: Math.round(12 * sheet.k); color: Tok.ink3 }
             }
             IndText {
                 visible: capRow.width + implicitWidth + 60 * sheet.k < sheet.width
                 anchors { right: parent.right; rightMargin: 20 * sheet.k; bottom: parent.bottom; bottomMargin: 12 * sheet.k }
-                text: "Super N next · Super Shift N back"; sz: Math.round(11 * sheet.k); color: Tok.ink3
+                text: "Clic para elegir · Super+Ctrl+W siguiente"; sz: Math.round(11 * sheet.k); color: Tok.ink3
             }
         }
     }

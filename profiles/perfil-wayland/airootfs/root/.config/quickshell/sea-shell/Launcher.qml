@@ -1049,7 +1049,15 @@ Scope {
                             text: index === root.sel ? "⏎" : "Alt " + (index + 1)
                         }
                         MouseArea { id: rowMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                            onClicked: { if (root.sel === index) root.activate(index); else root.sel = index }
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
+                            onClicked: (mouse) => {
+                                // SUSEJ: clic derecho sobre una app → anclar/quitar del dock.
+                                if (mouse.button === Qt.RightButton) {
+                                    if (modelData.type === "app" && modelData.entry && modelData.entry.id)
+                                        Quickshell.execDetached(["qs", "-c", "sea-shell", "ipc", "call", "dock", "toggle", "" + modelData.entry.id]);
+                                    return;
+                                }
+                                if (root.sel === index) root.activate(index); else root.sel = index }
                             onDoubleClicked: root.activate(index) }
                     }
                 }

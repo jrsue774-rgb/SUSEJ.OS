@@ -95,7 +95,7 @@ ShellRoot {
         id: appDock
         dockEnabled: root.cfgDock && !root.gameOn
         edge: root.cfgDockEdge
-        iconSize: root.cfgDockIcon
+        iconSize: root.dockIconAuto   // SUSEJ: tamaño según resolución
         mode: root.cfgDockMode
         zoomEnabled: root.cfgDockZoom
         showRunning: root.cfgDockRunning
@@ -415,6 +415,21 @@ ShellRoot {
             if (!hit) return false;
         }
         return true;
+    }
+    // SUSEJ: reloj grande en el centro del fondo (DesktopClock.qml). Declarado ANTES que el
+    // escritorio para que los iconos/widgets queden por encima. "desktopClock" en appearance.json.
+    Variants {
+        model: (root.cfgDesktopClock && !root.gameOn) ? Quickshell.screens : []
+        DesktopClock {
+            required property var modelData
+            screen: modelData
+            now: clock.date
+            ui: root.uiFor(modelData)
+            accent: Tok.accent
+            fontFamily: Tok.sans
+            insetTop: root.cfgEdge === "top" ? root.cfgHeight : 0
+            insetBottom: (root.cfgEdge === "bottom" ? root.cfgHeight : 0) + ((root.cfgDock && root.cfgDockEdge === "bottom") ? root.dockIconAuto + 30 : 0)   // SUSEJ: dock abajo
+        }
     }
     Variants {
         model: (!root.gameOn && !(root.desktopCovered && !root.desktopEditing)) ? Quickshell.screens : []
@@ -1130,6 +1145,7 @@ ShellRoot {
         function set(path: string): void { root.wallSet(path) }
         // the strip of wallpapers along the foot of the screen, for a few seconds
         function strip(): void { wallStrip.open() }
+        function panel(): void { wallStrip.toggle() }   // SUSEJ: panel de fondos (Super+Shift+W)
         // video wallpaper control: pause/play is a manual hold on top of the automatic rules
         function pause(): void { root.wpForce = "pause" }
         function play(): void { root.wpForce = "" }
@@ -1146,8 +1162,11 @@ ShellRoot {
         source: Qt.resolvedUrl("WallpaperStrip.qml")
         onStatusChanged: {
             if (status !== Loader.Ready) return;
+            // SUSEJ: el panel baja por debajo de la barra cuando está arriba
+            item.topInset = Qt.binding(function() { return root.cfgEdge === "top" ? root.cfgHeight : 0 });
             if (root._wallStripPending === "flash") item.flash();
             else if (root._wallStripPending === "open") item.open();
+            else if (root._wallStripPending === "toggle") item.toggle();
             root._wallStripPending = "";
         }
     }
@@ -1168,6 +1187,10 @@ ShellRoot {
             else { root._wallStripPending = "open"; wallStripLoader.active = true }
         }
         function close() { if (wallStripLoader.item) wallStripLoader.item.close() }
+        function toggle() {   // SUSEJ: abrir/cerrar el panel de fondos con la misma tecla
+            if (wallStripLoader.item) wallStripLoader.item.toggle();
+            else { root._wallStripPending = "toggle"; wallStripLoader.active = true }
+        }
     }
 
     // ---------- video wallpaper (VideoWallpaper.qml, one per screen) ----------
@@ -1674,6 +1697,7 @@ ShellRoot {
     // ("scale") and via Settings → Appearance. Applied as a Scale transform, so it needs no
     // per-widget edits and never shrinks below the native 1080p-tuned design.
     property var cfgScale: "auto"   // "auto" = escala según pantalla; número = fijo
+    property bool cfgDesktopClock: true   // SUSEJ: reloj grande en el fondo
     // effective scale for a given screen. Auto keeps ≤1440p untouched (the native design already
     // fits there) and grows past it, capped at 2.5× so an 8K panel doesn't become comical.
     // per-monitor overrides — { "eDP-1": { bar: true, scale: 0 }, ... }; scale 0 = inherit
@@ -1704,6 +1728,14 @@ ShellRoot {
     property bool   cfgDock: false
     property string cfgDockEdge: "bottom"
     property int    cfgDockIcon: 40
+    // SUSEJ: el icono del dock sigue la resolución (≈3,4 % del alto lógico de la pantalla más alta).
+    // 768p → 26 · 900p → 31 · 1080p → 37 · 1440p+ → tope cfgDockIcon. Mínimo 24.
+    readonly property int dockIconAuto: {
+        var h = 0, ss = Quickshell.screens;
+        for (var i = 0; i < ss.length; i++) if (ss[i] && ss[i].height > h) h = ss[i].height;
+        if (h <= 0) return root.cfgDockIcon;
+        return Math.max(24, Math.min(root.cfgDockIcon, Math.round(h * 0.034)));
+    }
     property string cfgDockMode: "always"    // always (reserves space) · autohide · intelligent
     property bool   cfgDockZoom: true
     property bool   cfgDockRunning: true     // show running apps that are not pinned
@@ -2570,6 +2602,7 @@ ShellRoot {
             if (j.dockRunning !== undefined) root.cfgDockRunning = !!j.dockRunning;
             if (j.dockLabels !== undefined) root.cfgDockLabels = !!j.dockLabels;
             if (j.scale   !== undefined) root.cfgScale   = j.scale;
+            if (j.desktopClock !== undefined) root.cfgDesktopClock = !!j.desktopClock;
             if (j.accent  !== undefined && (""+j.accent).length>0) root.cfgAccent = j.accent;
             if (j.font    !== undefined && (""+j.font).length>0)   root.cfgFont   = Tok.resolveFont(j.font);
             if (j.mode    !== undefined) root.cfgLight = (""+j.mode === "light");
@@ -8008,8 +8041,10 @@ ShellRoot {
                 //
                 // They are all `Pill { vert: true }` now. Everything the horizontal bar has
                 // or gains, the side bar gets with it, and there is one place to fix.
-                ColumnLayout {
-                    id: verticalBarLayout
+                // SUSEJ: la columna va dentro de un Flickable — si los iconos no caben en el
+                // alto de la pantalla, la barra lateral hace scroll en vez de cortarlos.
+                Flickable {
+                    id: verticalBarFlick
                     anchors.fill: parent
                     anchors.topMargin: root.cfgRadius + 6
                     anchors.bottomMargin: root.cfgRadius + 6
@@ -8017,6 +8052,16 @@ ShellRoot {
                     opacity: root.barVertical ? 1 : 0
                     enabled: root.barVertical
                     z: root.barVertical ? 1 : 0
+                    clip: true
+                    contentWidth: width
+                    contentHeight: verticalBarLayout.height
+                    boundsBehavior: Flickable.StopAtBounds
+                    flickableDirection: Flickable.VerticalFlick
+                    interactive: contentHeight > height + 1
+                ColumnLayout {
+                    id: verticalBarLayout
+                    width: verticalBarFlick.width
+                    height: Math.max(verticalBarFlick.height, implicitHeight)
                     spacing: 10
 
                     // A hairline between clusters. The old side bar was one undifferentiated
@@ -8345,6 +8390,7 @@ ShellRoot {
                         Item { Layout.preferredHeight: 2; Layout.preferredWidth: 1 }
                     }
                 }
+                } // SUSEJ: fin Flickable verticalBarFlick
             }
             }
 

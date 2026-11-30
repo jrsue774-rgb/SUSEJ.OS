@@ -116,7 +116,7 @@ usb_modeswitch
 usbmuxd
 usbutils
 vim
-virtualbox-guest-utils-nox
+virtualbox-guest-utils
 vpnc
 wireless-regdb
 wireless_tools
@@ -155,12 +155,9 @@ pipewire-pulse
 pipewire-alsa
 wireplumber
 
-# Navegadores, editores y multimedia
+# Navegador y editor
 firefox
-chromium
-code
 neovim
-vlc
 
 # Stack web y bases de datos
 nginx
@@ -201,6 +198,9 @@ quickshell
 matugen
 ttf-material-symbols-variable
 ttf-nerd-fonts-symbols
+otf-montserrat
 grim
 slurp
 cava
+qt6-multimedia
+awww

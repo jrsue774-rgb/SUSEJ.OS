@@ -55,15 +55,16 @@ Scope {
     }
     property int sel: 0
     property string up: ""
-    property real cfgScale: 0     // 0 = auto (per-monitor), >0 = manual UI-scale multiplier
+    property var  cfgScale: "auto"   // SUSEJ: "auto" = según pantalla; número > 0 = fijo
     property var  cfgMonitors: ({})   // per-monitor overrides from appearance.json
-    function uiFor(scr) {          // matches shell.qml: ≤1440p → 1×, grows past it, capped 2.5×
+    function uiFor(scr) {          // SUSEJ: misma regla que shell.qml (min 0.6, max 2.0)
         var mo = (scr && scr.name && root.cfgMonitors[scr.name]) ? root.cfgMonitors[scr.name].scale : 0;
         if (mo > 0) return mo;                // per-monitor override wins (same rule as the bar)
-        if (root.cfgScale > 0) return root.cfgScale;
+        if (root.cfgScale !== "auto" && Number(root.cfgScale) > 0) return Number(root.cfgScale);
         var h = (scr && scr.height) ? scr.height : 0;
-        if (h <= 1440) return 1.0;
-        return Math.min(2.5, h / 1080);
+        var w = (scr && scr.width)  ? scr.width  : 0;
+        if (h <= 0 || w <= 0) return 1.0;
+        return Math.max(0.6, Math.min(2.0, Math.min(h / 1080, w / 1920)));
     }
     // follow the bar's UI scale (colours come from Tok)
     Process { running: true; command: ["sh","-c","cat \"$HOME/.config/sea-shell/appearance.json\" 2>/dev/null"]

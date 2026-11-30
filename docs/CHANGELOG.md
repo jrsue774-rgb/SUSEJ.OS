@@ -1,5 +1,58 @@
 # Changelog
 
+## [0.3.22] - 2026-11-30
+
+Paso 1 del plan «dock y visual» (referencia: vídeo de escritorio minimalista; color base violeta se mantiene).
+- `dock.json`: solo `kitty, firefox, thunar`.
+- `packages.x86_64`: fuera `chromium`, `code`, `vlc` (181 paquetes). Cierre de dependencias: −58 paquetes, ~1,7 GiB instalados (electron42, plugins VLC…).
+- Respaldos en `backups/20261130-paso1/`. Build limpio: ISO previa → `…iso.prev-20261129d`, `work/` → `work.bak6-20261130`. Log: `logs/build-20261130-paso1.log`.
+- Paso 2, colores del fondo: `appearance.json` → `"matugen": true`, `"userAccent": "#a855f7"`. `matugen-accent.sh`: el restablecer vuelve a violeta (`#a855f7`/`#d8b4fe`) en vez de sea-cyan. Probado `matugen 4.2.0` (binario del paquete, sin instalar) con la misma llamada del script: violeta→`#d3bcfd`, verde→`#9cd49f`, azul→`#a6c8ff`; el script lee ese formato JSON.
+- Paso 3, dock según resolución: `shell.qml` `dockIconAuto` = 3,4 % del alto lógico (768p→26, 1080p→37), mínimo 24, máximo `dockIcon` (ahora 40). `Dock.qml`: `pad` y `slot` proporcionales al icono.
+- Paso 4, anclar apps: `Dock.qml` `IpcHandler` `dock` (`toggle <id>`, `list`) con aviso por notificación; `Launcher.qml` (Super+D): clic derecho sobre una app → anclar/quitar.
+- Paso 5, reloj: `DesktopClock.qml` con Montserrat ExtraLight, espaciado 0,32 em, tamaño limitado al 7,8 % del ancho; fecha en mayúsculas espaciadas. `packages.x86_64` + `otf-montserrat` (extra, 5,6 MiB) → 182 paquetes.
+- Copias `vendor/sea-shell` sincronizadas. `qmllint` sin errores de sintaxis. Respaldos en `backups/20261130-pasos2-5/`. **Sin probar en VM.**
+- ISO: EXIT=0, `logs/build-20261130-pasos1-5.log`, 2,62 GB (antes 3,18 GB), SHA-256 `69a614b2b442a6b0c56308cd768756105994dec7be6f9e9303840ef604aeb926`. Verificados como root los 7 archivos en `work/x86_64/airootfs`. Copia: `D:\susej_compartido\susej-20261130-x86_64.iso`.
+- Pendiente: paso 6 (fondos anime: el usuario no indicó ubicación).
+
+## [0.3.21] - 2026-11-29
+
+Diseño nuevo (el usuario delegó el estilo: «sorpréndeme»). Solo opciones de Sea Shell + archivos propios; nada copiado de otros proyectos.
+- Barra superior en islas (`"barShape": "pills"`) y mínima: sin reloj ni batería; fuera también IA, GitHub, Totem, KDE Connect, actualizaciones, red, sistema, tiempo, portapapeles, cafeína, Bluetooth y reproductor. Quedan logo, espacios de trabajo, bandeja, notificaciones, centro de control, wifi, volumen y apagado.
+- Dock abajo, centrado, siempre visible (`dock`, `dockMode: always`, icono 44, lupa y etiquetas). Nuevo `airootfs/root/.config/sea-shell/dock.json` con `kitty, firefox, chromium, thunar, code-oss, vlc` (ids comprobados contra los `.desktop` del build anterior). Así nunca está vacío (el dock se oculta sin iconos).
+- Fondo persistente: `hyprland.lua` (ambas copias) arranca `sea-wallpaper-restore.sh` en lugar de `hyprpaper`; nuevo `airootfs/root/.config/sea-shell/wallpaper` → `susej-violeta-noche.png`. `config ok`. En el Live se pierde al reiniciar (RAM).
+- `DesktopClock.qml` rediseñado: DÍA grande en mayúsculas, línea de acento, fecha «29 de noviembre de 2026», hora en cápsula de cristal; halo oscuro suave + sombra `MultiEffect` (`QtQuick.Effects`, en qt6-declarative). `shell.qml`: el centrado descuenta el dock.
+- Respaldos en `backups/20261129-c2/`. Build limpio: ISO previa → `…iso.prev-20261129c`, `work/` → `work.bak5-20261129`. **Sin probar en VM; `qs` no está en esta máquina.**
+- ISO: EXIT=0, `logs/build-20261129d.log`, SHA-256 `6c0cc01f4c4e0bafccd04fd46e6814c73a900da986c54f8b4bd28a28211b92fd`. Verificado en el SFS: `dock.json`, `wallpaper`, `appearance.json` (pills/dock/sin batería), `hyprland.lua` con restore, `DesktopClock.qml` MD5 idéntico. Copia: `D:\susej_compartido\susej-20261129d-x86_64.iso`.
+
+## [0.3.20] - 2026-11-29
+
+- Cambio 1/4: reloj quitado de la barra (horizontal y lateral) con `"wgClock": false` en `airootfs/root/.config/sea-shell/appearance.json`. Sin cambios de código. Efecto secundario: el calendario (se abría al pulsar el reloj) queda sin acceso desde la barra. Respaldo en `backups/20261129-c1/`.
+- Build limpio: ISO previa → `out/…iso.prev-20261129b`, `work/` → `work.bak4-20261129`.
+- ISO: EXIT=0, `logs/build-20261129c.log`, SHA-256 `c9dd9a964d9ce9ce1d91903a390b118f97c8e4c78e0fd5a8ab6858e8b41ba298`; `appearance.json` dentro del SFS con `"wgClock": false`. Copia: `D:\susej_compartido\susej-20261129c-x86_64.iso`. **Pendiente: prueba en VM.**
+
+## [0.3.19] - 2026-11-29
+
+- `packages.x86_64`: `virtualbox-guest-utils-nox` → `virtualbox-guest-utils` (trae `VBoxDRMClient`, ajuste automático de resolución en VirtualBox); añadidos `qt6-multimedia` (lo importa `WallpaperPicker.qml`) y `awww` (daemon de fondos preferido por `sea-wallpaper-apply.sh`). Verificados con `pacman -Si`. Respaldo: `packages.x86_64.20261129.bak`. (Duplicados previos `grim`/`slurp` sin tocar.)
+- `hyprland.lua` (`configs/` y `airootfs/root`, idénticos): `Super+Shift+W` abre el selector de fondos (`sea-toggle.sh wallpaper`); `Super+Ctrl+W` = siguiente fondo. `Hyprland --verify-config` → `config ok`. Respaldos `*.20261129.bak`. La copia de `etc/skel` (antigua) no se tocó.
+- 4 fondos propios provisionales en violeta (`assets/wallpapers/src/*.svg` → PNG 1920×1080 con `rsvg-convert`), copiados a `airootfs/root/Pictures/wallpapers/` (carpeta que lee Sea Shell).
+- `PowerMenu.qml` (Super+Esc): `uiFor()` igual que `shell.qml`/`Tok.qml` (alto÷1080 y ancho÷1920, mín 0.6, máx 2.0) y `cfgScale` acepta `"auto"`; antes nunca bajaba de 1.0 y la tarjeta de 680 px se veía enorme en la VM.
+- `shell.qml`: la columna de la barra lateral (`verticalBarLayout`) va dentro de un `Flickable` (`verticalBarFlick`) — si no cabe, hace scroll en vez de cortarse.
+- Nuevo `DesktopClock.qml`: reloj grande (HH:mm) + fecha en español en el centro del fondo, capa Bottom, sin entrada (clics pasan). Instanciado en `shell.qml` antes del escritorio; `"desktopClock": true|false` en `appearance.json` (activado en el Live).
+- `WallpaperStrip.qml`: panel de fondos que **baja desde arriba** bajo la barra (`fromTop`, `topInset`), textos en español, `toggle()`, y regenera `wallindex.tsv` al abrir (antes solo lo hacía el selector completo → tira vacía). IPC nuevo `wallpaper panel`.
+- Atajos: `Super+Shift+W` panel de fondos · `Super+Alt+W` selector completo · `Super+Ctrl+W` siguiente. `config ok`.
+- **No hecho**: scroll genérico en todos los paneles `Drop` (riesgo alto, ~20 paneles; con la escala auto el límite `effH` casi nunca actúa). `start-hyprland` tampoco se tocó.
+- Validación: `qmlformat` OK en `PowerMenu.qml`, `DesktopClock.qml`, `WallpaperStrip.qml`; `shell.qml` no lo admite ni en su versión original. `sea-wallpaper-index.py` probado en HOME temporal con los 4 fondos. **`qs` no está en esta máquina: la shell no se ejecutó.** Respaldos en `backups/20261129/`. `sync-ui.sh` ejecutado (330 archivos).
+- ISO reconstruida (build limpio; `work/` anterior → `work.bak3-20261129`): EXIT=0, `logs/build-20261129b.log`. `out/susej-2026.11.24-DIAGFIX2-x86_64.iso` — 3 181 559 808 bytes — SHA-256 `297a2d2a3dfd6ec25fbfbca40b2b47ac05faaa885f4a12a5d9100ebbcb1cb753`. Anterior: `…iso.prev-20261129`.
+- Verificado dentro del SFS: `DesktopClock.qml`, 4 fondos en `root/Pictures/wallpapers/`, `usr/bin/awww`, `VBoxClient`, `VBoxDRMClient`, `QtMultimedia/qmldir`, atajo `wallpaper panel`; `shell.qml` con MD5 idéntico a `vendor/`. Sin `.bak` del proyecto. Copia para Windows: `D:\susej_compartido\susej-20261129b-x86_64.iso`. **Pendiente: prueba en VM.**
+
+## [0.3.18] - 2026-11-29
+
+- ISO reconstruida con todos los cambios del 26 nov (violeta fijo, traducciones, `susej-locale`, escala auto): `pkexec scripts/build.sh perfil-wayland`, EXIT=0, log en `logs/build-20261129.log`.
+- `out/susej-2026.11.24-DIAGFIX2-x86_64.iso` — 3 172 564 992 bytes — SHA-256 `c108b3cd049f9e1509c4afe6f8bbded8644a97c8a19778f4f19f231545319a7c`.
+- ISO anterior conservada como `out/susej-2026.11.24-DIAGFIX2-x86_64.iso.prev-20261125`.
+- Verificado sin montar: `susej-locale.service` habilitado; `shell.qml` y `Launcher.qml` dentro del SFS con MD5 idéntico al perfil; «Apagar» en `SettingsPagePower.qml`. Los 3 `error:` del log son 404 de un mirror (`mirror.hnd.cl`) resueltos por otro mirror.
+- `.zprofile` sin cambios (sigue `Hyprland --i-am-really-stupid`, no `start-hyprland`). **Pendiente: prueba en VM.**
+
 ## [0.3.17] - 2026-11-26
 
 - Acento violeta fijo: `assets/logo.svg`, `shell.qml` (`cfgAccent` y `appearance.json` por defecto), `welcome.qml` (`curAccent`), y colores de reserva visibles en `BatteryRing`, `BarLogo`, `CachyLogo`, `AppearancePreview`, `Launcher`, `DesktopItem`, `ColorStudio`, `screenshot-editor` e `IndFilePreview` → `#a855f7`. **No se tocó** la paleta de opciones de `settings.qml` ni la de `welcome.qml:422`.

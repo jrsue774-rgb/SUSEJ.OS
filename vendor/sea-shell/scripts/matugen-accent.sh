@@ -8,7 +8,7 @@
 # Writes ~/.config/sea-shell/appearance.json (accent, other fields preserved) and
 # ~/.config/sea-shell/kitty-matugen.conf (kitty overrides; sea-cyan.conf includes it).
 here="$(dirname "$0")"
-DEFAULT="#63c7dd"
+DEFAULT="#a855f7"   # SUSEJ: violeta base
 cfg="$HOME/.config/sea-shell/appearance.json"
 kitty="$HOME/.config/sea-shell/kitty-matugen.conf"
 mkdir -p "$HOME/.config/sea-shell"
@@ -253,11 +253,11 @@ if [ "$1" = "--reset" ]; then
         : > "$HOME/.config/sea-shell/kitty-matugen-light.conf"   # clear the light variant too
     fi
     [ "$STARSHIP" = 1 ] && [ -f "$sdef" ] && cp "$sdef" "$star" 2>/dev/null
-    [ "$HYPRLAND" = 1 ] && apply_hyprland "$DEFAULT" "#a2e2e8"
-    apply_hyprlock "$DEFAULT" "#a2e2e8"
+    [ "$HYPRLAND" = 1 ] && apply_hyprland "$DEFAULT" "#d8b4fe"
+    apply_hyprlock "$DEFAULT" "#d8b4fe"
     [ "$FASTFETCH" = 1 ] && apply_fastfetch "$DEFAULT"
     [ "$KITTY" = 1 ] && reload_kitty
-    notify-send 'sea-shell' 'Colours reset to sea cyan' 2>/dev/null
+    notify-send 'sea-shell' 'Colores restablecidos a violeta SUSEJ' 2>/dev/null
     exit 0
 fi
 
