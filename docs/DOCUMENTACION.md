@@ -265,8 +265,8 @@ Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprl
 
 | Origen | Licencia | Uso |
 |---|---|---|
-| MC-shell (Wglly) | MIT | `services/Stats.qml` deriva de su `Stats.qml`; patrón de dispatch Lua `hl.dsp.*`. Atribución y texto MIT en `THIRD-PARTY.md`. |
-| MacShell (0-ss) | MIT | Referencia para el dock y el efecto cristal. |
+| MC-shell (Wglly) | MIT | `services/Stats.qml` deriva de su `Stats.qml`; patrón de dispatch Lua `hl.dsp.*`. Atribución y texto MIT completo (incluye la nota sobre quickshell-niri y anomshell, MIT) en `THIRD-PARTY.md`. |
+| MacShell (0-ss) | MIT | Referencia para el dock y el efecto cristal. No se copió código. |
 | Prism Shell | Sin licencia | **Solo inspiración visual. No se copió código.** |
 | teashopmanager/quickshell («Hampus Quickshell») | Sin licencia | **Solo inspiración visual. No se copió código.** |
 | Inter | SIL OFL 1.1 | Tipografía. |
@@ -278,8 +278,7 @@ Obras originales de SUSEJ, **CC0**, generadas por código del propio proyecto:
 - `susej-noche.png` — `assets/wallpapers/generar-noche.py`
 - `susej-aurora.png`, `susej-cumbre.png`, `susej-medianoche.png` — `assets/wallpapers/generar-abstractos.py`
 
-> **Pendiente:** `THIRD-PARTY.md` todavía cita la ruta antigua del fondo
-> (`assets/susej-noche.png`, ahora `assets/wallpapers/`) y no menciona los tres fondos nuevos.
+Todos figuran en `configs/quickshell/susej/THIRD-PARTY.md` (actualizado el 2026-12-01).
 
 ---
 
@@ -361,5 +360,4 @@ el dock y Super+D solo se han probado fuera de Hyprland real.
 | Vista previa de ventanas en el dock | Pendiente |
 | Configuración de usuario en JSON editable | Pendiente (`Config.qml` fijo) |
 | Multi-monitor: paneles solo en la pantalla con foco | Pendiente (hecho solo en el lanzador) |
-| Actualizar `THIRD-PARTY.md` (fondos nuevos y ruta) | Pendiente |
 | Instalador / ISO definitiva | Pendiente |

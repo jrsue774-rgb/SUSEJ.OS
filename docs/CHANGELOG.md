@@ -79,3 +79,7 @@
 - **wofi quitado de `archiso/packages.x86_64`** (el lanzador propio funciona en la vista previa: búsqueda, teclado, IPC). Ya no se usa en ninguna config.
 - Pruebas (vista previa, sin ISO): 800×600, 1024×600, 1366×768, 1920×1080; búsqueda; sin resultados; IPC real (`qs ipc … call launcher toggle`); secuencia de teclas simulada con `SUSEJ_DEMO_KEYS`. Capturas `docs/capturas/etapa5-*.png`.
 - Pendiente: probar en Hyprland real (Super+D, foco de teclado exclusivo, clic fuera encima de una ventana).
+
+## 2026-12-01 — THIRD-PARTY.md actualizado
+- Ruta corregida del fondo: `assets/wallpapers/susej-noche.png`. Añadidos `susej-aurora`, `susej-cumbre` y `susej-medianoche` (CC0, `assets/wallpapers/generar-abstractos.py`).
+- Licencias comprobadas en GitHub: MC-shell MIT (© 2026 MC-shell contributors) — se añade a la copia del texto la nota de su LICENSE sobre quickshell-niri y anomshell (MIT); MacShell MIT (© 2026 Rickky), solo referencia, sin código copiado.

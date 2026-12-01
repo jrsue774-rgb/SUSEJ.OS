@@ -3,18 +3,39 @@
 | Origen | Licencia | Uso en SUSEJ |
 |---|---|---|
 | [MC-shell](https://github.com/Wglly/MC-shell) — © 2026 MC-shell contributors | MIT | `services/Stats.qml` deriva de `services/Stats.qml` (muestreo de /proc). Patrón de dispatch Lua `hl.dsp.*` de `services/Compositor.qml`. |
-| [MacShell](https://github.com/0-ss/MacShell) — © 2026 Rickky | MIT | Referencia para el dock y el efecto cristal (etapa 2). |
+| [MacShell](https://github.com/0-ss/MacShell) — © 2026 Rickky | MIT | Referencia para el dock y el efecto cristal (etapa 2). No se copió código. |
 | Prism Shell, teashopmanager/quickshell | Sin licencia | **Solo inspiración visual. No se copió código.** |
 | Inter (rsms) | SIL OFL 1.1 | Tipografía (paquete `inter-font`). |
 | Symbols Nerd Font | MIT | Iconos (paquete `ttf-nerd-fonts-symbols`). |
 
-Fondo `assets/susej-noche.png` y logo `assets/susej-logo.svg`: obras originales de SUSEJ (CC0),
-generados por `assets/wallpapers/generar-noche.py`.
+## Fondos de pantalla y logo (obras originales de SUSEJ, CC0 / dominio público)
+
+| Archivo | Generado por |
+|---|---|
+| `assets/wallpapers/susej-noche.png` | `assets/wallpapers/generar-noche.py` (raíz del proyecto) |
+| `assets/wallpapers/susej-aurora.png` | `assets/wallpapers/generar-abstractos.py` (raíz del proyecto) |
+| `assets/wallpapers/susej-cumbre.png` | `assets/wallpapers/generar-abstractos.py` |
+| `assets/wallpapers/susej-medianoche.png` | `assets/wallpapers/generar-abstractos.py` |
+| `assets/susej-logo.svg` | Dibujado a mano (SVG) |
+
+Los generadores solo usan la biblioteca estándar de Python; el SVG resultante se convierte a
+PNG con `rsvg-convert`. Ninguno usa imágenes de terceros.
 
 ---
-Texto MIT de MC-shell:
+Texto MIT de MC-shell (copia literal de su `LICENSE`, comprobada el 2026-12-01):
 
 Copyright (c) 2026 MC-shell contributors
+
+MC-shell is an independent, Minecraft-inspired desktop shell.  Its layout and
+interaction model were informed by two MIT-licensed Quickshell projects:
+
+  * quickshell-niri — Copyright (c) 2025 The Ink Serpent
+    https://github.com/imiric/quickshell-niri
+  * anomshell — Copyright (c) 2025 atif-1402
+    https://github.com/atif-1402/anomshell
+
+Their MIT license texts apply to any portion of this repository that derives
+from them; the same permissions are granted for the whole work below.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
