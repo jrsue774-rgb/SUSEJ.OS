@@ -1,0 +1,15 @@
+[Unit]
+Description=SUSEJ: generar locales (es_ES.UTF-8, en_US.UTF-8)
+DefaultDependencies=no
+After=local-fs.target
+Before=getty@tty1.service systemd-user-sessions.service
+ConditionPathExists=/etc/locale.gen
+
+[Service]
+Type=oneshot
+# solo si aún no están generados (evita repetir el trabajo)
+ExecStart=/bin/sh -c 'localedef --list-archive 2>/dev/null | grep -qi "^es_ES.utf8$" || locale-gen'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

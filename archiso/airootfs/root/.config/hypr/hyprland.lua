@@ -71,5 +71,20 @@ for i = 1, 9 do
     hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
+-- capturas de pantalla (grim + slurp): se guardan en ~/Pictures/Capturas, se copian
+-- al portapapeles y avisan con una notificación de SUSEJ
+local shotfile = 'mkdir -p "$HOME/Pictures/Capturas" && f="$HOME/Pictures/Capturas/susej-$(date +%Y%m%d-%H%M%S).png"'
+local shotdone = ' && wl-copy < "$f" && notify-send -a SUSEJ -i "$f" "Captura guardada" "$f"'
+hl.bind("Print",               hl.dsp.exec_cmd(shotfile .. ' && grim "$f"' .. shotdone))                  -- pantalla completa
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(shotfile .. ' && g="$(slurp)" && grim -g "$g" "$f"' .. shotdone))  -- zona
+
+-- volumen (wpctl) y brillo (brightnessctl): se repiten al mantener y funcionan con la pantalla bloqueada
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
+hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -q set 5%+"),                       { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -q -n1 set 5%-"),                   { locked = true, repeating = true })
+
 -- arranque: susej-shell (registro en /tmp/susej-shell.log)
 hl.on("hyprland.start", function() hl.exec_cmd(shell .. " > /tmp/susej-shell.log 2>&1") end)

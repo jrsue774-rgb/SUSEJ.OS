@@ -112,7 +112,7 @@ Glass {
     Txt {
         id: footer
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: wp.pad }
-        text: Wallpapers.list.length === 0 ? "No se encontraron imágenes." : "Añade tus imágenes en ~/Imágenes/Fondos"
+        text: Wallpapers.list.length === 0 ? "No se encontraron imágenes." : "Añade tus imágenes (png, jpg, webp) en ~/Pictures/Wallpapers"
         font.pixelSize: m.fsSm
         color: Theme.textMute
     }

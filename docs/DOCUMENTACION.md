@@ -197,9 +197,14 @@ brillo, Wi-Fi y normalmente Bluetooth). Solo consulta con el panel abierto.
 ![Controles rápidos con herramientas simuladas (datos de prueba)](capturas/etapa6-800x600-simulado.png)
 
 ### Selector de fondos — `modules/desktop/WallpaperPicker.qml` + `services/Wallpapers.qml`
-Botón de imagen de la barra o clic derecho en el escritorio. Lista
-`assets/wallpapers/`, `/usr/share/backgrounds/susej`, `~/Imágenes/Fondos` y
-`~/Pictures/Wallpapers`; clic aplica y guarda la elección. `Wallpaper.qml` dibuja el fondo.
+Botón de imagen de la barra o clic derecho en el escritorio. Muestra los fondos incluidos
+(`assets/wallpapers/`, `/usr/share/backgrounds/susej`) y los **fondos propios** del usuario:
+imágenes png, jpg, jpeg y webp (también en mayúsculas) de `~/Pictures/Wallpapers` (y
+`~/Imágenes/Fondos`). Si la carpeta no existe o está vacía no hay error. Esas imágenes
+quedan en la carpeta del usuario: nunca se copian a la ISO ni al repositorio. Clic aplica
+y guarda la elección (`~/.config/susej/wallpaper`). `Wallpaper.qml` dibuja el fondo.
+
+![Fondos propios (imágenes de prueba generadas)](capturas/fondos-propios-1366x768.png)
 
 ![Selector de fondos](capturas/ajustes-1024x768-wallpaper.png)
 
@@ -249,7 +254,7 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Atajo | Acción |
 |---|---|
 | Super + Return | Terminal (kitty) |
-| Super + D | Lanzador de apps SUSEJ (en `-shell3`: wofi) |
+| Super + D | Lanzador de apps SUSEJ (desde `-shell4`; en ISOs anteriores, wofi) |
 | Super + E | Archivos (Thunar) |
 | Super + B | Navegador (Firefox) |
 | Super + Q | Cerrar ventana |
@@ -260,10 +265,31 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + Shift + E | Salir de Hyprland |
 | Super + 1…9 | Ir al escritorio 1…9 |
 | Super + Shift + 1…9 | Mover ventana al escritorio 1…9 |
+| Impr (Print) | Captura de pantalla completa (grim) |
+| Super + Shift + S | Captura de una zona (slurp + grim) |
+| Subir / bajar volumen (XF86AudioRaise/LowerVolume) | wpctl ±5 % (se repite al mantener; funciona bloqueado) |
+| Silenciar (XF86AudioMute) | wpctl silenciar/activar salida |
+| Silenciar micrófono (XF86AudioMicMute) | wpctl silenciar/activar entrada |
+| Brillo + / − (XF86MonBrightnessUp/Down) | brightnessctl ±5 % (sin bajar de 1 %; se repite al mantener) |
 | 3 dedos horizontal (touchpad) | Cambiar de escritorio |
+
+Las capturas se guardan en `~/Pictures/Capturas/susej-AAAAMMDD-HHMMSS.png`, se copian al
+portapapeles (`wl-copy`) y avisan con una notificación de SUSEJ. Si se cancela la selección
+de zona, no se guarda nada.
 
 Uso con ratón: botón de ajustes/red/batería de la barra → controles rápidos; clic derecho en el escritorio → fondos; clic derecho en una app del dock →
 Nueva ventana / Cerrar; campana → notificaciones; botón CPU (compacto) → monitor.
+
+Idioma, teclado y hora de la ISO:
+- **Idioma: español.** `/etc/locale.conf` → `LANG=es_ES.UTF-8`; `/etc/locale.gen` incluye
+  `es_ES.UTF-8` y `en_US.UTF-8`, que genera en el arranque `susej-locale.service` (oneshot,
+  antes de tty1; no repite si ya están). Firefox en español con `firefox-i18n-es-es` y la
+  política `/etc/firefox/policies/policies.json` (`RequestedLocales: es-ES, en-US`).
+- **Teclado: «us»** (sin cambios). En Hyprland: `input.kb_layout = "us"` en `hyprland.lua`.
+  En la consola (TTY) no hay `/etc/vconsole.conf`, así que se usa el mapa por defecto («us»).
+- **Zona horaria: America/La_Paz** (`/etc/localtime` → `/usr/share/zoneinfo/America/La_Paz`).
+  Los relojes de la shell usan `SystemClock` + hora local del sistema (comprobado: con
+  otra `TZ` la vista previa muestra esa hora).
 
 Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprland
 (`susej.nogui` en la línea del kernel lo evita). En VM (`systemd-detect-virt`) se exporta
@@ -279,7 +305,9 @@ Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprl
 `pipewire-pulse`, `pipewire-alsa`, `wireplumber`, `mesa`, `polkit`, `noto-fonts`, `inter-font`,
 `ttf-nerd-fonts-symbols`, `papirus-icon-theme`, `wl-clipboard`, `grim`, `slurp`,
 `virtualbox-guest-utils`, `brightnessctl`, `bluez`, `bluez-utils` (etapa 6; `bluetooth.service`
-activado). `wofi` se quitó en la etapa 5.
+activado), `firefox-i18n-es-es`. Herramientas de terminal: `git`, `nano`, `neovim`, `btop`,
+`fastfetch`, `curl`, `wget`, `unzip`, `7zip` (sustituye a `p7zip`), `tree`, `fzf`, `ripgrep`,
+`bat`, `tmux`. `wofi` se quitó en la etapa 5.
 
 ### Código y recursos de terceros (`configs/quickshell/susej/THIRD-PARTY.md`)
 
