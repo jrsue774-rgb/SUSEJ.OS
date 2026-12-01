@@ -63,6 +63,34 @@ Singleton {
         });
     }
 
+    // ventanas de un hueco del dock (app con .desktop o app abierta sin él)
+    function windowsOfItem(item) {
+        if (!item) return [];
+        if (item.entry) return root.windowsOf(item.entry);
+        if (item.cls) return root.windows.filter(function (w) { return w.cls === item.cls; });
+        return [];
+    }
+
+    function _addr(w) {
+        var a = ("" + w.address);
+        return a.indexOf("0x") === 0 ? a : "0x" + a;
+    }
+    function focusWindow(w) {
+        Hyprland.dispatch("hl.dsp.focus({window=hl.get_window(\"address:" + root._addr(w) + "\")})");
+    }
+    // cerrar todas las ventanas de la app: enfocar cada una y cerrarla (como Super+Q)
+    function closeItem(item) {
+        if (Config.isPreview) { console.log("SUSEJ (vista previa) cerrar ignorado:", item.label); return; }
+        var ws = root.windowsOfItem(item);
+        for (var i = 0; i < ws.length; i++) {
+            root.focusWindow(ws[i]);
+            Hyprland.dispatch("hl.dsp.window.close()");
+        }
+    }
+    function newWindow(item) {
+        if (item && item.entry) item.entry.execute();
+    }
+
     // apps abiertas que no están en el dock
     function extraRunning(pinnedEntries) {
         var seen = {}, out = [];
@@ -82,14 +110,9 @@ Singleton {
     // clic: si la app tiene ventana → enfocarla; si no → lanzarla
     function activate(item) {
         if (item.action) return root.runAction(item.action);
-        var ws = root.windowsOf(item.entry);
-        if (ws.length > 0) {
-            var a = ("" + ws[0].address);
-            if (a.indexOf("0x") !== 0) a = "0x" + a;
-            Hyprland.dispatch("hl.dsp.focus({window=hl.get_window(\"address:" + a + "\")})");
-        } else if (item.entry) {
-            item.entry.execute();
-        }
+        var ws = root.windowsOfItem(item);
+        if (ws.length > 0) root.focusWindow(ws[0]);
+        else if (item.entry) item.entry.execute();
     }
 
     signal launcherRequested()

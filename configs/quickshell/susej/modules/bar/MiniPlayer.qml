@@ -10,7 +10,7 @@ Item {
     id: mp
     required property var m
     property int level: 2
-    readonly property int artSz: m.barH - (m.compact ? 12 : 16)
+    readonly property int artSz: m.barH - (m.compact ? 8 : 16)
 
     implicitWidth: row.implicitWidth + 2 * pad
     readonly property int pad: m.compact ? 6 : m.px(10)
@@ -35,7 +35,7 @@ Item {
                 asynchronous: true
                 sourceSize.width: 96
             }
-            Ico { anchors.centerIn: parent; name: "music"; visible: Media.art === ""; color: Theme.textDim; font.pixelSize: m.iconSz }
+            Ico { anchors.centerIn: parent; name: "music"; visible: Media.art === ""; color: Theme.textDim; font.pixelSize: m.barIcon }
         }
         Column {
             id: info
@@ -47,7 +47,7 @@ Item {
                 id: t1
                 width: info.width
                 text: Media.active ? Media.title : "Sin reproducción"
-                font.pixelSize: m.fs
+                font.pixelSize: m.barFs
                 color: Media.active ? Theme.text : Theme.textMute
             }
             Txt {
@@ -55,19 +55,19 @@ Item {
                 visible: mp.level >= 2 && Media.artist !== ""
                 width: info.width
                 text: Media.artist
-                font.pixelSize: m.fsSm
+                font.pixelSize: m.barFsSm
                 color: Theme.textDim
             }
         }
         // controles
         Ico {
             visible: mp.level >= 2 && Media.active
-            name: "prev"; font.pixelSize: m.iconSz - 2; color: prevMa.containsMouse ? Theme.text : Theme.textDim
+            name: "prev"; font.pixelSize: m.barIcon - 2; color: prevMa.containsMouse ? Theme.text : Theme.textDim
             Clickable { id: prevMa; anchors.fill: parent; anchors.margins: -6; onClicked: Media.prev() }
         }
         Rectangle {
             visible: Media.active || mp.level === 0
-            Layout.preferredWidth: m.compact ? 26 : m.px(32); Layout.preferredHeight: Layout.preferredWidth
+            Layout.preferredWidth: m.compact ? m.barH - 8 : m.px(32); Layout.preferredHeight: Layout.preferredWidth
             radius: width / 2
             color: Theme.accent
             Rectangle { z: -1; anchors.centerIn: parent; width: parent.width + 8; height: width; radius: width / 2; color: Qt.rgba(0.18, 0.48, 1, 0.25) }
@@ -75,13 +75,13 @@ Item {
                 anchors.centerIn: parent
                 anchors.horizontalCenterOffset: Media.playing ? 0 : 1
                 name: Media.active ? (Media.playing ? "pause" : "play") : "music"
-                font.pixelSize: m.iconSz - 4; color: "white"
+                font.pixelSize: m.barIcon - 4; color: "white"
             }
             Clickable { anchors.fill: parent; onClicked: Media.toggle() }
         }
         Ico {
             visible: mp.level >= 2 && Media.active
-            name: "next"; font.pixelSize: m.iconSz - 2; color: nextMa.containsMouse ? Theme.text : Theme.textDim
+            name: "next"; font.pixelSize: m.barIcon - 2; color: nextMa.containsMouse ? Theme.text : Theme.textDim
             Clickable { id: nextMa; anchors.fill: parent; anchors.margins: -6; onClicked: Media.next() }
         }
     }

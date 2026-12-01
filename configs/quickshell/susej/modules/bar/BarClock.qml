@@ -13,7 +13,7 @@ Column {
     Txt {
         anchors.right: parent.right
         text: Qt.formatTime(clk.date, Config.use24h ? "HH:mm" : "h:mm AP")
-        font.pixelSize: m.compact ? m.fs : m.fsLg
+        font.pixelSize: m.compact ? m.barFs : m.fsLg
         font.weight: Font.DemiBold
     }
     Txt {
@@ -23,7 +23,7 @@ Column {
             var s = clk.date.toLocaleDateString(c.loc, "ddd, d MMM");
             return s.charAt(0).toUpperCase() + s.slice(1);
         }
-        font.pixelSize: m.fsSm
+        font.pixelSize: m.barFsSm
         color: Theme.textDim
     }
 }

@@ -3,7 +3,21 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// SUSEJ — estado compartido de la interfaz (paneles abiertos).
+// SUSEJ — estado compartido de la interfaz.
+// Solo un panel flotante abierto a la vez, para que nunca se tapen entre sí:
+//   "" | "sysmon" (monitor desplegable, compacto) | "power" | "wallpaper" | "appmenu"
 Singleton {
-    property bool sysmonOpen: false     // monitor desplegable (pantallas compactas)
+    id: st
+    property string panel: ""
+    readonly property bool sysmonOpen: panel === "sysmon"
+    readonly property bool powerOpen: panel === "power"
+    readonly property bool wallpaperOpen: panel === "wallpaper"
+
+    // menú contextual de una app del dock: { item, x } (x = centro del icono en el dock)
+    property var appMenu: null
+    readonly property bool appMenuOpen: panel === "appmenu" && appMenu !== null
+
+    function toggle(name) { panel = (panel === name) ? "" : name; }
+    function close() { panel = ""; }
+    function openAppMenu(item, x) { appMenu = { item: item, x: x }; panel = "appmenu"; }
 }

@@ -43,7 +43,8 @@ Scope {
         Bar {
             m: met
             anchors { fill: parent; topMargin: met.margin; leftMargin: met.margin; rightMargin: met.margin }
-            onStatsClicked: ShellState.sysmonOpen = !ShellState.sysmonOpen
+            onStatsClicked: ShellState.toggle("sysmon")
+            onWallpaperClicked: ShellState.toggle("wallpaper")
         }
     }
 
@@ -54,7 +55,7 @@ Scope {
         implicitHeight: dock.implicitHeight + met.margin
         exclusiveZone: met.dockH + met.margin
         color: "transparent"
-        mask: Region { item: dock.powerOpen ? dock : dock.body }
+        mask: Region { item: dock.popupOpen ? dock : dock.body }
         Dock {
             id: dock
             m: met
@@ -95,7 +96,33 @@ Scope {
             closable: true
             width: Math.min(implicitWidth, sc.modelData.width - 2 * met.margin)
             maxHeight: sc.modelData.height - 2 * met.barH - met.dockH - 4 * met.margin
-            onCloseRequested: ShellState.sysmonOpen = false
+            onCloseRequested: ShellState.close()
+        }
+      }
+    }
+
+    // selector de fondos (capa superior, centrado bajo la barra; Esc cierra)
+    LazyLoader {
+      active: ShellState.wallpaperOpen
+      PanelWindow {
+        screen: sc.modelData
+        WlrLayershell.namespace: "susej-wallpaper"
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+        anchors { top: true }
+        margins.top: met.gap
+        exclusiveZone: 0
+        implicitWidth: picker.width
+        implicitHeight: picker.implicitHeight
+        color: "transparent"
+        WallpaperPicker {
+            id: picker
+            m: met
+            focus: true
+            maxWidth: sc.modelData.width - 2 * met.margin
+            maxHeight: sc.modelData.height - met.barH - met.dockH - 4 * met.margin
+            onCloseRequested: ShellState.close()
+            Keys.onEscapePressed: ShellState.close()
         }
       }
     }

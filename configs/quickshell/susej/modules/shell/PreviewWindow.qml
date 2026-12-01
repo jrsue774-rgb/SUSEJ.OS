@@ -35,11 +35,22 @@ FloatingWindow {
         interval: 1500
         onTriggered: Apps.powerRequested()
     }
-    // SUSEJ_DEMO=sysmon → abre el monitor desplegable (compacto)
+    // SUSEJ_DEMO=sysmon|wallpaper → abre ese panel;  SUSEJ_DEMO=appmenu → menú de la 2.ª app del dock
     Timer {
-        running: (Quickshell.env("SUSEJ_DEMO") || "") === "sysmon"
+        readonly property string demo: Quickshell.env("SUSEJ_DEMO") || ""
+        running: demo === "sysmon" || demo === "wallpaper" || demo === "appmenu"
         interval: 300
-        onTriggered: ShellState.sysmonOpen = true
+        onTriggered: {
+            if (demo !== "appmenu") { ShellState.panel = demo; return; }
+            var it = Apps.resolve([Config.dockSlots[2]])[0];
+            if (it) ShellState.openAppMenu(it, surface.width / 2);
+        }
+    }
+    // SUSEJ_DEMO=power-sysmon → abre el monitor y luego energía (energía debe cerrar el monitor)
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO") || "") === "power-sysmon"
+        interval: 300
+        onTriggered: { ShellState.panel = "sysmon"; Apps.powerRequested(); }
     }
 
     Timer {

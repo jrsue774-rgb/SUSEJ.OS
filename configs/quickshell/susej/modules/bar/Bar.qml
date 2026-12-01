@@ -12,6 +12,7 @@ Item {
     required property var m
     signal bellClicked()
     signal statsClicked()
+    signal wallpaperClicked()
 
     implicitHeight: m.barH
 
@@ -24,8 +25,8 @@ Item {
     Glass {
         id: left
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
-        width: leftRow.implicitWidth + 2 * m.px(14)
-        radius: m.radius
+        width: leftRow.implicitWidth + 2 * (m.compact ? 8 : m.px(14))
+        radius: m.barRadius
 
         RowLayout {
             id: leftRow
@@ -34,19 +35,19 @@ Item {
 
             Image {
                 source: Qt.resolvedUrl("../../assets/susej-logo.svg")
-                Layout.preferredWidth: m.compact ? 20 : m.px(28)
+                Layout.preferredWidth: m.compact ? m.barH - 8 : m.px(28)
                 Layout.preferredHeight: Layout.preferredWidth
                 sourceSize: Qt.size(64, 64)
             }
             Txt {
                 text: Config.brand
-                font.pixelSize: m.compact ? m.fs + 1 : m.px(19)
+                font.pixelSize: m.compact ? m.barFs + 1 : m.px(19)
                 font.weight: Font.Bold
                 font.letterSpacing: 1
                 visible: bar.width >= 760
             }
             Rectangle { visible: m.wide; width: 1; Layout.preferredHeight: m.barH * 0.45; color: Theme.stroke }
-            Txt { visible: m.wide; text: Config.tagline; font.pixelSize: m.fs; color: Theme.textDim }
+            Txt { visible: m.wide; text: Config.tagline; font.pixelSize: m.barFs; color: Theme.textDim }
             Item { visible: !m.compact; Layout.preferredWidth: m.px(6) }
             Workspaces { m: bar.m }
         }
@@ -56,13 +57,13 @@ Item {
     Glass {
         id: right
         anchors { right: parent.right; top: parent.top; bottom: parent.bottom }
-        width: rightRow.implicitWidth + 2 * m.px(16)
-        radius: m.radius
+        width: rightRow.implicitWidth + 2 * (m.compact ? 9 : m.px(16))
+        radius: m.barRadius
 
         RowLayout {
             id: rightRow
             anchors.centerIn: parent
-            spacing: m.compact ? 10 : m.px(20)
+            spacing: m.compact ? 8 : m.px(20)
 
             // medianas/grandes: CPU, RAM y temperatura por separado
             StatChip { visible: !m.compact; m: bar.m; icon: "cpu"; label: "CPU"; value: bar.pct(Stats.cpu) }
@@ -75,22 +76,22 @@ Item {
             // compacta: un solo botón que agrupa el sistema (abre el monitor)
             Rectangle {
                 visible: m.compact
-                Layout.preferredHeight: 26; Layout.preferredWidth: compactStats.implicitWidth + 14
+                Layout.preferredHeight: m.barH - 6; Layout.preferredWidth: compactStats.implicitWidth + 14
                 radius: 8
                 color: statsMa.containsMouse ? Theme.glassHi : "transparent"
                 Row {
                     id: compactStats
                     anchors.centerIn: parent
                     spacing: 5
-                    Ico { name: "chart"; font.pixelSize: m.iconSz; color: Theme.textDim }
-                    Txt { text: bar.pct(Stats.cpu); font.pixelSize: m.fsSm + 1 }
+                    Ico { name: "chart"; font.pixelSize: m.barIcon; color: Theme.textDim }
+                    Txt { text: bar.pct(Stats.cpu); font.pixelSize: m.barFsSm + 1 }
                 }
                 Clickable { id: statsMa; anchors.fill: parent; onClicked: bar.statsClicked() }
             }
 
             // red (datos reales de NetworkManager)
             Ico {
-                font.pixelSize: m.iconSz
+                font.pixelSize: m.barIcon
                 name: Net.kind === "wifi" ? "wifi" : Net.kind === "ethernet" ? "eth" : "netOff"
                 color: Net.kind === "none" ? Theme.textMute : Theme.text
             }
@@ -105,10 +106,16 @@ Item {
             }
             Rectangle { visible: !m.compact; width: 1; Layout.preferredHeight: m.barH * 0.45; color: Theme.stroke }
             BarClock { m: bar.m }
+            // fondos de pantalla
+            Item {
+                Layout.preferredWidth: m.barIcon + 8; Layout.preferredHeight: m.barIcon + 8
+                Ico { anchors.centerIn: parent; name: "image"; font.pixelSize: m.barIcon; color: wpMa.containsMouse || ShellState.wallpaperOpen ? Theme.text : Theme.textDim }
+                Clickable { id: wpMa; anchors.fill: parent; onClicked: bar.wallpaperClicked() }
+            }
             // notificaciones
             Item {
-                Layout.preferredWidth: m.iconSz + 8; Layout.preferredHeight: m.iconSz + 8
-                Ico { anchors.centerIn: parent; name: "bell"; font.pixelSize: m.iconSz; color: bellMa.containsMouse ? Theme.text : Theme.textDim }
+                Layout.preferredWidth: m.barIcon + 8; Layout.preferredHeight: m.barIcon + 8
+                Ico { anchors.centerIn: parent; name: "bell"; font.pixelSize: m.barIcon; color: bellMa.containsMouse ? Theme.text : Theme.textDim }
                 Clickable { id: bellMa; anchors.fill: parent; onClicked: bar.bellClicked() }
             }
         }
@@ -118,7 +125,7 @@ Item {
     readonly property real centerRoom: width - left.width - right.width - 2 * m.gap
     Glass {
         id: center
-        radius: m.radius
+        radius: m.barRadius
         anchors { top: parent.top; bottom: parent.bottom }
         // centrado en la pantalla si cabe; si no, en el hueco libre
         x: {

@@ -15,11 +15,11 @@ RowLayout {
 
     // en «medium» los chips con etiqueta la muestran en línea en vez del icono
     readonly property bool inlineLabel: m.medium && chip.label !== "" && chip.label !== "Temp"
-    Ico { visible: !chip.inlineLabel; name: chip.icon; font.pixelSize: m.iconSz; color: Theme.textDim }
-    Txt { visible: chip.inlineLabel; text: chip.label; font.pixelSize: m.fsSm; font.weight: Font.DemiBold; color: Theme.textDim }
+    Ico { visible: !chip.inlineLabel; name: chip.icon; font.pixelSize: m.barIcon; color: Theme.textDim }
+    Txt { visible: chip.inlineLabel; text: chip.label; font.pixelSize: m.barFsSm; font.weight: Font.DemiBold; color: Theme.textDim }
     Column {
         spacing: -2
-        Txt { visible: m.wide; text: chip.label; font.pixelSize: m.fsSm; color: Theme.textDim }
-        Txt { text: chip.value; font.pixelSize: m.wide ? m.fs : m.fsSm + 1; font.weight: Font.Medium; color: chip.valueColor }
+        Txt { visible: m.wide; text: chip.label; font.pixelSize: m.barFsSm; color: Theme.textDim }
+        Txt { text: chip.value; font.pixelSize: m.wide ? m.barFs : m.barFsSm + 1; font.weight: Font.Medium; color: chip.valueColor }
     }
 }

@@ -9,7 +9,7 @@ RowLayout {
     id: ws
     required property var m
     spacing: m.compact ? 2 : m.px(4)
-    readonly property int cell: m.compact ? 24 : m.px(32)
+    readonly property int cell: m.compact ? m.barH - 6 : m.px(32)
 
     Repeater {
         // en compacto solo 1-4 + el actual si es mayor, para no desbordar
@@ -33,7 +33,7 @@ RowLayout {
             Txt {
                 anchors.centerIn: parent
                 text: modelData
-                font.pixelSize: m.fs
+                font.pixelSize: m.barFs
                 font.weight: cur ? Font.DemiBold : Font.Normal
                 color: cur ? "white" : Theme.textDim
             }
@@ -50,7 +50,7 @@ RowLayout {
         Layout.preferredWidth: ws.cell; Layout.preferredHeight: ws.cell
         radius: m.px(9)
         color: plus.containsMouse ? Theme.glassHi : "transparent"
-        Ico { anchors.centerIn: parent; name: "plus"; font.pixelSize: m.fs; color: Theme.textDim }
+        Ico { anchors.centerIn: parent; name: "plus"; font.pixelSize: m.barFs; color: Theme.textDim }
         Clickable { id: plus; anchors.fill: parent; onClicked: Desk.newDesk() }
     }
 }

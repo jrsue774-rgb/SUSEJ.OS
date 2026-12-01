@@ -1,6 +1,7 @@
 import QtQuick
 import qs.theme
 import qs.modules.sysmon
+import qs.services
 
 // Capa de escritorio (detrás de las ventanas): fondo + reloj + widgets.
 // `reserveTop/Bottom/Left/Right` = espacio ocupado por barra, dock y paneles,
@@ -16,6 +17,16 @@ Item {
     property int reserveRight: sideWidgets && sysmon.item ? sysmon.item.width + 2 * m.margin : 0
 
     Wallpaper { anchors.fill: parent }
+
+    // clic en el escritorio: izquierdo cierra paneles abiertos, derecho abre el selector de fondos
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: function (ev) {
+            if (ev.button === Qt.RightButton) ShellState.toggle("wallpaper");
+            else ShellState.close();
+        }
+    }
 
     // Loader: el panel solo existe (y consulta datos) cuando se muestra
     Loader {

@@ -67,7 +67,10 @@ Singleton {
         close: "\u{f0156}",
         up: "\u{f005d}",
         down: "\u{f0045}",
-        list: "\u{f0279}"
+        list: "\u{f0279}",
+        image: "\u{f02e9}",
+        window: "\u{f05b6}",
+        check: "\u{f012c}"
     })
 
     // --- animación (en VM sin GPU se desactivan las periódicas: cada fotograma cuesta CPU)

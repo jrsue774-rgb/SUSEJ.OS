@@ -34,9 +34,7 @@ Singleton {
     readonly property bool use24h: false
     readonly property string locale: "es_ES"
 
-    // fondo: variable de entorno > ruta del sistema (ISO) > copia incluida en la shell
-    readonly property string wallpaper: Quickshell.env("SUSEJ_WALLPAPER")
-        || Qt.resolvedUrl("../assets/susej-noche.png")
+    // fondo: lo gestiona services/Wallpapers (selector en la barra / clic derecho en el escritorio)
 
     // modo vista previa (desarrollo en KDE): "1366x768", "auto" o vacío
     readonly property string preview: Quickshell.env("SUSEJ_PREVIEW") || ""

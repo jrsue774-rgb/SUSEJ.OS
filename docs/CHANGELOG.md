@@ -52,3 +52,12 @@
 - `hyprland.lua` (ISO): arranca susej-shell; atajos Super+D wofi, Super+E Thunar, Super+B Firefox, Super+L bloquear, Super+Shift+R recargar shell. VM (SUSEJ_VM vía systemd-detect-virt): cursor por software, sin blur/sombras/animaciones; PC real: encendidos + blur detrás de las capas susej-*.
 - `scripts/build.sh`: copia configs/quickshell/susej al perfil (no versionado) y ejecuta mkarchiso.
 - ISO: `out/susej-2026.12.01-shell-x86_64.iso`. **Pendiente: prueba en VM.**
+
+## 2026-12-01 — Ajustes tras la prueba en VM
+- Logo de la barra: «S» geométrica de SUSEJ (sustituye la cumbre que parecía la A de Arch).
+- Compacto (VM, 800×600, 1024×768): barra 34→26–31 px, iconos del dock 34→24–28 px, textos e iconos de la barra más pequeños (`Metrics.uc`, `barFs`, `barIcon`). El monitor del sistema no cambia.
+- Paneles flotantes exclusivos (`ShellState.panel`): abrir energía cierra el monitor y viceversa; ya no se superponen. Clic izquierdo en el escritorio cierra el panel abierto.
+- Dock: clic derecho en una app → «Nueva ventana» / «Cerrar» (cierra todas sus ventanas: enfocar + `hl.dsp.window.close()`). Las apps abiertas sin .desktop también se enfocan/cierran.
+- Selector de fondos (adelantado): botón en la barra y clic derecho en el escritorio; se guarda en `~/.config/susej/wallpaper`. Fondos nuevos CC0 generados por `assets/wallpapers/generar-abstractos.py` (aurora, cumbre, medianoche); `susej-noche.png` movido a `assets/wallpapers/`.
+- Capturas: `docs/capturas/ajustes-{800x600,1024x768}*.png`. Probado en vista previa; **cerrar ventanas solo se puede probar en Hyprland real (VM)**.
+- ISO: versión `-shell2` (no sobrescribe `-shell`).

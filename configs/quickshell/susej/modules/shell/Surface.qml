@@ -23,7 +23,8 @@ Item {
         id: bar
         m: met
         anchors { top: parent.top; left: parent.left; right: parent.right; margins: met.margin }
-        onStatsClicked: ShellState.sysmonOpen = !ShellState.sysmonOpen
+        onStatsClicked: ShellState.toggle("sysmon")
+        onWallpaperClicked: ShellState.toggle("wallpaper")
     }
     SideDock {
         visible: met.railVisible
@@ -46,7 +47,19 @@ Item {
             closable: true
             width: Math.min(implicitWidth, s.width - 2 * met.margin)
             maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
-            onCloseRequested: ShellState.sysmonOpen = false
+            onCloseRequested: ShellState.close()
+        }
+    }
+
+    // selector de fondos
+    Loader {
+        active: ShellState.wallpaperOpen
+        anchors { horizontalCenter: parent.horizontalCenter; top: bar.bottom; topMargin: met.gap }
+        sourceComponent: WallpaperPicker {
+            m: met
+            maxWidth: s.width - 2 * met.margin
+            maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
+            onCloseRequested: ShellState.close()
         }
     }
 }

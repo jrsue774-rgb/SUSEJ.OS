@@ -9,7 +9,10 @@ import qs.widgets
 Item {
     id: dock
     required property var m
-    property bool powerOpen: false
+    readonly property bool powerOpen: ShellState.powerOpen && !m.railVisible
+    readonly property bool menuOpen: ShellState.appMenuOpen
+    // hay algo flotando sobre el dock (la ventana debe aceptar clics en toda su área)
+    readonly property bool popupOpen: powerOpen || menuOpen
 
     readonly property var pinned: {
         var slots = Config.dockSlots.slice();
@@ -22,15 +25,16 @@ Item {
 
     readonly property int cell: m.dockIcon + m.px(8)
     readonly property int bodyW: items.length * cell + (extra.length > 0 ? m.px(14) : 0) + 2 * m.dockPad
-    readonly property int menuH: powerOpen ? power.implicitHeight + m.gap : 0
+    readonly property int menuH: powerOpen ? power.implicitHeight + m.gap
+                               : menuOpen ? appMenu.implicitHeight + m.gap : 0
 
-    implicitWidth: Math.max(bodyW, powerOpen ? power.implicitWidth : 0)
+    implicitWidth: Math.max(bodyW, powerOpen ? power.implicitWidth : 0, menuOpen ? appMenu.implicitWidth : 0)
     implicitHeight: m.dockH + Math.max(m.tipRoom, menuH)
     property alias body: body
 
     Connections {
         target: Apps
-        function onPowerRequested() { if (!m.railVisible) dock.powerOpen = !dock.powerOpen; }
+        function onPowerRequested() { if (!m.railVisible) ShellState.toggle("power"); }
     }
 
     PowerMenu {
@@ -38,7 +42,18 @@ Item {
         m: dock.m
         visible: dock.powerOpen
         anchors { right: body.right; bottom: body.top; bottomMargin: m.gap }
-        onDone: dock.powerOpen = false
+        onDone: ShellState.close()
+    }
+
+    // menú contextual (clic derecho en un icono), centrado sobre el icono
+    AppMenu {
+        id: appMenu
+        m: dock.m
+        visible: dock.menuOpen
+        item: ShellState.appMenu ? ShellState.appMenu.item : null
+        anchors { bottom: body.top; bottomMargin: m.gap }
+        x: ShellState.appMenu ? Math.max(0, Math.min(dock.width - width, body.x + ShellState.appMenu.x - width / 2)) : 0
+        onDone: ShellState.close()
     }
 
     Glass {
@@ -99,7 +114,7 @@ Item {
                     }
                     // etiqueta
                     Glass {
-                        visible: cellItem.dist === 0 && !dock.powerOpen
+                        visible: cellItem.dist === 0 && !dock.popupOpen
                         anchors { horizontalCenter: icon.horizontalCenter; bottom: icon.top; bottomMargin: m.dockIcon * 0.3 + 4 }
                         width: tip.implicitWidth + 16; height: tip.implicitHeight + 8
                         radius: 8
@@ -111,7 +126,20 @@ Item {
                         cursorShape: Qt.PointingHandCursor
                         onEntered: dock.hoverIndex = cellItem.index
                         onExited: if (dock.hoverIndex === cellItem.index) dock.hoverIndex = -1
-                        onClicked: Apps.activate(cellItem.modelData)
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        onClicked: function (ev) {
+                            var it = cellItem.modelData;
+                            if (ev.button === Qt.RightButton) {
+                                // solo apps (no acciones internas) tienen menú
+                                if (it.action) return;
+                                var c = icon.mapToItem(body, icon.width / 2, 0);
+                                if (ShellState.appMenuOpen && ShellState.appMenu.item.key === it.key) ShellState.close();
+                                else ShellState.openAppMenu(it, c.x);
+                            } else {
+                                if (dock.popupOpen && it.action !== "power") ShellState.close();
+                                Apps.activate(it);
+                            }
+                        }
                     }
                 }
             }

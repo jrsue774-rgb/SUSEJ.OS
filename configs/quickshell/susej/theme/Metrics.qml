@@ -28,18 +28,27 @@ QtObject {
     readonly property int fsSm: Math.max(10, px(11))
     readonly property int fsLg: Math.max(13, px(16))
 
+    // barra y dock: en «compact» usan su propia unidad, más pequeña (VM / 800×600),
+    // para no comerse la pantalla. El monitor del sistema sigue usando `u`.
+    readonly property real uc: compact ? Math.max(0.72, Math.min(0.92, w / 1100)) : u
+    function cpx(v) { return Math.round(v * uc) }
+    readonly property int barFs:   compact ? Math.max(10, cpx(12)) : fs
+    readonly property int barFsSm: compact ? Math.max(9, cpx(11)) : fsSm
+    readonly property int barIcon: compact ? Math.max(12, cpx(15)) : iconSz
+    readonly property int barRadius: compact ? 8 : radius
+
     // barra
-    readonly property int barH:   compact ? Math.max(34, px(38)) : px(52)
-    readonly property int margin: compact ? 6 : px(12)    // separación con el borde
+    readonly property int barH:   compact ? Math.max(26, cpx(34)) : px(52)
+    readonly property int margin: compact ? 5 : px(12)    // separación con el borde
     readonly property int gap:    compact ? 6 : px(10)
     readonly property int radius: compact ? 10 : px(16)
     readonly property int iconSz: Math.max(14, px(compact ? 16 : 19))
 
     // dock inferior
-    readonly property int dockIcon: compact ? 34 : medium ? px(44) : px(52)
-    readonly property int dockPad:  compact ? 6 : px(10)
+    readonly property int dockIcon: compact ? Math.max(24, cpx(30)) : medium ? px(44) : px(52)
+    readonly property int dockPad:  compact ? 4 : px(10)
     readonly property int dockH:    dockIcon + 2 * dockPad
-    readonly property int tipRoom:  compact ? 30 : px(40)      // espacio para etiqueta/zoom
+    readonly property int tipRoom:  compact ? 26 : px(40)      // espacio para etiqueta/zoom
     // dock lateral: con etiquetas en «wide», solo iconos en «medium», oculto en «compact»
     readonly property bool railVisible: !compact
     readonly property bool railLabels:  wide

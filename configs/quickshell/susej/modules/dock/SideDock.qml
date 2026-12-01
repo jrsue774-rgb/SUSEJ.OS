@@ -9,7 +9,7 @@ import qs.widgets
 Item {
     id: rail
     required property var m
-    property bool powerOpen: false
+    readonly property bool powerOpen: ShellState.powerOpen && m.railVisible
     readonly property var items: Apps.resolve(Config.railSlots)
 
     implicitWidth: m.railW + (powerOpen ? power.implicitWidth + m.gap : 0)
@@ -18,7 +18,7 @@ Item {
 
     Connections {
         target: Apps
-        function onPowerRequested() { if (m.railVisible) rail.powerOpen = !rail.powerOpen; }
+        function onPowerRequested() { if (m.railVisible) ShellState.toggle("power"); }
     }
 
     Glass {
@@ -82,6 +82,6 @@ Item {
         m: rail.m
         visible: rail.powerOpen
         anchors { left: body.right; leftMargin: m.gap; bottom: body.bottom }
-        onDone: rail.powerOpen = false
+        onDone: ShellState.close()
     }
 }
