@@ -1,6 +1,10 @@
--- SUSEJ — configuración base de Hyprland (Lua, Hyprland 0.57+)
-local mod = "SUPER"
-local vm  = os.getenv("SUSEJ_VM") == "1"
+-- SUSEJ — configuración de Hyprland (Lua, Hyprland 0.57+)
+-- VM (SUSEJ_VM=1, lo pone ~/.zprofile con systemd-detect-virt):
+--   cursor por software, sin blur, sombras ni animaciones.
+-- PC real: todo encendido.
+local mod   = "SUPER"
+local vm    = os.getenv("SUSEJ_VM") == "1"
+local shell = "qs -p " .. os.getenv("HOME") .. "/.config/quickshell/susej"
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
@@ -25,16 +29,31 @@ hl.config({
     ecosystem = { no_update_news = true, no_donation_nag = true },
 })
 
+-- capas de susej-shell: desenfoque detrás de barra, docks y paneles (solo PC real)
+if not vm then
+    hl.layer_rule({ name = "susej-blur", match = { namespace = "^susej-(bar|dock|rail|sysmon)$" }, blur = true, ignore_alpha = 0.3 })
+end
+
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
+-- apps
 hl.bind(mod .. " + Return",    hl.dsp.exec_cmd("kitty"))
+hl.bind(mod .. " + D",         hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mod .. " + E",         hl.dsp.exec_cmd("thunar"))
+hl.bind(mod .. " + B",         hl.dsp.exec_cmd("firefox"))
+-- ventanas
 hl.bind(mod .. " + Q",         hl.dsp.window.close())
 hl.bind(mod .. " + F",         hl.dsp.window.fullscreen({ state = 2 }))
 hl.bind(mod .. " + T",         hl.dsp.window.float({ action = "toggle" }))
+-- sesión
+hl.bind(mod .. " + L",         hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("pkill -x qs; " .. shell))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
+-- escritorios
 for i = 1, 9 do
-    hl.bind(mod .. " + " .. i,           hl.dsp.focus({ workspace = i }))
-    hl.bind(mod .. " + SHIFT + " .. i,   hl.dsp.window.move({ workspace = i }))
+    hl.bind(mod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.on("hyprland.start", function() hl.exec_cmd("kitty") end)
+-- arranque: susej-shell (registro en /tmp/susej-shell.log)
+hl.on("hyprland.start", function() hl.exec_cmd(shell .. " > /tmp/susej-shell.log 2>&1") end)

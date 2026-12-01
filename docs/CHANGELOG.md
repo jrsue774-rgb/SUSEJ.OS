@@ -45,3 +45,10 @@
 - Rendimiento: paneles ocultos no se instancian (Loader/LazyLoader); reloj grande actualiza por minuto; `SUSEJ_VM=1` desactiva animaciones periódicas. CPU en reposo de la vista previa: 10–15 % → 0,9–2,8 %.
 - ISO: + thunar, gvfs, tumbler, firefox, mpv (no reconstruida).
 - Capturas: `docs/capturas/etapa3-*.png`.
+
+## 2026-12-01 — ISO con susej-shell
+- Red: NetworkManager activado (servicio, dispatcher, wait-online); systemd-networkd e iwd desactivados (enlaces quitados; paquete iwd se conserva). linux-firmware y wireless-regdb ya incluidos. systemd-resolved sigue activo.
+- Paquetes: + networkmanager, quickshell, upower, hyprlock, wofi.
+- `hyprland.lua` (ISO): arranca susej-shell; atajos Super+D wofi, Super+E Thunar, Super+B Firefox, Super+L bloquear, Super+Shift+R recargar shell. VM (SUSEJ_VM vía systemd-detect-virt): cursor por software, sin blur/sombras/animaciones; PC real: encendidos + blur detrás de las capas susej-*.
+- `scripts/build.sh`: copia configs/quickshell/susej al perfil (no versionado) y ejecuta mkarchiso.
+- ISO: `out/susej-2026.12.01-shell-x86_64.iso`. **Pendiente: prueba en VM.**

@@ -148,3 +148,9 @@ gvfs
 tumbler
 firefox
 mpv
+# --- SUSEJ: shell y red ---
+networkmanager
+quickshell
+upower
+hyprlock
+wofi

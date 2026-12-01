@@ -3,3 +3,4 @@
 /work/
 *.iso
 *.iso.sha512
+/archiso/airootfs/root/.config/quickshell/

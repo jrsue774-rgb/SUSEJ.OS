@@ -5,7 +5,7 @@ iso_name="susej"
 iso_label="SUSEJ_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
 iso_publisher="SUSEJ"
 iso_application="SUSEJ Live"
-iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)-hyprland"
+iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)-shell"
 install_dir="susej"
 bootmodes=('bios.syslinux'
            'uefi.systemd-boot')
