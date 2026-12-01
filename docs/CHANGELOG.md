@@ -60,4 +60,4 @@
 - Dock: clic derecho en una app → «Nueva ventana» / «Cerrar» (cierra todas sus ventanas: enfocar + `hl.dsp.window.close()`). Las apps abiertas sin .desktop también se enfocan/cierran.
 - Selector de fondos (adelantado): botón en la barra y clic derecho en el escritorio; se guarda en `~/.config/susej/wallpaper`. Fondos nuevos CC0 generados por `assets/wallpapers/generar-abstractos.py` (aurora, cumbre, medianoche); `susej-noche.png` movido a `assets/wallpapers/`.
 - Capturas: `docs/capturas/ajustes-{800x600,1024x768}*.png`. Probado en vista previa; **cerrar ventanas solo se puede probar en Hyprland real (VM)**.
-- ISO: versión `-shell2` (no sobrescribe `-shell`).
+- ISO: `out/susej-2026.12.01-shell2-x86_64.iso` (2,0 GB), copiada a Windows, sha256 966d8aa3…0301 verificado. **Pendiente: prueba en VM.**
