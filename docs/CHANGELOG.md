@@ -37,3 +37,11 @@
 - Responsive: wide = dock lateral con etiquetas; medium = solo iconos; compact = sin dock lateral y Energía en el dock inferior. Barra, dock y dock lateral reservan espacio (exclusiveZone) y solo su parte visible recibe clics (mask).
 - Iconos de apps: tema Papirus-Dark. Lanzador provisional: wofi (hasta la etapa 5). `SUSEJ_DEMO=power` para capturas.
 - Capturas: `docs/capturas/etapa2-*.png`.
+
+## 2026-12-01 — susej-shell etapa 3: System Monitor
+- `modules/sysmon/`: SysMonPanel (CPU, RAM, GPU con anillo + gráfica; temperatura; disco con barra y espacio libre; red ↓/↑ con historial; top 5 procesos), MetricRow, InfoRow. Widgets nuevos: Ring (Shapes), Sparkline (Canvas), BarGraph.
+- Datos reales: /proc/stat, /proc/meminfo, cpufreq, hwmon/thermal, df, /proc/net/dev, ps, sysfs DRM (AMD uso+MHz; Intel MHz; otros → «No disponible»). GPU/procesos solo se consultan con el panel visible.
+- Responsive: medium/wide = panel fijo a la derecha (el reloj se recoloca en el hueco libre); compact = desplegable desde el botón de sistema de la barra, con scroll y cerrar.
+- Rendimiento: paneles ocultos no se instancian (Loader/LazyLoader); reloj grande actualiza por minuto; `SUSEJ_VM=1` desactiva animaciones periódicas. CPU en reposo de la vista previa: 10–15 % → 0,9–2,8 %.
+- ISO: + thunar, gvfs, tumbler, firefox, mpv (no reconstruida).
+- Capturas: `docs/capturas/etapa3-*.png`.

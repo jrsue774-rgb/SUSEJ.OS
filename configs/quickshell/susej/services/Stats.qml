@@ -27,6 +27,18 @@ Singleton {
     // historial para gráficas (últimas 40 muestras, 0..1)
     property var cpuHist: []
     property var memHist: []
+    property var netHist: []        // bytes/s (rx + tx)
+
+    // --- detalle: solo se consulta mientras el monitor está visible (`detail`)
+    property int detailUsers: 0     // paneles visibles que necesitan el detalle
+    readonly property bool detail: detailUsers > 0
+    property string gpuDriver: ""   // vacío = sin GPU detectada
+    property real gpu: -1           // 0..1; -1 = el driver no expone uso
+    property real gpuMhz: -1
+    property real gpuTemp: -1
+    property var gpuHist: []
+    property var procs: []          // [{ name, cpu, mem }]
+    property int cores: 0
 
     property var _prevTotal: -1
     property var _prevIdle: -1
@@ -105,6 +117,7 @@ Singleton {
         }
         root._prevRx = rx; root._prevTx = tx; root._prevT = now;
 
+        root.netHist = _push(root.netHist, root.netRx + root.netTx);
         root.cpuHist = _push(root.cpuHist, root.cpu);
         root.memHist = _push(root.memHist, root.mem);
         root.ready = true;
@@ -121,6 +134,46 @@ Singleton {
             + "awk '{s+=$1;n++} END{if(n)printf \"%d\", s/n}' /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq 2>/dev/null; echo @@; "
             + "df -B1 / | tail -1; echo @@; cat /proc/net/dev"]
         stdout: StdioCollector { onStreamFinished: root.parse(text) }
+    }
+
+    function parseDetail(raw) {
+        var p = (raw || "").split("@@");
+        // GPU: driver|uso%|MHz|m°C (campos vacíos = no disponible)
+        var g = (p[0] || "").trim().split("|");
+        root.gpuDriver = g[0] || "";
+        var busy = parseInt(g[1], 10), mhz = parseInt(g[2], 10), gt = parseInt(g[3], 10);
+        root.gpu = isNaN(busy) ? -1 : busy / 100;
+        root.gpuMhz = isNaN(mhz) ? -1 : mhz;
+        root.gpuTemp = isNaN(gt) ? -1 : gt / 1000;
+        if (root.gpu >= 0) root.gpuHist = _push(root.gpuHist, root.gpu);
+        // procesos con más CPU (ps)
+        var rows = (p[1] || "").trim().split("\n"), list = [];
+        for (var r = 0; r < rows.length && list.length < 5; r++) {
+            var c = rows[r].trim().split(/\s+/);
+            if (c.length >= 3) list.push({ name: c[0], cpu: parseFloat(c[1]) || 0, mem: parseFloat(c[2]) || 0 });
+        }
+        root.procs = list;
+        root.cores = parseInt((p[2] || "").trim(), 10) || 0;
+    }
+
+    // AMD: gpu_busy_percent + pp_dpm_sclk; Intel i915/xe: frecuencia (el uso requiere
+    // root/perf → no disponible); temperatura por hwmon del dispositivo.
+    readonly property string _gpuCmd: "for c in /sys/class/drm/card[0-9]; do d=$c/device; [ -e $d/driver ] || continue; "
+        + "drv=$(basename $(readlink $d/driver)); busy=$(cat $d/gpu_busy_percent 2>/dev/null); "
+        + "mhz=$(cat $c/gt_act_freq_mhz $c/device/tile0/gt0/freq0/act_freq 2>/dev/null | head -1); "
+        + "[ -z \"$mhz\" ] && mhz=$(grep '\\*' $d/pp_dpm_sclk 2>/dev/null | grep -o '[0-9]*Mhz' | tr -d Mhz); "
+        + "t=$(cat $d/hwmon/hwmon*/temp1_input 2>/dev/null | head -1); echo \"$drv|$busy|$mhz|$t\"; exit; done"
+
+    property Process _detailProc: Process {
+        command: ["sh", "-c", "(" + root._gpuCmd + "); echo @@; ps -eo comm,%cpu,%mem --no-headers --sort=-%cpu | head -5; echo @@; nproc"]
+        stdout: StdioCollector { onStreamFinished: root.parseDetail(text) }
+    }
+    property Timer _detailPoll: Timer {
+        interval: root.interval
+        running: root.detail
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: if (!root._detailProc.running) root._detailProc.running = true
     }
 
     property Timer _poll: Timer {

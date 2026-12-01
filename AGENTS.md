@@ -36,7 +36,7 @@ distro/
 └── docs/
 
 ## Fase actual
-ISO Hyprland (2026-12-01): `out/susej-2026.12.01-hyprland-x86_64.iso` (copia en Windows). **Pendiente: prueba en VM.** susej-shell en `configs/quickshell/susej/`: etapas 1 (barra + reloj) y 2 (docks) hechas; siguiente etapa 3 (System Monitor). Pruebas: `scripts/susej-preview.sh` en KDE; Hyprland real con `configs/hypr/dev-tty.lua` desde TTY.
+ISO Hyprland (2026-12-01): `out/susej-2026.12.01-hyprland-x86_64.iso` (copia en Windows). **Pendiente: prueba en VM.** susej-shell en `configs/quickshell/susej/`: etapas 1-3 (barra, reloj, docks, System Monitor) hechas; siguiente: ISO con la shell, luego etapa 4. Pruebas: `scripts/susej-preview.sh` en KDE; Hyprland real con `configs/hypr/dev-tty.lua` desde TTY.
 
 ## Hecho
 - Fase 1 completada (2026-11-21): auditoría de solo lectura. ISO Wayland verificada

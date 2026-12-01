@@ -9,7 +9,7 @@ Item {
     id: bc
     required property var m
 
-    SystemClock { id: clk; precision: SystemClock.Seconds }
+    SystemClock { id: clk; precision: SystemClock.Minutes }
     readonly property var loc: Qt.locale(Config.locale)
     readonly property int sz: m.clockSize
 

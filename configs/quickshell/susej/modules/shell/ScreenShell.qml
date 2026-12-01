@@ -5,6 +5,8 @@ import qs.theme
 import qs.modules.desktop
 import qs.modules.bar
 import qs.modules.dock
+import qs.modules.sysmon
+import qs.services
 
 // Shell de una pantalla en Hyprland: escritorio + barra + docks (layer-shell).
 // Barra, dock y dock lateral reservan su espacio (exclusiveZone): las ventanas
@@ -41,6 +43,7 @@ Scope {
         Bar {
             m: met
             anchors { fill: parent; topMargin: met.margin; leftMargin: met.margin; rightMargin: met.margin }
+            onStatsClicked: ShellState.sysmonOpen = !ShellState.sysmonOpen
         }
     }
 
@@ -71,5 +74,29 @@ Scope {
         color: "transparent"
         mask: Region { item: rail.powerOpen ? rail : rail.body }
         SideDock { id: rail; m: met }
+    }
+
+    // monitor desplegable en pantallas compactas (capa superior, bajo la barra)
+    LazyLoader {
+      active: met.compact && ShellState.sysmonOpen
+      PanelWindow {
+        screen: sc.modelData
+        WlrLayershell.namespace: "susej-sysmon"
+        WlrLayershell.layer: WlrLayer.Top
+        anchors { top: true; right: true }
+        margins { top: met.gap; right: met.margin }
+        exclusiveZone: 0
+        implicitWidth: pop.width
+        implicitHeight: pop.implicitHeight
+        color: "transparent"
+        SysMonPanel {
+            id: pop
+            m: met
+            closable: true
+            width: Math.min(implicitWidth, sc.modelData.width - 2 * met.margin)
+            maxHeight: sc.modelData.height - 2 * met.barH - met.dockH - 4 * met.margin
+            onCloseRequested: ShellState.sysmonOpen = false
+        }
+      }
     }
 }

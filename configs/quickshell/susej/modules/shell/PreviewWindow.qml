@@ -35,10 +35,16 @@ FloatingWindow {
         interval: 1500
         onTriggered: Apps.powerRequested()
     }
+    // SUSEJ_DEMO=sysmon → abre el monitor desplegable (compacto)
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO") || "") === "sysmon"
+        interval: 300
+        onTriggered: ShellState.sysmonOpen = true
+    }
 
     Timer {
         running: win.shot !== ""
-        interval: 3500
+        interval: parseInt(Quickshell.env("SUSEJ_SHOT_DELAY") || "3500")
         onTriggered: surface.grabToImage(function (r) {
             console.log("SUSEJ captura:", win.shot, r.saveToFile(win.shot));
             Qt.quit();

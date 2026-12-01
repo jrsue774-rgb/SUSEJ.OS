@@ -61,10 +61,17 @@ Singleton {
         lock: "\u{f033e}",
         logout: "\u{f0343}",
         reboot: "\u{f0709}",
-        code: "\u{f0169}"
+        code: "\u{f0169}",
+        pulse: "\u{f0430}",
+        chevRight: "\u{f054}",
+        close: "\u{f0156}",
+        up: "\u{f005d}",
+        down: "\u{f0045}",
+        list: "\u{f0279}"
     })
 
-    // --- animación
+    // --- animación (en VM sin GPU se desactivan las periódicas: cada fotograma cuesta CPU)
+    readonly property bool anim: (Quickshell.env("SUSEJ_VM") || "") !== "1"
     readonly property int animFast: 140
     readonly property int animMed: 240
 }
