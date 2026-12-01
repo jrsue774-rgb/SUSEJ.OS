@@ -11,7 +11,7 @@ RowLayout {
     property string label: ""
     property string value: ""
     property color valueColor: Theme.text
-    spacing: Math.max(4, m.px(7))
+    spacing: Math.max(4, m.cpx(7))
 
     // en «medium» los chips con etiqueta la muestran en línea en vez del icono
     readonly property bool inlineLabel: m.medium && chip.label !== "" && chip.label !== "Temp"

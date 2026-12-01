@@ -23,8 +23,8 @@ Item {
     readonly property var items: pinned.concat(extra)
     property int hoverIndex: -1
 
-    readonly property int cell: m.dockIcon + m.px(8)
-    readonly property int bodyW: items.length * cell + (extra.length > 0 ? m.px(14) : 0) + 2 * m.dockPad
+    readonly property int cell: m.dockIcon + m.cpx(8)
+    readonly property int bodyW: items.length * cell + (extra.length > 0 ? m.cpx(14) : 0) + 2 * m.dockPad
     readonly property int menuH: powerOpen ? power.implicitHeight + m.gap
                                : menuOpen ? appMenu.implicitHeight + m.gap : 0
 
@@ -61,7 +61,7 @@ Item {
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
         width: dock.bodyW
         height: m.dockH
-        radius: m.compact ? 14 : m.px(22)
+        radius: m.c(12, 16, 20)
         glow: true
 
         Row {
@@ -76,14 +76,14 @@ Item {
                     readonly property int dist: dock.hoverIndex < 0 ? 99 : Math.abs(index - dock.hoverIndex)
                     readonly property real zoom: dist === 0 ? 1.28 : dist === 1 ? 1.12 : 1.0
                     readonly property bool running: modelData.entry ? Apps.windowsOf(modelData.entry).length > 0 : !!modelData.cls
-                    width: dock.cell + (index === dock.pinned.length && dock.extra.length > 0 ? m.px(14) : 0)
+                    width: dock.cell + (index === dock.pinned.length && dock.extra.length > 0 ? m.cpx(14) : 0)
                     height: m.dockIcon
 
                     // separador antes de las apps abiertas no fijadas
                     Rectangle {
                         visible: index === dock.pinned.length && dock.extra.length > 0
                         width: 1; height: parent.height * 0.7
-                        anchors { left: parent.left; leftMargin: m.px(6); verticalCenter: parent.verticalCenter }
+                        anchors { left: parent.left; leftMargin: m.cpx(6); verticalCenter: parent.verticalCenter }
                         color: Theme.stroke
                     }
 
@@ -100,7 +100,7 @@ Item {
                         id: icon
                         item: cellItem.modelData
                         size: m.dockIcon
-                        anchors { right: parent.right; rightMargin: m.px(4); bottom: parent.bottom }
+                        anchors { right: parent.right; rightMargin: m.cpx(4); bottom: parent.bottom }
                         transformOrigin: Item.Bottom
                         scale: cellItem.zoom
                         Behavior on scale { NumberAnimation { duration: Theme.animFast; easing.type: Easing.OutCubic } }
@@ -108,7 +108,7 @@ Item {
                     // indicador de app abierta
                     Rectangle {
                         visible: cellItem.running
-                        width: m.compact ? 10 : m.px(14); height: 3; radius: 1.5
+                        width: m.c(10, 12, 14); height: 3; radius: 1.5
                         color: Theme.accent
                         anchors { horizontalCenter: icon.horizontalCenter; top: icon.bottom; topMargin: Math.max(2, m.dockPad / 2 - 1) }
                     }
@@ -118,7 +118,7 @@ Item {
                         anchors { horizontalCenter: icon.horizontalCenter; bottom: icon.top; bottomMargin: m.dockIcon * 0.3 + 4 }
                         width: tip.implicitWidth + 16; height: tip.implicitHeight + 8
                         radius: 8
-                        Txt { id: tip; anchors.centerIn: parent; text: cellItem.modelData.label; font.pixelSize: m.fsSm }
+                        Txt { id: tip; anchors.centerIn: parent; text: cellItem.modelData.label; font.pixelSize: m.barFsSm }
                     }
                     MouseArea {
                         anchors.fill: parent

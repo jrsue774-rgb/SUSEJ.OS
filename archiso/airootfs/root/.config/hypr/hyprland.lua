@@ -6,10 +6,15 @@ local mod   = "SUPER"
 local vm    = os.getenv("SUSEJ_VM") == "1"
 local shell = "qs -p " .. os.getenv("HOME") .. "/.config/quickshell/susej"
 
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Escala: en VM siempre 1. VirtualBox (VMSVGA) envía un EDID con tamaño físico
+-- falso y «auto» puede elegir una escala fraccionaria: las apps calculan mal su
+-- tamaño inicial y las ventanas salen más grandes que la pantalla visible.
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = vm and "1" or "auto" })
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("MOZ_ENABLE_WAYLAND", "1")          -- Firefox nativo en Wayland (no XWayland)
+hl.env("GDK_BACKEND", "wayland,x11")
 
 hl.config({
     input   = { kb_layout = "us", follow_mouse = 1, touchpad = { natural_scroll = true, tap_to_click = true } },
@@ -25,14 +30,23 @@ hl.config({
     },
     animations = { enabled = not vm },
     cursor  = { no_hardware_cursors = vm and 1 or 0 },
-    misc    = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0 },
+    -- size_limits_tiled = false: una ventana en mosaico nunca crece más que su hueco
+    -- aunque la app pida un tamaño mínimo mayor.
+    misc    = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0,
+                size_limits_tiled = false },
+    xwayland = { force_zero_scaling = true },
     ecosystem = { no_update_news = true, no_donation_nag = true },
 })
 
 -- capas de susej-shell: desenfoque detrás de barra, docks y paneles (solo PC real)
 if not vm then
-    hl.layer_rule({ name = "susej-blur", match = { namespace = "^susej-(bar|dock|rail|sysmon)$" }, blur = true, ignore_alpha = 0.3 })
+    hl.layer_rule({ name = "susej-blur", match = { namespace = "^susej-(bar|dock|rail|sysmon|wallpaper|notif|notifcenter)$" }, blur = true, ignore_alpha = 0.3 })
 end
+
+-- ventanas flotantes (diálogos, ventanas que piden tamaño propio): nunca más grandes
+-- que el área visible y centradas, para que no tapen la barra ni se corten.
+hl.window_rule({ name = "susej-flotantes", match = { float = true },
+                 max_size = "(monitor_w*0.9) (monitor_h*0.8)", center = true })
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 

@@ -24,13 +24,13 @@ Item {
     Glass {
         id: body
         width: m.railW
-        implicitHeight: col.implicitHeight + 2 * m.px(10)
-        radius: m.radius
+        implicitHeight: col.implicitHeight + 2 * m.cpx(10)
+        radius: m.barRadius
 
         ColumnLayout {
             id: col
-            anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: m.px(10) }
-            spacing: m.px(6)
+            anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: m.cpx(10) }
+            spacing: m.cpx(6)
 
             Repeater {
                 model: rail.items
@@ -38,9 +38,9 @@ Item {
                     id: cell
                     required property var modelData
                     readonly property bool sel: ma.containsMouse || (modelData.action === "power" && rail.powerOpen)
-                    Layout.preferredWidth: m.railW - m.px(12)
-                    Layout.preferredHeight: inner.implicitHeight + m.px(12)
-                    radius: m.px(12)
+                    Layout.preferredWidth: m.railW - m.cpx(12)
+                    Layout.preferredHeight: inner.implicitHeight + m.cpx(12)
+                    radius: m.cpx(12)
                     color: sel ? Theme.glassHi : "transparent"
                     border.width: sel ? 1 : 0
                     border.color: Theme.strokeHi
@@ -49,13 +49,13 @@ Item {
                     Rectangle {
                         visible: cell.sel
                         width: 3; radius: 1.5; height: parent.height * 0.5
-                        anchors { left: parent.left; leftMargin: -m.px(6); verticalCenter: parent.verticalCenter }
+                        anchors { left: parent.left; leftMargin: -m.cpx(6); verticalCenter: parent.verticalCenter }
                         color: cell.modelData.action === "power" ? Theme.danger : Theme.accent
                     }
                     ColumnLayout {
                         id: inner
                         anchors.centerIn: parent
-                        spacing: m.px(3)
+                        spacing: m.cpx(3)
                         AppIcon {
                             Layout.alignment: Qt.AlignHCenter
                             item: cell.modelData
@@ -64,9 +64,9 @@ Item {
                         Txt {
                             visible: m.railLabels
                             Layout.alignment: Qt.AlignHCenter
-                            Layout.maximumWidth: m.railW - m.px(16)
+                            Layout.maximumWidth: m.railW - m.cpx(16)
                             text: cell.modelData.label
-                            font.pixelSize: m.fsSm
+                            font.pixelSize: m.barFsSm
                             color: cell.modelData.action === "power" ? "#ff7a93" : Theme.textDim
                             horizontalAlignment: Text.AlignHCenter
                         }

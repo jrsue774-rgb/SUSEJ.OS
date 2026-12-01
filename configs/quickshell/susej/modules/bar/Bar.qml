@@ -25,30 +25,30 @@ Item {
     Glass {
         id: left
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
-        width: leftRow.implicitWidth + 2 * (m.compact ? 8 : m.px(14))
+        width: leftRow.implicitWidth + 2 * m.barPadX
         radius: m.barRadius
 
         RowLayout {
             id: leftRow
             anchors.centerIn: parent
-            spacing: m.compact ? 6 : m.px(12)
+            spacing: m.c(6, 9, 12)
 
             Image {
                 source: Qt.resolvedUrl("../../assets/susej-logo.svg")
-                Layout.preferredWidth: m.compact ? m.barH - 8 : m.px(28)
+                Layout.preferredWidth: m.logoSz
                 Layout.preferredHeight: Layout.preferredWidth
                 sourceSize: Qt.size(64, 64)
             }
             Txt {
                 text: Config.brand
-                font.pixelSize: m.compact ? m.barFs + 1 : m.px(19)
+                font.pixelSize: m.c(13, 15, 17)
                 font.weight: Font.Bold
                 font.letterSpacing: 1
                 visible: bar.width >= 760
             }
             Rectangle { visible: m.wide; width: 1; Layout.preferredHeight: m.barH * 0.45; color: Theme.stroke }
             Txt { visible: m.wide; text: Config.tagline; font.pixelSize: m.barFs; color: Theme.textDim }
-            Item { visible: !m.compact; Layout.preferredWidth: m.px(6) }
+            Item { visible: !m.compact; Layout.preferredWidth: m.c(0, 2, 6) }
             Workspaces { m: bar.m }
         }
     }
@@ -57,13 +57,13 @@ Item {
     Glass {
         id: right
         anchors { right: parent.right; top: parent.top; bottom: parent.bottom }
-        width: rightRow.implicitWidth + 2 * (m.compact ? 9 : m.px(16))
+        width: rightRow.implicitWidth + 2 * m.barPadX
         radius: m.barRadius
 
         RowLayout {
             id: rightRow
             anchors.centerIn: parent
-            spacing: m.compact ? 8 : m.px(20)
+            spacing: m.barSpace
 
             // medianas/grandes: CPU, RAM y temperatura por separado
             StatChip { visible: !m.compact; m: bar.m; icon: "cpu"; label: "CPU"; value: bar.pct(Stats.cpu) }

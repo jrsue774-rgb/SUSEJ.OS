@@ -10,21 +10,21 @@ Item {
     id: mp
     required property var m
     property int level: 2
-    readonly property int artSz: m.barH - (m.compact ? 8 : 16)
+    readonly property int artSz: Math.round(m.barH * 0.7)
 
     implicitWidth: row.implicitWidth + 2 * pad
-    readonly property int pad: m.compact ? 6 : m.px(10)
+    readonly property int pad: m.c(6, 8, 10)
 
     RowLayout {
         id: row
         anchors.centerIn: parent
-        spacing: m.compact ? 6 : m.px(10)
+        spacing: m.c(6, 8, 10)
 
         // carátula
         Rectangle {
             visible: mp.level >= 1
             Layout.preferredWidth: mp.artSz; Layout.preferredHeight: mp.artSz
-            radius: m.compact ? 6 : m.px(8)
+            radius: m.c(6, 7, 8)
             color: Theme.glassHi
             clip: true
             Image {
@@ -40,7 +40,7 @@ Item {
         Column {
             id: info
             visible: mp.level >= 1
-            readonly property int maxW: mp.level >= 2 ? m.px(170) : m.px(110)
+            readonly property int maxW: mp.level >= 2 ? m.cpx(170) : m.cpx(110)
             Layout.preferredWidth: Math.min(maxW, Math.max(t1.implicitWidth, t2.visible ? t2.implicitWidth : 0))
             spacing: -1
             Txt {
@@ -67,7 +67,7 @@ Item {
         }
         Rectangle {
             visible: Media.active || mp.level === 0
-            Layout.preferredWidth: m.compact ? m.barH - 8 : m.px(32); Layout.preferredHeight: Layout.preferredWidth
+            Layout.preferredWidth: Math.round(m.barH * 0.7); Layout.preferredHeight: Layout.preferredWidth
             radius: width / 2
             color: Theme.accent
             Rectangle { z: -1; anchors.centerIn: parent; width: parent.width + 8; height: width; radius: width / 2; color: Qt.rgba(0.18, 0.48, 1, 0.25) }

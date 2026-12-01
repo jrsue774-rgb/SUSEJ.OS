@@ -13,7 +13,7 @@ Column {
     Txt {
         anchors.right: parent.right
         text: Qt.formatTime(clk.date, Config.use24h ? "HH:mm" : "h:mm AP")
-        font.pixelSize: m.compact ? m.barFs : m.fsLg
+        font.pixelSize: m.barFsLg
         font.weight: Font.DemiBold
     }
     Txt {

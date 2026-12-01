@@ -8,8 +8,8 @@ import qs.widgets
 RowLayout {
     id: ws
     required property var m
-    spacing: m.compact ? 2 : m.px(4)
-    readonly property int cell: m.compact ? m.barH - 6 : m.px(32)
+    spacing: m.c(2, 3, 4)
+    readonly property int cell: m.wsCell
 
     Repeater {
         // en compacto solo 1-4 + el actual si es mayor, para no desbordar
@@ -19,7 +19,7 @@ RowLayout {
             readonly property bool cur: modelData === Desk.focused
             Layout.preferredWidth: ws.cell
             Layout.preferredHeight: ws.cell
-            radius: m.compact ? 7 : m.px(9)
+            radius: Math.round(m.wsCell * 0.3)
             color: cur ? Theme.accent : (hover.containsMouse ? Theme.glassHi : "transparent")
             border.width: cur ? 0 : 1
             border.color: cur ? "transparent" : (hover.containsMouse ? Theme.stroke : "transparent")
@@ -48,7 +48,7 @@ RowLayout {
     Rectangle {
         visible: !m.compact
         Layout.preferredWidth: ws.cell; Layout.preferredHeight: ws.cell
-        radius: m.px(9)
+        radius: Math.round(m.wsCell * 0.3)
         color: plus.containsMouse ? Theme.glassHi : "transparent"
         Ico { anchors.centerIn: parent; name: "plus"; font.pixelSize: m.barFs; color: Theme.textDim }
         Clickable { id: plus; anchors.fill: parent; onClicked: Desk.newDesk() }
