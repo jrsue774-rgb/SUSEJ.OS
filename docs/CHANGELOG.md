@@ -16,3 +16,17 @@
 - `out/archlinux-2026.12.01-x86_64.iso` (1,3 GB, releng puro, sin escritorio). sha256 07ae45b2…f8.
 - Copiada a Windows: `susej-base-20261201-x86_64.iso` (checksum verificado).
 - Respaldo encontrado en la carpeta compartida: ISOs anteriores `susej-20261130-*.iso` siguen en Windows.
+
+## 2026-12-01 — ISO con Hyprland
+- `archiso/`: +16 paquetes (hyprland, xdg-desktop-portal-hyprland, kitty, mesa, polkit, pipewire[-pulse/-alsa], wireplumber, fuentes Noto/Inter/Nerd Symbols, papirus, wl-clipboard, grim, slurp); `virtualbox-guest-utils-nox` → `virtualbox-guest-utils`.
+- `airootfs/root/.zprofile`: Hyprland automático en tty1 (sin `exec`; `susej.nogui` lo desactiva). En VM: sin blur/sombras/animaciones y cursor por software.
+- `airootfs/root/.config/hypr/hyprland.lua`: config base (Super+Enter Kitty, Super+Q cerrar, Super+1..9, Super+Shift+E salir, gesto 3 dedos).
+- Arranque: entradas «SUSEJ VirtualBox (noapic)» UEFI y BIOS. Nombre `susej`, squashfs zstd-3.
+- ISO: `out/susej-2026.12.01-hyprland-x86_64.iso` (1,7 GB), copiada a Windows. **Pendiente: prueba en VM.**
+
+## 2026-12-01 — susej-shell etapa 1: barra superior + reloj central
+- `configs/quickshell/susej/` (Quickshell 0.3.2): tema, métricas responsive (compact/medium/wide por tamaño lógico), servicios reales (Stats /proc+/sys, Net nmcli, Media MPRIS, Desk Hyprland), barra (logo, escritorios, mini reproductor, CPU/RAM/temp/red/batería, hora, notificaciones) y reloj grande.
+- Fondo original `susej-noche.png` (generado por `assets/wallpapers/generar-noche.py`, CC0) y logo SVG propio.
+- Vista previa en KDE: `scripts/susej-preview.sh`. Capturas 1920×1080, 1366×768, 800×600 en `docs/capturas/`.
+- `configs/hypr/dev-tty.lua` (antes dev-nested.lua): prueba de Hyprland real desde TTY.
+- Atribuciones en `configs/quickshell/susej/THIRD-PARTY.md` (MC-shell MIT).

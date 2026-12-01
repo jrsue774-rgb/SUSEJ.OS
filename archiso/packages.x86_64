@@ -116,7 +116,7 @@ usb_modeswitch
 usbmuxd
 usbutils
 vim
-virtualbox-guest-utils-nox
+virtualbox-guest-utils
 vpnc
 wireless-regdb
 wireless_tools
@@ -126,3 +126,20 @@ xdg-utils
 xfsprogs
 xl2tpd
 zsh
+# --- SUSEJ: escritorio Hyprland ---
+hyprland
+xdg-desktop-portal-hyprland
+kitty
+mesa
+polkit
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+noto-fonts
+inter-font
+ttf-nerd-fonts-symbols
+papirus-icon-theme
+wl-clipboard
+grim
+slurp

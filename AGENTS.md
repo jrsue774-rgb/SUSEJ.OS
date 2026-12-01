@@ -36,7 +36,7 @@ distro/
 └── docs/
 
 ## Fase actual
-ISO base (2026-12-01): `out/archlinux-2026.12.01-x86_64.iso` = releng puro. Copia Windows: `susej-base-20261201-x86_64.iso`. **Pendiente: prueba en VM.** ISOs anteriores respaldadas en Windows (`susej-20261130-*.iso`).
+ISO Hyprland (2026-12-01): `out/susej-2026.12.01-hyprland-x86_64.iso` (copia en Windows). **Pendiente: prueba en VM.** susej-shell en `configs/quickshell/susej/`: etapa 1 (barra + reloj) hecha; siguiente etapa 2 (docks). Pruebas: `scripts/susej-preview.sh` en KDE; Hyprland real con `configs/hypr/dev-tty.lua` desde TTY.
 
 ## Hecho
 - Fase 1 completada (2026-11-21): auditoría de solo lectura. ISO Wayland verificada
