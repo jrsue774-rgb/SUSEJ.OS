@@ -1,0 +1,365 @@
+# SUSEJ — Documentación del proyecto
+
+> Documento generado a partir del código, `README.md`, `docs/CHANGELOG.md`,
+> `docs/PLAN-escritorio.md`, `AGENTS.md` y las capturas de `docs/capturas/`.
+> Estado a **2026-12-01**. Lo que no está hecho se marca como **pendiente**.
+
+---
+
+## 1. Resumen
+
+**SUSEJ** es una distribución Linux propia basada en **Arch Linux**, construida con
+**Archiso** de forma reproducible. Su versión de escritorio usa el compositor Wayland
+**Hyprland** (0.57, configuración en Lua) y una shell gráfica propia, **susej-shell**,
+escrita en **QML** sobre **Quickshell 0.3.2**.
+
+Objetivo: una ISO arrancable (en VirtualBox y en PC real) que entre directamente en un
+escritorio Hyprland con identidad visual SUSEJ (tema azul profundo/azul eléctrico/violeta,
+logo «S», efecto cristal), barra, docks, reloj, monitor del sistema, notificaciones,
+lanzador de apps y selector de fondos, adaptado a pantallas pequeñas (VM) y grandes.
+
+Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater future» y
+«Dream • Build • Explore».
+
+![Escritorio SUSEJ a 1920×1080](capturas/r2-1920x1080.png)
+
+---
+
+## 2. Estado actual
+
+### Etapas completadas
+
+| Etapa | Contenido | Commit |
+|---|---|---|
+| Base del sistema | Perfil `archiso/` (copia de releng), arranque, `noapic` para VirtualBox, locale | `c88056d`, `f63d596` |
+| ISO con Hyprland | Paquetes del escritorio, Hyprland automático en tty1 | `c88056d` |
+| susej-shell etapa 1 | Barra superior y reloj central responsive | `04f5b87` |
+| susej-shell etapa 2 | Dock inferior y dock lateral | `0eb8faf` |
+| susej-shell etapa 3 | Monitor del sistema con datos reales | `e08f2bc` |
+| ISO con susej-shell | NetworkManager, paquetes de la shell, `scripts/build.sh` | `10554e5` |
+| Ajustes tras VM | Logo «S», paneles exclusivos, «Cerrar» desde el dock, selector de fondos | `a8278b4` |
+| Tamaños por breakpoint | Métricas propias por clase; arreglo de ventanas en VM (config) | `1d2de01` |
+| susej-shell etapa 4 | Notificaciones (avisos, centro con historial, «No molestar») | `cbc89fd` |
+| susej-shell etapa 5 | Lanzador de apps propio (sustituye a wofi) | `21fb6d3` |
+
+### Etapas pendientes
+
+- **Controles rápidos** (volumen PipeWire, brillo, Wi-Fi, Bluetooth, batería) — **pendiente**.
+- Revisión contra el documento original del proyecto — **pendiente** (ver §10).
+- Pruebas en VM de la última ISO — **pendiente**.
+
+### ISO más reciente
+
+| ISO | Contenido | Estado |
+|---|---|---|
+| `out/susej-2026.12.01-shell3-x86_64.iso` (2,0 GB, sha256 `4b80dfea…690e`) | Hasta la etapa 4 (notificaciones) + tamaños por breakpoint + arreglo de ventanas | Copiada a Windows. **Pendiente: prueba en VM.** |
+| `susej-2026.12.01-shell2-x86_64.iso` | Logo «S», paneles exclusivos, cerrar desde el dock, fondos | Probada en VM: tamaños aún grandes, Firefox desbordaba |
+| `susej-2026.12.01-shell-x86_64.iso` | Etapas 1-3 | Probada en VM: funciona |
+
+> La etapa 5 (lanzador) **no está en ninguna ISO todavía**: `-shell3` aún usa wofi con
+> Super+D. La siguiente ISO (sin construir, a petición del usuario) incluirá el lanzador
+> y ya no llevará el paquete `wofi`.
+
+---
+
+## 3. Arquitectura
+
+### Proyecto
+
+```
+susej/
+├── AGENTS.md                reglas y estado del proyecto
+├── archiso/                 perfil de Archiso (copia de releng)
+│   ├── packages.x86_64      paquetes de la ISO (156)
+│   ├── profiledef.sh        nombre (susej) y versión de la ISO
+│   ├── efiboot/, syslinux/, grub/   entradas de arranque (incl. «SUSEJ VirtualBox (noapic)»)
+│   └── airootfs/root/       .zprofile (Hyprland en tty1) y .config/hypr/hyprland.lua
+├── assets/wallpapers/       generadores de fondos (Python, CC0)
+├── configs/
+│   ├── hypr/dev-tty.lua     config de prueba de Hyprland desde TTY (no es la de la ISO)
+│   └── quickshell/susej/    susej-shell (se copia a la ISO al construir)
+├── scripts/
+│   ├── build.sh             construye la ISO
+│   └── susej-preview.sh     vista previa de la shell en una ventana (KDE)
+└── docs/                    CHANGELOG, plan, capturas y esta documentación
+```
+
+### susej-shell (`configs/quickshell/susej/`)
+
+```
+shell.qml        entrada: una ScreenShell por pantalla (Hyprland) o PreviewWindow (vista previa)
+theme/           Theme (colores, fuentes, iconos), Metrics (responsive), Config (opciones)
+services/        lógica y datos, sin interfaz (singletons)
+widgets/         piezas visuales reutilizables
+modules/
+  bar/           barra superior
+  dock/          dock inferior, dock lateral, menú de energía, menú de app
+  desktop/       fondo, reloj grande, selector de fondos
+  sysmon/        monitor del sistema
+  notif/         avisos emergentes, tarjeta y centro de notificaciones
+  launcher/      lanzador de apps
+  shell/         composición por pantalla (Hyprland) y vista previa
+assets/          logo y fondos incluidos
+```
+
+| Carpeta | Archivos | Qué hace |
+|---|---|---|
+| `theme/` | `Theme.qml` | Paleta SUSEJ (`#05081a`, azul `#2f7bff`, violeta `#8a3dff`, rojo `#ff2d55`), fuentes (Inter, Symbols Nerd Font), iconos y animaciones (desactivadas en VM con `SUSEJ_VM=1`). |
+| | `Metrics.qml` | Breakpoints y todos los tamaños (ver §5). |
+| | `Config.qml` | Marca, lema, huecos del dock y del dock lateral, formato de hora, modo vista previa. |
+| `services/` | `Stats.qml` | CPU, RAM, temperatura, disco, red, GPU y procesos desde `/proc` y `/sys` (derivado de MC-shell, MIT). |
+| | `Net.qml` | Tipo de conexión con `nmcli`. |
+| | `Media.qml` | Reproductor MPRIS (título, artista, carátula, controles). |
+| | `Desk.qml` | Escritorios de Hyprland. |
+| | `Apps.qml` | Apps del dock (.desktop), ventanas de Hyprland, enfocar/abrir/cerrar. |
+| | `Power.qml` | Bloquear (hyprlock), cerrar sesión, reiniciar, apagar (ignorado en vista previa). |
+| | `Wallpapers.qml` | Lista de fondos y fondo elegido (`~/.config/susej/wallpaper`). |
+| | `Notifs.qml` | Servidor de notificaciones, historial, avisos, «No molestar». |
+| | `Launcher.qml` | Búsqueda de apps, usos, IPC `launcher`. |
+| | `ShellState.qml` | Panel flotante abierto (solo uno a la vez). |
+| `widgets/` | `Glass`, `Txt`, `Ico`, `Clickable`, `Ring`, `Sparkline`, `BarGraph` | Panel de cristal, texto, icono Nerd Font, zona clicable, anillo, gráfica de línea y de barras. |
+| `modules/shell/` | `ScreenShell.qml` | En Hyprland: cada pieza en su ventana layer-shell (fondo, barra, dock, dock lateral, paneles). Barra y docks reservan espacio (`exclusiveZone`). |
+| | `Surface.qml`, `PreviewWindow.qml` | Vista previa: todo dentro de una ventana normal, con capturas automáticas (`SUSEJ_SHOT`) y demos (`SUSEJ_DEMO`). |
+
+---
+
+## 4. Componentes
+
+### Barra superior — `modules/bar/`
+- `Bar.qml`: tres grupos de cristal. Izquierda: logo «S», «SUSEJ», lema (solo grande) y
+  escritorios. Centro: mini reproductor. Derecha: CPU/RAM/temperatura (en compacto un único
+  botón que abre el monitor), red, batería (si existe), hora, botón de fondos y campana.
+- `Workspaces.qml` (escritorios de Hyprland; en compacto solo 1-4 + el actual), `MiniPlayer.qml`
+  (MPRIS), `StatChip.qml`, `BarClock.qml`. Logo: `assets/susej-logo.svg` (original, CC0).
+
+### Dock inferior y dock lateral — `modules/dock/`
+- `Dock.qml`: apps fijadas (de `Config.dockSlots`, la primera candidata instalada) + apps
+  abiertas tras un separador, zoom al pasar el cursor, etiqueta, indicador de app abierta.
+  Clic = enfocar o abrir; **clic derecho = menú** «Nueva ventana» / «Cerrar» (`AppMenu.qml`).
+- `SideDock.qml`: navegación (Apps, Inicio, Archivos, Terminal, Navegador, Juegos, Energía);
+  con etiquetas en grande, solo iconos en mediano, oculto en compacto y en 1366×768.
+- `PowerMenu.qml`: Bloquear, Cerrar sesión, Reiniciar, Apagar. `AppIcon.qml`: icono (Papirus-Dark).
+
+![Menú de app del dock](capturas/ajustes-800x600-appmenu.png)
+![Menú de energía (abrirlo cierra el monitor)](capturas/ajustes-1024x768-power-sysmon.png)
+
+### Reloj grande — `modules/desktop/BigClock.qml`
+Hora, día de la semana, fecha y lema sobre el fondo; se coloca en el hueco libre que dejan
+barra, docks y monitor (`DesktopLayer.qml`). Se actualiza por minuto.
+
+### Monitor del sistema — `modules/sysmon/`
+`SysMonPanel.qml` (+ `MetricRow.qml`, `InfoRow.qml`): CPU, RAM y GPU con anillo y gráfica,
+temperatura, disco, red ↓/↑ con historial y 5 procesos principales. Datos reales; lo que no
+se puede leer muestra «No disponible». Fijo a la derecha en mediano/grande; desplegable
+desde la barra en compacto. Solo consulta GPU/procesos con el panel visible.
+
+![Monitor desplegable en compacto](capturas/etapa3-monitor-desplegable-800x600.png)
+
+### Notificaciones — `modules/notif/` + `services/Notifs.qml`
+- La shell es el servidor `org.freedesktop.Notifications` (sin Mako).
+- `NotifPopups.qml`: avisos arriba a la derecha (máx. 3, 6 s; críticos hasta cerrarlos;
+  botones de acción). `NotifCard.qml`: tarjeta (icono/imagen, app, hora, texto, acciones).
+- `NotifCenter.qml`: centro desde la campana con historial (50), «Limpiar todo» y
+  «No molestar» (guardado en `~/.config/susej/dnd`; los críticos se siguen mostrando).
+- Campana con contador de no leídas e icono tachado con «No molestar».
+
+![Avisos reales enviados con notify-send](capturas/etapa4-servidor-real.png)
+![Centro de notificaciones](capturas/etapa4-1366x768-notifcenter.png)
+![«No molestar» en compacto](capturas/etapa4-800x600-dnd.png)
+
+### Lanzador de apps — `modules/launcher/LauncherOverlay.qml` + `services/Launcher.qml`
+Busca mientras escribes en las entradas .desktop (nombre, nombre genérico, palabras clave,
+id y descripción, sin acentos); sin texto muestra primero las más usadas
+(`~/.config/susej/launcher.json`). Flechas/Tab/RePág/AvPág, Enter abre, Esc o clic fuera
+cierra. Se abre con el botón de apps del dock o **Super+D** (IPC
+`qs ipc -p ~/.config/quickshell/susej call launcher toggle`). **En la ISO a partir de la
+próxima versión** (pendiente).
+
+![Lanzador](capturas/etapa5-1366x768.png)
+![Búsqueda](capturas/etapa5-1366x768-busqueda.png)
+
+### Selector de fondos — `modules/desktop/WallpaperPicker.qml` + `services/Wallpapers.qml`
+Botón de imagen de la barra o clic derecho en el escritorio. Lista
+`assets/wallpapers/`, `/usr/share/backgrounds/susej`, `~/Imágenes/Fondos` y
+`~/Pictures/Wallpapers`; clic aplica y guarda la elección. `Wallpaper.qml` dibuja el fondo.
+
+![Selector de fondos](capturas/ajustes-1024x768-wallpaper.png)
+
+> Solo un panel flotante abierto a la vez (`ShellState.panel`: monitor desplegable, energía,
+> fondos, menú de app, notificaciones, lanzador). Clic izquierdo en el escritorio cierra el abierto.
+
+---
+
+## 5. Diseño responsive
+
+`theme/Metrics.qml` recibe el tamaño **lógico** de cada pantalla (ya dividido por la
+escala) y nunca la resolución física.
+
+| Clase | Condición | Ejemplos |
+|---|---|---|
+| **compacto** | ancho < 1100 **o** alto < 700 | 800×600, 1024×600, 1024×768 (VM) |
+| **mediano** | ancho < 1600 **o** alto < 900 | 1280×800, 1366×768, 1440×900 |
+| **grande** | el resto | 1920×1080 y mayores |
+
+Cómo funciona:
+- `c(compacto, mediano, grande)` elige un **tamaño base por clase** y lo multiplica por `cu`,
+  un ajuste suave según el ancho dentro de la clase (compacto 0,72–0,92; mediano 0,85–1;
+  grande 1–1,2). No es un escalado fijo: cada clase tiene sus propios valores.
+- El monitor del sistema y el reloj usan otra unidad (`u`) que no cambió con los ajustes.
+
+| Elemento | Compacto | Mediano | Grande |
+|---|---|---|---|
+| Alto de barra (base → ej.) | 32 → 24 px (800×600), 29 px (1024×600) | 38 → 32 px (1366×768) | 44 px (1920×1080) |
+| Iconos del dock | 28 → 22–26 px | 38 → 32 px | 46 px |
+| Dock lateral | oculto (Energía pasa al dock) | solo iconos si alto ≥ 800; oculto en 1366×768 | con etiquetas |
+| Barra derecha | un botón CPU que abre el monitor | CPU/RAM con etiqueta en línea | CPU/RAM/Temp con etiqueta encima |
+| Lema en la barra | no | no | sí |
+| Monitor del sistema | desplegable con scroll | fijo a la derecha | fijo a la derecha |
+| Lanzador | celdas fijas de 104 px | `c()` | `c()` |
+
+| 800×600 | 1366×768 | 1280×800 |
+|---|---|---|
+| ![](capturas/r2-800x600.png) | ![](capturas/r2-1366x768.png) | ![](capturas/r2-1280x800.png) |
+
+---
+
+## 6. Atajos de teclado y uso
+
+Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Super**):
+
+| Atajo | Acción |
+|---|---|
+| Super + Return | Terminal (kitty) |
+| Super + D | Lanzador de apps SUSEJ (en `-shell3`: wofi) |
+| Super + E | Archivos (Thunar) |
+| Super + B | Navegador (Firefox) |
+| Super + Q | Cerrar ventana |
+| Super + F | Pantalla completa |
+| Super + T | Alternar ventana flotante |
+| Super + L | Bloquear (hyprlock) |
+| Super + Shift + R | Reiniciar susej-shell |
+| Super + Shift + E | Salir de Hyprland |
+| Super + 1…9 | Ir al escritorio 1…9 |
+| Super + Shift + 1…9 | Mover ventana al escritorio 1…9 |
+| 3 dedos horizontal (touchpad) | Cambiar de escritorio |
+
+Uso con ratón: clic derecho en el escritorio → fondos; clic derecho en una app del dock →
+Nueva ventana / Cerrar; campana → notificaciones; botón CPU (compacto) → monitor.
+
+Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprland
+(`susej.nogui` en la línea del kernel lo evita). En VM (`systemd-detect-virt`) se exporta
+`SUSEJ_VM=1`: sin blur, sombras ni animaciones, cursor por software y escala 1.
+
+---
+
+## 7. Dependencias y licencias
+
+### Paquetes principales de la ISO (`archiso/packages.x86_64`)
+`hyprland`, `xdg-desktop-portal-hyprland`, `quickshell`, `kitty`, `thunar`, `gvfs`, `tumbler`,
+`firefox`, `mpv`, `networkmanager`, `upower`, `hyprlock`, `libnotify`, `pipewire`,
+`pipewire-pulse`, `pipewire-alsa`, `wireplumber`, `mesa`, `polkit`, `noto-fonts`, `inter-font`,
+`ttf-nerd-fonts-symbols`, `papirus-icon-theme`, `wl-clipboard`, `grim`, `slurp`,
+`virtualbox-guest-utils`. `wofi` se quitó en la etapa 5.
+
+### Código y recursos de terceros (`configs/quickshell/susej/THIRD-PARTY.md`)
+
+| Origen | Licencia | Uso |
+|---|---|---|
+| MC-shell (Wglly) | MIT | `services/Stats.qml` deriva de su `Stats.qml`; patrón de dispatch Lua `hl.dsp.*`. Atribución y texto MIT en `THIRD-PARTY.md`. |
+| MacShell (0-ss) | MIT | Referencia para el dock y el efecto cristal. |
+| Prism Shell | Sin licencia | **Solo inspiración visual. No se copió código.** |
+| teashopmanager/quickshell («Hampus Quickshell») | Sin licencia | **Solo inspiración visual. No se copió código.** |
+| Inter | SIL OFL 1.1 | Tipografía. |
+| Symbols Nerd Font | MIT | Iconos. |
+| Papirus | GPL-3.0 (paquete de Arch) | Iconos de apps. |
+
+### Fondos de pantalla
+Obras originales de SUSEJ, **CC0**, generadas por código del propio proyecto:
+- `susej-noche.png` — `assets/wallpapers/generar-noche.py`
+- `susej-aurora.png`, `susej-cumbre.png`, `susej-medianoche.png` — `assets/wallpapers/generar-abstractos.py`
+
+> **Pendiente:** `THIRD-PARTY.md` todavía cita la ruta antigua del fondo
+> (`assets/susej-noche.png`, ahora `assets/wallpapers/`) y no menciona los tres fondos nuevos.
+
+---
+
+## 8. Construir y probar
+
+### Construir la ISO
+```
+pkexec /home/carmen/Projects/susej/scripts/build.sh
+```
+1. Copia `configs/quickshell/susej` a `archiso/airootfs/root/.config/quickshell/susej`.
+2. Borra `work/` (temporales de mkarchiso).
+3. `mkarchiso -v -w work -o out archiso` → `out/susej-<fecha>-<versión>-x86_64.iso`.
+
+La versión (`-shell`, `-shell2`, `-shell3`…) está en `archiso/profiledef.sh`; se cambia
+antes de cada ISO para no sobrescribir las anteriores. Compresión: squashfs zstd nivel 3.
+Copia a Windows (carpeta compartida de VirtualBox) con `dd` y verificación `sha256sum`.
+
+### Vista previa en KDE (sin Hyprland)
+```
+scripts/susej-preview.sh                 ventana redimensionable
+scripts/susej-preview.sh 800x600         tamaño lógico fijo
+scripts/susej-preview.sh 800x600 x.png   captura y sale
+```
+Demos: `SUSEJ_DEMO=power|sysmon|wallpaper|appmenu|power-sysmon|notif|notifcenter|dnd|launcher`
+(+ `SUSEJ_DEMO_QUERY`, `SUSEJ_DEMO_KEYS` para el lanzador). En la vista previa no se apaga
+el equipo, no se abren apps desde el lanzador y no se registra el servidor de notificaciones
+(en KDE pertenece a Plasma). Servidor real aislado:
+`dbus-run-session -- sh -c 'SUSEJ_PREVIEW=1366x768 SUSEJ_NOTIF_SERVER=1 qs -p … & sleep 2; notify-send Hola'`.
+
+### Hyprland real desde TTY
+Ctrl+Alt+F3 → login → `Hyprland -c ~/Projects/susej/configs/hypr/dev-tty.lua`.
+Salir: Super+Shift+E. Volver a KDE: Ctrl+Alt+F1/F2. Validar sintaxis sin arrancar:
+`Hyprland --verify-config -c <archivo.lua>`.
+
+### VM (VirtualBox)
+EFI, VMSVGA con 3D, 128 MB de vídeo, ≥ 4 GB RAM, ≥ 2 CPU. Arrancar con
+**«SUSEJ VirtualBox (noapic)»**. Registros: `/tmp/hyprland.log`, `/tmp/susej-shell.log`.
+
+---
+
+## 9. Problemas conocidos y soluciones
+
+| Problema | Causa | Solución |
+|---|---|---|
+| Kernel panic `IO-APIC + timer doesn't work!` en VirtualBox | Temporizador APIC en la VM | Entrada de arranque «SUSEJ VirtualBox (noapic)» (UEFI y BIOS). |
+| Error 404 de los mirrors al instalar paquetes de desarrollo | Base de datos de paquetes local vieja (18-nov) frente a mirrors actualizados | Paquetes instalados desde `archive.archlinux.org` con las mismas versiones, sin `-Syu`. |
+| Hyprland anidado dentro de KDE no arranca | El PC de desarrollo es una VM VirtualBox (vmwgfx): `no allocator available` | Probar con la vista previa (`susej-preview.sh`) o Hyprland real desde TTY (`dev-tty.lua`). |
+| Ventanas (Firefox) más grandes que la pantalla en la VM, tapando la barra | Probable: `scale = auto` con el EDID falso de VirtualBox y ventanas flotantes sin límite | Escala 1 en VM, Firefox nativo Wayland, `size_limits_tiled = false`, `force_zero_scaling`, regla de flotantes 90 %×80 % centradas. **Pendiente de probar en VM** (`-shell3`). |
+| Barra y docks demasiado grandes en la VM | Mediano/grande usaban los tamaños grandes | Tamaños base por breakpoint (`1d2de01`). **Pendiente de probar en VM.** |
+| Menú de energía encima del monitor | Paneles independientes | Un solo panel abierto a la vez (`ShellState.panel`). |
+| El dock se quedaba sin apps | Las entradas .desktop cargaban después del cálculo | `Apps.resolve` depende de `DesktopEntries` (`21fb6d3`). |
+| `cp` a la carpeta compartida falla («enlace cruzado entre dispositivos») | vboxsf no admite bien `copy_file_range` | Copiar con `dd` y verificar con `sha256sum`. |
+| Escritorio gráfico no iniciaba en la ISO | Faltaba el arranque de Hyprland | `.zprofile` en tty1 (sin `exec`: si falla, queda la terminal). |
+
+Pendientes conocidos: con varias pantallas, la campana, los fondos y el monitor desplegable
+se abrirían en todas a la vez (el lanzador ya solo en la pantalla con foco); «Cerrar» desde
+el dock y Super+D solo se han probado fuera de Hyprland real.
+
+---
+
+## 10. Próximos pasos
+
+1. **Controles rápidos** — pendiente: volumen (PipeWire), brillo, Wi-Fi (NetworkManager),
+   Bluetooth y batería, con acciones reales y «No disponible» cuando no exista.
+2. **Probar en VM** la ISO `-shell3` y después una ISO con el lanzador (cuando se pida).
+3. **Lo que falta respecto al plan / documento original** (revisión completa pendiente):
+
+| Requisito | Estado |
+|---|---|
+| Calendario | Pendiente (módulo `calendar` previsto en el plan) |
+| Visualizador de audio con cava | Pendiente (cava instalado en el PC; no en la ISO ni en la shell) |
+| Colores dinámicos con Matugen (interruptor auto/fijo) | Pendiente (tema SUSEJ fijo) |
+| Gestos del touchpad | Parcial: 3 dedos horizontal cambia de escritorio |
+| Pantalla de bloqueo con estilo SUSEJ | Pendiente: `hyprlock` en la ISO sin configuración propia |
+| Bloqueo/apagado automático (hypridle) | Pendiente (hypridle no está en la ISO) |
+| OSD de volumen/brillo | Pendiente |
+| Fondos con `awww` y selector Coverflow | Parcial: selector propio en cuadrícula, sin awww ni transiciones |
+| Brillo y multimedia con `brightnessctl` / `playerctl` | Pendiente (no están en la ISO) |
+| Vista previa de ventanas en el dock | Pendiente |
+| Configuración de usuario en JSON editable | Pendiente (`Config.qml` fijo) |
+| Multi-monitor: paneles solo en la pantalla con foco | Pendiente (hecho solo en el lanzador) |
+| Actualizar `THIRD-PARTY.md` (fondos nuevos y ruta) | Pendiente |
+| Instalador / ISO definitiva | Pendiente |
