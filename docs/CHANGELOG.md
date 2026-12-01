@@ -92,3 +92,8 @@
 - ISO: + `brightnessctl`, `bluez`, `bluez-utils`; `bluetooth.service` activado (enlaces en `airootfs/etc/systemd/system`). Capa `susej-quick` con blur en PC real.
 - Pruebas: datos reales del PC de desarrollo (VM: volumen 0 % silenciado, batería VirtualBox 85 %, brillo/Wi-Fi/Bluetooth «No disponible»); interfaz con herramientas simuladas en un PATH temporal (`etapa6-*-simulado.png`, datos de prueba); comandos de cada acción verificados con las simuladas; 11 acciones ignoradas en vista previa. Capturas `docs/capturas/etapa6-*.png`.
 - Pendiente: probar con hardware real (Wi-Fi, Bluetooth, brillo) y en la VM.
+
+## 2026-12-01 — ISO de prueba -shell4 (etapas 5 y 6)
+- Versión `-shell4` en `archiso/profiledef.sh`. `scripts/build.sh` renovó la copia de la shell en el perfil: `diff -r` con `configs/quickshell/susej` → idéntica (incluye `modules/launcher` y `modules/quick`). `hyprland.lua` validado (PC y VM).
+- Incluye todo lo hecho: tamaños por breakpoint, arreglo de ventanas en VM, notificaciones, lanzador propio (Super+D por IPC; **sin wofi**), controles rápidos (+ `brightnessctl`, `bluez`, `bluez-utils`, `bluetooth.service` activado).
+- `out/susej-2026.12.01-shell4-x86_64.iso` (2 056 683 520 bytes). Copiada a la carpeta compartida `susej_compartido` con `dd` (sin sobrescribir: se comprobó antes que no existía); sha256 `b19b4a85e48cb89aa4c7cd6d28b4cfe2e21ea8d4f6281792efa0d00e782f4f32` igual en origen y copia. ISOs anteriores intactas. **Pendiente: prueba en VM.**
