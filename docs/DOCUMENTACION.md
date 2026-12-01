@@ -53,7 +53,8 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 
 | ISO | Contenido | Estado |
 |---|---|---|
-| `out/susej-2026.12.01-shell4-x86_64.iso` (2,0 GB, sha256 `b19b4a85…4f32`) | Etapas 1-6: incluye lanzador (sin wofi) y controles rápidos | Copiada a Windows. **Pendiente: prueba en VM.** |
+| `out/susej-2026.12.01-shell5-x86_64.iso` (2,1 GB, sha256 `b626eb35…2957`) | `-shell4` + español, America/La_Paz, herramientas de terminal, atajos de captura/volumen/brillo, fondos propios | Copiada a Windows. **Pendiente: prueba en VM.** |
+| `susej-2026.12.01-shell4-x86_64.iso` (2,0 GB, sha256 `b19b4a85…4f32`) | Etapas 1-6: incluye lanzador (sin wofi) y controles rápidos | Copiada a Windows. **Pendiente: prueba en VM.** |
 | `susej-2026.12.01-shell3-x86_64.iso` (sha256 `4b80dfea…690e`) | Hasta la etapa 4 (notificaciones) + tamaños por breakpoint + arreglo de ventanas | Copiada a Windows. **Pendiente: prueba en VM.** |
 | `susej-2026.12.01-shell2-x86_64.iso` | Logo «S», paneles exclusivos, cerrar desde el dock, fondos | Probada en VM: tamaños aún grandes, Firefox desbordaba |
 | `susej-2026.12.01-shell-x86_64.iso` | Etapas 1-3 | Probada en VM: funciona |
