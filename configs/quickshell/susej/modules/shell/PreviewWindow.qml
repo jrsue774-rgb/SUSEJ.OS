@@ -57,6 +57,12 @@ FloatingWindow {
             if (demo === "dnd") { Notifs.dnd = true; ShellState.panel = "notifs"; }
         }
     }
+    // SUSEJ_DEMO=launcher → abre el lanzador (SUSEJ_DEMO_QUERY=texto, SUSEJ_DEMO_MOVE=n pasos →)
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO") || "") === "launcher"
+        interval: 300
+        onTriggered: ShellState.panel = "launcher"
+    }
     // SUSEJ_DEMO=power-sysmon → abre el monitor y luego energía (energía debe cerrar el monitor)
     Timer {
         running: (Quickshell.env("SUSEJ_DEMO") || "") === "power-sysmon"

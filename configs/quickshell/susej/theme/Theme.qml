@@ -75,7 +75,8 @@ Singleton {
         moon: "\u{f0594}",
         broom: "\u{f00e2}",
         info: "\u{f02fc}",
-        alert: "\u{f0026}"
+        alert: "\u{f0026}",
+        search: "\u{f0349}"
     })
 
     // --- animación (en VM sin GPU se desactivan las periódicas: cada fotograma cuesta CPU)

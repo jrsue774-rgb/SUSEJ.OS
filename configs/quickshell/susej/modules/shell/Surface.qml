@@ -5,6 +5,7 @@ import qs.modules.bar
 import qs.modules.dock
 import qs.modules.sysmon
 import qs.modules.notif
+import qs.modules.launcher
 import qs.services
 
 // Composición completa de UNA pantalla como Item (usada por la vista previa).
@@ -65,6 +66,17 @@ Item {
         sourceComponent: NotifCenter {
             m: met
             maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
+            onCloseRequested: ShellState.close()
+        }
+    }
+
+    // lanzador de apps (encima de todo)
+    Loader {
+        active: ShellState.launcherOpen
+        anchors.fill: parent
+        z: 20
+        sourceComponent: LauncherOverlay {
+            m: met
             onCloseRequested: ShellState.close()
         }
     }

@@ -23,6 +23,8 @@ Singleton {
 
     // huecos → [{ key, entry|null, action|"", label, glyph }]
     function resolve(slots) {
+        // dependencia explícita: se recalcula cuando se cargan/cambian las entradas .desktop
+        var _apps = DesktopEntries.applications.values;
         var out = [];
         for (var i = 0; i < slots.length; i++) {
             var s = slots[i];
@@ -125,12 +127,7 @@ Singleton {
         else if (a === "home" && hypr) Hyprland.dispatch("hl.dsp.focus({workspace=\"emptym\"})");
     }
 
-    // Lanzador provisional hasta la etapa 5: wofi, si está instalado.
-    property bool hasLauncher: false
-    property Process _probe: Process {
-        running: true
-        command: ["sh", "-c", "command -v wofi"]
-        onExited: function (code) { root.hasLauncher = code === 0; }
-    }
-    onLauncherRequested: Quickshell.execDetached(["wofi", "--show", "drun"])
+    // Lanzador propio de SUSEJ (services/Launcher + modules/launcher)
+    readonly property bool hasLauncher: true
+    onLauncherRequested: ShellState.toggle("launcher")
 }

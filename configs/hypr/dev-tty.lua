@@ -15,6 +15,7 @@ hl.config({
     ecosystem = { no_update_news = true, no_donation_nag = true },
 })
 hl.bind("SUPER + Return",    hl.dsp.exec_cmd("kitty"))
+hl.bind("SUPER + D",         hl.dsp.exec_cmd("qs ipc -p " .. shell .. " call launcher toggle"))
 hl.bind("SUPER + Q",         hl.dsp.window.close())
 hl.bind("SUPER + SHIFT + E", hl.dsp.exit())
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("pkill -x qs; qs -p " .. shell))

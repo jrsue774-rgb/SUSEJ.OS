@@ -7,10 +7,12 @@ shell.qml            entrada: una ScreenShell por pantalla, o vista previa
 theme/               Theme (colores, fuentes, iconos), Metrics (responsive), Config
 services/            Stats (/proc,/sys), Net (nmcli), Media (MPRIS), Desk (Hyprland),
                      Apps (dock), Power, Wallpapers (fondos), Notifs (notificaciones),
+                     Launcher (lanzador),
                      ShellState (paneles)
 widgets/             Glass, Ico, Txt, Clickable
 modules/bar/         barra superior
 modules/desktop/     fondo + reloj grande + selector de fondos
+modules/launcher/    lanzador de apps
 modules/notif/       avisos emergentes, tarjeta y centro de notificaciones
 modules/dock/        dock inferior, dock lateral, menú de energía, menú de app
 modules/shell/       ScreenShell (Hyprland), PreviewWindow + Surface (desarrollo)
@@ -44,3 +46,11 @@ derecha (6 s; críticos hasta cerrarlos), campana con contador, centro con histo
 se muestran igual). En la vista previa no se registra (en KDE el nombre es de Plasma):
 `SUSEJ_DEMO=notif|notifcenter|dnd`. Servidor real aislado:
 `dbus-run-session -- sh -c 'SUSEJ_PREVIEW=1366x768 SUSEJ_NOTIF_SERVER=1 qs -p … & sleep 2; notify-send Hola'`.
+
+## Lanzador
+Botón de apps del dock o **Super+D** (`qs ipc -p ~/.config/quickshell/susej call launcher toggle`).
+Busca mientras escribes en nombre, nombre genérico, palabras clave, id y descripción
+(sin distinguir acentos); sin texto, las más usadas primero (`~/.config/susej/launcher.json`).
+Flechas/Tab/RePág/AvPág para moverse, Enter abre, Esc o clic fuera cierra.
+Vista previa: `SUSEJ_DEMO=launcher` (+ `SUSEJ_DEMO_QUERY=texto`, `SUSEJ_DEMO_KEYS=Down,Right,Return`);
+en la vista previa no abre apps ni guarda usos, solo lo registra.

@@ -5,7 +5,7 @@ import Quickshell
 
 // SUSEJ — estado compartido de la interfaz.
 // Solo un panel flotante abierto a la vez, para que nunca se tapen entre sí:
-//   "" | "sysmon" (monitor desplegable, compacto) | "power" | "wallpaper" | "appmenu" | "notifs"
+//   "" | "sysmon" (monitor desplegable, compacto) | "power" | "wallpaper" | "appmenu" | "notifs" | "launcher"
 Singleton {
     id: st
     property string panel: ""
@@ -13,6 +13,7 @@ Singleton {
     readonly property bool powerOpen: panel === "power"
     readonly property bool wallpaperOpen: panel === "wallpaper"
     readonly property bool notifsOpen: panel === "notifs"
+    readonly property bool launcherOpen: panel === "launcher"
 
     // menú contextual de una app del dock: { item, x } (x = centro del icono en el dock)
     property var appMenu: null

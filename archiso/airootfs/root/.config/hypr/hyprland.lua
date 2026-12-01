@@ -4,7 +4,9 @@
 -- PC real: todo encendido.
 local mod   = "SUPER"
 local vm    = os.getenv("SUSEJ_VM") == "1"
-local shell = "qs -p " .. os.getenv("HOME") .. "/.config/quickshell/susej"
+local shelldir = os.getenv("HOME") .. "/.config/quickshell/susej"
+local shell = "qs -p " .. shelldir
+local launcher = "qs ipc -p " .. shelldir .. " call launcher toggle"   -- lanzador de susej-shell
 
 -- Escala: en VM siempre 1. VirtualBox (VMSVGA) envía un EDID con tamaño físico
 -- falso y «auto» puede elegir una escala fraccionaria: las apps calculan mal su
@@ -40,7 +42,7 @@ hl.config({
 
 -- capas de susej-shell: desenfoque detrás de barra, docks y paneles (solo PC real)
 if not vm then
-    hl.layer_rule({ name = "susej-blur", match = { namespace = "^susej-(bar|dock|rail|sysmon|wallpaper|notif|notifcenter)$" }, blur = true, ignore_alpha = 0.3 })
+    hl.layer_rule({ name = "susej-blur", match = { namespace = "^susej-(bar|dock|rail|sysmon|wallpaper|notif|notifcenter|launcher)$" }, blur = true, ignore_alpha = 0.3 })
 end
 
 -- ventanas flotantes (diálogos, ventanas que piden tamaño propio): nunca más grandes
@@ -52,7 +54,7 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- apps
 hl.bind(mod .. " + Return",    hl.dsp.exec_cmd("kitty"))
-hl.bind(mod .. " + D",         hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mod .. " + D",         hl.dsp.exec_cmd(launcher))
 hl.bind(mod .. " + E",         hl.dsp.exec_cmd("thunar"))
 hl.bind(mod .. " + B",         hl.dsp.exec_cmd("firefox"))
 -- ventanas

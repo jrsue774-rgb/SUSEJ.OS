@@ -1,12 +1,14 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Hyprland
 import qs.theme
 import qs.modules.desktop
 import qs.modules.bar
 import qs.modules.dock
 import qs.modules.sysmon
 import qs.modules.notif
+import qs.modules.launcher
 import qs.services
 
 // Shell de una pantalla en Hyprland: escritorio + barra + docks (layer-shell).
@@ -98,6 +100,29 @@ Scope {
             closable: true
             width: Math.min(implicitWidth, sc.modelData.width - 2 * met.margin)
             maxHeight: sc.modelData.height - 2 * met.barH - met.dockH - 4 * met.margin
+            onCloseRequested: ShellState.close()
+        }
+      }
+    }
+
+    // pantalla con el foco (Hyprland); sin Hyprland, la principal
+    readonly property bool focusedScreen: Apps.hypr && Hyprland.focusedMonitor
+        ? Hyprland.focusedMonitor.name === sc.modelData.name : sc.primary
+
+    // lanzador de apps: cubre la pantalla (clic fuera = cerrar), teclado exclusivo
+    LazyLoader {
+      active: ShellState.launcherOpen && sc.focusedScreen
+      PanelWindow {
+        screen: sc.modelData
+        WlrLayershell.namespace: "susej-launcher"
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        exclusionMode: ExclusionMode.Ignore
+        anchors { top: true; bottom: true; left: true; right: true }
+        color: "transparent"
+        LauncherOverlay {
+            anchors.fill: parent
+            m: met
             onCloseRequested: ShellState.close()
         }
       }
