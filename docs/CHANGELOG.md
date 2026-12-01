@@ -30,3 +30,10 @@
 - Vista previa en KDE: `scripts/susej-preview.sh`. Capturas 1920×1080, 1366×768, 800×600 en `docs/capturas/`.
 - `configs/hypr/dev-tty.lua` (antes dev-nested.lua): prueba de Hyprland real desde TTY.
 - Atribuciones en `configs/quickshell/susej/THIRD-PARTY.md` (MC-shell MIT).
+
+## 2026-12-01 — susej-shell etapa 2: dock inferior y dock lateral
+- `modules/dock/`: Dock (centrado, zoom al pasar el cursor, etiqueta, indicador de app abierta, apps abiertas no fijadas tras separador), SideDock (Apps, Inicio, Archivos, Terminal, Navegador, Juegos, Energía), PowerMenu, AppIcon.
+- `services/Apps.qml`: apps reales desde .desktop (primera candidata instalada; si no hay, el hueco no aparece), ventanas de Hyprland, enfocar o lanzar. `services/Power.qml`: bloquear/salir/reiniciar/apagar (ignoradas en vista previa).
+- Responsive: wide = dock lateral con etiquetas; medium = solo iconos; compact = sin dock lateral y Energía en el dock inferior. Barra, dock y dock lateral reservan espacio (exclusiveZone) y solo su parte visible recibe clics (mask).
+- Iconos de apps: tema Papirus-Dark. Lanzador provisional: wofi (hasta la etapa 5). `SUSEJ_DEMO=power` para capturas.
+- Capturas: `docs/capturas/etapa2-*.png`.

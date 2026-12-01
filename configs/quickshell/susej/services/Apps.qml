@@ -1,0 +1,113 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import Quickshell.Hyprland
+import qs.theme
+
+// SUSEJ — apps del dock: resuelve entradas .desktop instaladas, ventanas abiertas
+// (Hyprland) y acciones internas. Nada decorativo: si no existe, no se muestra.
+Singleton {
+    id: root
+
+    readonly property bool hypr: (Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") || "") !== ""
+
+    function entry(ids) {
+        for (var i = 0; i < ids.length; i++) {
+            var e = DesktopEntries.byId(ids[i]);
+            if (e) return e;
+        }
+        return null;
+    }
+
+    // huecos → [{ key, entry|null, action|"", label, glyph }]
+    function resolve(slots) {
+        var out = [];
+        for (var i = 0; i < slots.length; i++) {
+            var s = slots[i];
+            if (s.action) {
+                if (s.action === "launcher" && !root.hasLauncher) continue;
+                out.push({ key: s.action, entry: null, action: s.action, label: s.label || root.actionLabel(s.action), glyph: root.actionGlyph(s.action) });
+            } else {
+                var e = root.entry(s.apps);
+                if (e) out.push({ key: e.id, entry: e, action: "", label: s.label || e.name, glyph: "" });
+            }
+        }
+        return out;
+    }
+
+    function actionLabel(a) {
+        return ({ launcher: "Aplicaciones", trash: "Papelera", home: "Inicio", power: "Energía" })[a] || a;
+    }
+    function actionGlyph(a) {
+        return ({ launcher: "apps", trash: "trash", home: "home", power: "power" })[a] || "apps";
+    }
+
+    // ventanas abiertas (solo Hyprland): [{ address, cls, title, workspace }]
+    readonly property var windows: {
+        if (!hypr) return [];
+        var list = Hyprland.toplevels.values, out = [];
+        for (var i = 0; i < list.length; i++) {
+            var w = list[i], o = w.lastIpcObject || {};
+            out.push({ address: w.address, cls: ("" + (o["class"] || "")).toLowerCase(), title: w.title });
+        }
+        return out;
+    }
+
+    function windowsOf(e) {
+        if (!e) return [];
+        var id = e.id.toLowerCase(), wm = (e.startupClass || "").toLowerCase();
+        return root.windows.filter(function (w) {
+            return w.cls !== "" && (w.cls === id || w.cls === wm || id.endsWith("." + w.cls));
+        });
+    }
+
+    // apps abiertas que no están en el dock
+    function extraRunning(pinnedEntries) {
+        var seen = {}, out = [];
+        for (var i = 0; i < pinnedEntries.length; i++) if (pinnedEntries[i]) seen[pinnedEntries[i].id.toLowerCase()] = true;
+        for (var j = 0; j < root.windows.length; j++) {
+            var w = root.windows[j];
+            if (w.cls === "") continue;
+            var e = DesktopEntries.heuristicLookup ? DesktopEntries.heuristicLookup(w.cls) : DesktopEntries.byId(w.cls);
+            var k = e ? e.id.toLowerCase() : w.cls;
+            if (seen[k]) continue;
+            seen[k] = true;
+            out.push({ key: k, entry: e, action: "", label: e ? e.name : w.title, glyph: "", cls: w.cls });
+        }
+        return out;
+    }
+
+    // clic: si la app tiene ventana → enfocarla; si no → lanzarla
+    function activate(item) {
+        if (item.action) return root.runAction(item.action);
+        var ws = root.windowsOf(item.entry);
+        if (ws.length > 0) {
+            var a = ("" + ws[0].address);
+            if (a.indexOf("0x") !== 0) a = "0x" + a;
+            Hyprland.dispatch("hl.dsp.focus({window=hl.get_window(\"address:" + a + "\")})");
+        } else if (item.entry) {
+            item.entry.execute();
+        }
+    }
+
+    signal launcherRequested()
+    signal powerRequested()
+
+    function runAction(a) {
+        if (a === "launcher") root.launcherRequested();
+        else if (a === "power") root.powerRequested();
+        else if (a === "trash") Quickshell.execDetached(["gio", "open", "trash:///"]);
+        else if (a === "home" && hypr) Hyprland.dispatch("hl.dsp.focus({workspace=\"emptym\"})");
+    }
+
+    // Lanzador provisional hasta la etapa 5: wofi, si está instalado.
+    property bool hasLauncher: false
+    property Process _probe: Process {
+        running: true
+        command: ["sh", "-c", "command -v wofi"]
+        onExited: function (code) { root.hasLauncher = code === 0; }
+    }
+    onLauncherRequested: Quickshell.execDetached(["wofi", "--show", "drun"])
+}

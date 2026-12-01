@@ -1,0 +1,120 @@
+import QtQuick
+import qs.theme
+import qs.services
+import qs.widgets
+
+// Dock inferior flotante y centrado: apps fijadas + apps abiertas, zoom al pasar
+// el cursor, indicador de app abierta y etiqueta. El zoom y la etiqueta crecen
+// hacia arriba dentro de `tipRoom`, sin mover el resto del escritorio.
+Item {
+    id: dock
+    required property var m
+    property bool powerOpen: false
+
+    readonly property var pinned: {
+        var slots = Config.dockSlots.slice();
+        if (!m.railVisible) slots.push({ action: "power" });   // sin dock lateral, energía va aquí
+        return Apps.resolve(slots);
+    }
+    readonly property var extra: Apps.extraRunning(pinned.map(function (i) { return i.entry; }))
+    readonly property var items: pinned.concat(extra)
+    property int hoverIndex: -1
+
+    readonly property int cell: m.dockIcon + m.px(8)
+    readonly property int bodyW: items.length * cell + (extra.length > 0 ? m.px(14) : 0) + 2 * m.dockPad
+    readonly property int menuH: powerOpen ? power.implicitHeight + m.gap : 0
+
+    implicitWidth: Math.max(bodyW, powerOpen ? power.implicitWidth : 0)
+    implicitHeight: m.dockH + Math.max(m.tipRoom, menuH)
+    property alias body: body
+
+    Connections {
+        target: Apps
+        function onPowerRequested() { if (!m.railVisible) dock.powerOpen = !dock.powerOpen; }
+    }
+
+    PowerMenu {
+        id: power
+        m: dock.m
+        visible: dock.powerOpen
+        anchors { right: body.right; bottom: body.top; bottomMargin: m.gap }
+        onDone: dock.powerOpen = false
+    }
+
+    Glass {
+        id: body
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
+        width: dock.bodyW
+        height: m.dockH
+        radius: m.compact ? 14 : m.px(22)
+        glow: true
+
+        Row {
+            anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: m.dockPad }
+            spacing: 0
+            Repeater {
+                model: dock.items
+                delegate: Item {
+                    id: cellItem
+                    required property var modelData
+                    required property int index
+                    readonly property int dist: dock.hoverIndex < 0 ? 99 : Math.abs(index - dock.hoverIndex)
+                    readonly property real zoom: dist === 0 ? 1.28 : dist === 1 ? 1.12 : 1.0
+                    readonly property bool running: modelData.entry ? Apps.windowsOf(modelData.entry).length > 0 : !!modelData.cls
+                    width: dock.cell + (index === dock.pinned.length && dock.extra.length > 0 ? m.px(14) : 0)
+                    height: m.dockIcon
+
+                    // separador antes de las apps abiertas no fijadas
+                    Rectangle {
+                        visible: index === dock.pinned.length && dock.extra.length > 0
+                        width: 1; height: parent.height * 0.7
+                        anchors { left: parent.left; leftMargin: m.px(6); verticalCenter: parent.verticalCenter }
+                        color: Theme.stroke
+                    }
+
+                    // resplandor de selección
+                    Rectangle {
+                        anchors.centerIn: icon
+                        width: icon.width + 10; height: width; radius: width * 0.3
+                        color: Qt.rgba(0.18, 0.48, 1, 0.22)
+                        opacity: cellItem.dist === 0 ? 1 : 0
+                        scale: cellItem.zoom
+                        Behavior on opacity { NumberAnimation { duration: Theme.animFast } }
+                    }
+                    AppIcon {
+                        id: icon
+                        item: cellItem.modelData
+                        size: m.dockIcon
+                        anchors { right: parent.right; rightMargin: m.px(4); bottom: parent.bottom }
+                        transformOrigin: Item.Bottom
+                        scale: cellItem.zoom
+                        Behavior on scale { NumberAnimation { duration: Theme.animFast; easing.type: Easing.OutCubic } }
+                    }
+                    // indicador de app abierta
+                    Rectangle {
+                        visible: cellItem.running
+                        width: m.compact ? 10 : m.px(14); height: 3; radius: 1.5
+                        color: Theme.accent
+                        anchors { horizontalCenter: icon.horizontalCenter; top: icon.bottom; topMargin: Math.max(2, m.dockPad / 2 - 1) }
+                    }
+                    // etiqueta
+                    Glass {
+                        visible: cellItem.dist === 0 && !dock.powerOpen
+                        anchors { horizontalCenter: icon.horizontalCenter; bottom: icon.top; bottomMargin: m.dockIcon * 0.3 + 4 }
+                        width: tip.implicitWidth + 16; height: tip.implicitHeight + 8
+                        radius: 8
+                        Txt { id: tip; anchors.centerIn: parent; text: cellItem.modelData.label; font.pixelSize: m.fsSm }
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onEntered: dock.hoverIndex = cellItem.index
+                        onExited: if (dock.hoverIndex === cellItem.index) dock.hoverIndex = -1
+                        onClicked: Apps.activate(cellItem.modelData)
+                    }
+                }
+            }
+        }
+    }
+}

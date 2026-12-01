@@ -9,6 +9,28 @@ Singleton {
     readonly property string tagline: "Linux for a greater future"
     readonly property string motto: "Dream  •  Build  •  Explore"
 
+    // Dock inferior: cada hueco es una acción interna o una lista de apps candidatas
+    // (se usa la primera instalada; si no hay ninguna, el hueco no aparece).
+    readonly property var dockSlots: [
+        { action: "launcher" },
+        { apps: ["thunar", "org.kde.dolphin", "org.gnome.Nautilus", "pcmanfm"] },
+        { apps: ["kitty", "org.kde.konsole", "foot", "Alacritty"] },
+        { apps: ["firefox", "chromium", "brave-browser", "org.mozilla.firefox"] },
+        { apps: ["code", "code-oss", "codium", "org.kde.kate", "org.gnome.TextEditor"] },
+        { apps: ["spotify", "org.gnome.Rhythmbox3", "io.bassi.Amberol", "mpv", "vlc"] },
+        { action: "trash" }
+    ]
+    // Dock lateral (navegación)
+    readonly property var railSlots: [
+        { action: "launcher", label: "Apps" },
+        { action: "home", label: "Inicio" },
+        { apps: ["thunar", "org.kde.dolphin", "org.gnome.Nautilus", "pcmanfm"], label: "Archivos" },
+        { apps: ["kitty", "org.kde.konsole", "foot", "Alacritty"], label: "Terminal" },
+        { apps: ["firefox", "chromium", "brave-browser", "org.mozilla.firefox"], label: "Navegador" },
+        { apps: ["steam", "net.lutris.Lutris", "com.heroicgameslauncher.hgl"], label: "Juegos" },
+        { action: "power", label: "Energía" }
+    ]
+
     readonly property bool use24h: false
     readonly property string locale: "es_ES"
 

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.theme
+import qs.services
 
 // Vista previa para desarrollo (KDE u otro escritorio): toda la shell dentro
 // de una ventana normal.
@@ -26,6 +27,13 @@ FloatingWindow {
         height: win.fixed ? win.fixed.h : win.height
         transformOrigin: Item.TopLeft
         scale: win.fixed ? Math.min(win.width / win.fixed.w, win.height / win.fixed.h) : 1
+    }
+
+    // SUSEJ_DEMO=power → abre el menú de energía (para capturas de prueba)
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO") || "") === "power"
+        interval: 1500
+        onTriggered: Apps.powerRequested()
     }
 
     Timer {

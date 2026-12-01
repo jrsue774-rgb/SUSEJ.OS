@@ -35,6 +35,17 @@ QtObject {
     readonly property int radius: compact ? 10 : px(16)
     readonly property int iconSz: Math.max(14, px(compact ? 16 : 19))
 
+    // dock inferior
+    readonly property int dockIcon: compact ? 34 : medium ? px(44) : px(52)
+    readonly property int dockPad:  compact ? 6 : px(10)
+    readonly property int dockH:    dockIcon + 2 * dockPad
+    readonly property int tipRoom:  compact ? 30 : px(40)      // espacio para etiqueta/zoom
+    // dock lateral: con etiquetas en «wide», solo iconos en «medium», oculto en «compact»
+    readonly property bool railVisible: !compact
+    readonly property bool railLabels:  wide
+    readonly property int railIcon: wide ? px(40) : px(30)
+    readonly property int railW:    railLabels ? px(92) : railIcon + px(22)
+
     // reloj grande: se ajusta al hueco libre (ancho y alto)
     readonly property int clockSize: Math.round(Math.max(56, Math.min(w * 0.11, h * 0.17, 210)))
 }

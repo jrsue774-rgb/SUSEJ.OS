@@ -48,7 +48,20 @@ Singleton {
         music: "\u{f075a}",
         plus: "\u{f067}",
         chart: "\u{f0128}",
-        chevDown: "\u{f078}"
+        chevDown: "\u{f078}",
+        apps: "\u{f003b}",
+        home: "\u{f02dc}",
+        folder: "\u{f024b}",
+        terminal: "\u{f018d}",
+        web: "\u{f059f}",
+        game: "\u{f0297}",
+        cog: "\u{f0493}",
+        power: "\u{f0425}",
+        trash: "\u{f0a79}",
+        lock: "\u{f033e}",
+        logout: "\u{f0343}",
+        reboot: "\u{f0709}",
+        code: "\u{f0169}"
     })
 
     // --- animación

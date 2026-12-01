@@ -2,6 +2,7 @@ import QtQuick
 import qs.theme
 import qs.modules.desktop
 import qs.modules.bar
+import qs.modules.dock
 
 // Composición completa de UNA pantalla como Item (usada por la vista previa).
 // En Hyprland real las mismas piezas van en ventanas layer-shell (ScreenShell).
@@ -10,9 +11,26 @@ Item {
     Metrics { id: met; w: s.width; h: s.height }
     property alias metrics: met
 
-    DesktopLayer { anchors.fill: parent; m: met }
+    DesktopLayer {
+        anchors.fill: parent
+        m: met
+        reserveLeft: met.railVisible ? met.railW + met.margin : 0
+        reserveBottom: met.dockH + met.margin
+    }
     Bar {
+        id: bar
         m: met
         anchors { top: parent.top; left: parent.left; right: parent.right; margins: met.margin }
+    }
+    SideDock {
+        visible: met.railVisible
+        m: met
+        x: met.margin
+        // centrado en el hueco entre barra y dock
+        y: bar.y + bar.height + Math.max(met.gap, (s.height - bar.y - bar.height - met.dockH - met.margin - height) / 2)
+    }
+    Dock {
+        m: met
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: met.margin }
     }
 }
