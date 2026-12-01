@@ -153,4 +153,5 @@ networkmanager
 quickshell
 upower
 hyprlock
+libnotify
 wofi

@@ -46,6 +46,17 @@ FloatingWindow {
             if (it) ShellState.openAppMenu(it, surface.width / 2);
         }
     }
+    // SUSEJ_DEMO=notif → 3 avisos de prueba;  notifcenter → avisos + centro abierto;  dnd → centro con «No molestar»
+    Timer {
+        readonly property string demo: Quickshell.env("SUSEJ_DEMO") || ""
+        running: demo === "notif" || demo === "notifcenter" || demo === "dnd"
+        interval: 400
+        onTriggered: {
+            Notifs.demo();
+            if (demo === "notifcenter") ShellState.panel = "notifs";
+            if (demo === "dnd") { Notifs.dnd = true; ShellState.panel = "notifs"; }
+        }
+    }
     // SUSEJ_DEMO=power-sysmon → abre el monitor y luego energía (energía debe cerrar el monitor)
     Timer {
         running: (Quickshell.env("SUSEJ_DEMO") || "") === "power-sysmon"

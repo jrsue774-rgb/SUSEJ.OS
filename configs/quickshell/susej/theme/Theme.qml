@@ -70,7 +70,12 @@ Singleton {
         list: "\u{f0279}",
         image: "\u{f02e9}",
         window: "\u{f05b6}",
-        check: "\u{f012c}"
+        check: "\u{f012c}",
+        bellOff: "\u{f009b}",
+        moon: "\u{f0594}",
+        broom: "\u{f00e2}",
+        info: "\u{f02fc}",
+        alert: "\u{f0026}"
     })
 
     // --- animación (en VM sin GPU se desactivan las periódicas: cada fotograma cuesta CPU)

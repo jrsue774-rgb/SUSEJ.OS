@@ -4,6 +4,7 @@ import qs.modules.desktop
 import qs.modules.bar
 import qs.modules.dock
 import qs.modules.sysmon
+import qs.modules.notif
 import qs.services
 
 // Composición completa de UNA pantalla como Item (usada por la vista previa).
@@ -25,6 +26,7 @@ Item {
         anchors { top: parent.top; left: parent.left; right: parent.right; margins: met.margin }
         onStatsClicked: ShellState.toggle("sysmon")
         onWallpaperClicked: ShellState.toggle("wallpaper")
+        onBellClicked: ShellState.toggle("notifs")
     }
     SideDock {
         visible: met.railVisible
@@ -46,6 +48,22 @@ Item {
             m: met
             closable: true
             width: Math.min(implicitWidth, s.width - 2 * met.margin)
+            maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
+            onCloseRequested: ShellState.close()
+        }
+    }
+
+    // avisos emergentes y centro de notificaciones (arriba a la derecha)
+    NotifPopups {
+        m: met
+        z: 10
+        anchors { right: parent.right; rightMargin: met.margin; top: bar.bottom; topMargin: met.gap }
+    }
+    Loader {
+        active: ShellState.notifsOpen
+        anchors { right: parent.right; rightMargin: met.margin; top: bar.bottom; topMargin: met.gap }
+        sourceComponent: NotifCenter {
+            m: met
             maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
             onCloseRequested: ShellState.close()
         }

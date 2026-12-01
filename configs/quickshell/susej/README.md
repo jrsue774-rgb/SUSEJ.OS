@@ -6,19 +6,23 @@ Escritorio de SUSEJ para Hyprland, hecho con Quickshell 0.3.
 shell.qml            entrada: una ScreenShell por pantalla, o vista previa
 theme/               Theme (colores, fuentes, iconos), Metrics (responsive), Config
 services/            Stats (/proc,/sys), Net (nmcli), Media (MPRIS), Desk (Hyprland),
-                     Apps (dock), Power, Wallpapers (fondos), ShellState (paneles)
+                     Apps (dock), Power, Wallpapers (fondos), Notifs (notificaciones),
+                     ShellState (paneles)
 widgets/             Glass, Ico, Txt, Clickable
 modules/bar/         barra superior
 modules/desktop/     fondo + reloj grande + selector de fondos
+modules/notif/       avisos emergentes, tarjeta y centro de notificaciones
 modules/dock/        dock inferior, dock lateral, menú de energía, menú de app
 modules/shell/       ScreenShell (Hyprland), PreviewWindow + Surface (desarrollo)
 ```
 
 ## Responsive
 `theme/Metrics.qml` recibe el tamaño **lógico** de cada pantalla:
-- `compact`: ancho < 1100 o alto < 700 (VirtualBox, 800×600, 1024×600…)
-- `medium`: < 1600 × 900
-- `wide`: el resto
+- `compact`: ancho < 1100 o alto < 700 (VirtualBox, 800×600, 1024×600…) — sin dock lateral
+- `medium`: < 1600 × 900 — dock lateral solo iconos si alto ≥ 800 (1366×768: oculto)
+- `wide`: el resto — dock lateral con etiquetas
+
+Barra, dock y dock lateral tienen tamaños base propios por clase (`Metrics.c(compacto, mediano, grande)`).
 
 ## Ejecutar
 - Hyprland: `qs -p ~/.config/quickshell/susej`
@@ -32,3 +36,11 @@ Botón de imagen en la barra o clic derecho en el escritorio. Se listan
 ## Dock
 Clic = enfocar o abrir. Clic derecho en una app = «Nueva ventana» / «Cerrar».
 Solo un panel flotante abierto a la vez (monitor, energía, fondos, menú de app).
+
+## Notificaciones
+La shell es el servidor `org.freedesktop.Notifications` (sin Mako). Avisos arriba a la
+derecha (6 s; críticos hasta cerrarlos), campana con contador, centro con historial
+(50), «Limpiar todo» y «No molestar» (guardado en `~/.config/susej/dnd`; los críticos
+se muestran igual). En la vista previa no se registra (en KDE el nombre es de Plasma):
+`SUSEJ_DEMO=notif|notifcenter|dnd`. Servidor real aislado:
+`dbus-run-session -- sh -c 'SUSEJ_PREVIEW=1366x768 SUSEJ_NOTIF_SERVER=1 qs -p … & sleep 2; notify-send Hola'`.

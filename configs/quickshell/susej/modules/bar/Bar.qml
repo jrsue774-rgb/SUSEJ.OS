@@ -115,7 +115,21 @@ Item {
             // notificaciones
             Item {
                 Layout.preferredWidth: m.barIcon + 8; Layout.preferredHeight: m.barIcon + 8
-                Ico { anchors.centerIn: parent; name: "bell"; font.pixelSize: m.barIcon; color: bellMa.containsMouse ? Theme.text : Theme.textDim }
+                Ico {
+                    anchors.centerIn: parent
+                    name: Notifs.dnd ? "bellOff" : "bell"
+                    font.pixelSize: m.barIcon
+                    color: bellMa.containsMouse || ShellState.notifsOpen ? Theme.text : (Notifs.dnd ? Theme.accent2 : Theme.textDim)
+                }
+                // contador de no leídas
+                Rectangle {
+                    visible: Notifs.unread > 0
+                    anchors { right: parent.right; top: parent.top; rightMargin: -2; topMargin: -1 }
+                    width: Math.max(height, badge.implicitWidth + 6); height: m.barFsSm + 4
+                    radius: height / 2
+                    color: Theme.danger
+                    Txt { id: badge; anchors.centerIn: parent; text: Notifs.unread > 9 ? "9+" : Notifs.unread; font.pixelSize: m.barFsSm - 1; font.weight: Font.Bold; color: "white" }
+                }
                 Clickable { id: bellMa; anchors.fill: parent; onClicked: bar.bellClicked() }
             }
         }

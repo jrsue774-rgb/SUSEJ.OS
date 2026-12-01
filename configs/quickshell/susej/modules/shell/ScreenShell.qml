@@ -6,6 +6,7 @@ import qs.modules.desktop
 import qs.modules.bar
 import qs.modules.dock
 import qs.modules.sysmon
+import qs.modules.notif
 import qs.services
 
 // Shell de una pantalla en Hyprland: escritorio + barra + docks (layer-shell).
@@ -45,6 +46,7 @@ Scope {
             anchors { fill: parent; topMargin: met.margin; leftMargin: met.margin; rightMargin: met.margin }
             onStatsClicked: ShellState.toggle("sysmon")
             onWallpaperClicked: ShellState.toggle("wallpaper")
+            onBellClicked: ShellState.toggle("notifs")
         }
     }
 
@@ -97,6 +99,49 @@ Scope {
             width: Math.min(implicitWidth, sc.modelData.width - 2 * met.margin)
             maxHeight: sc.modelData.height - 2 * met.barH - met.dockH - 4 * met.margin
             onCloseRequested: ShellState.close()
+        }
+      }
+    }
+
+    // avisos emergentes: solo en la pantalla principal, capa Overlay (sobre todo)
+    readonly property bool primary: Quickshell.screens.length === 0 || sc.modelData === Quickshell.screens[0]
+    LazyLoader {
+      active: sc.primary && Notifs.popups.length > 0
+      PanelWindow {
+        screen: sc.modelData
+        WlrLayershell.namespace: "susej-notif"
+        WlrLayershell.layer: WlrLayer.Overlay
+        anchors { top: true; right: true }
+        margins { top: met.gap; right: met.margin }
+        exclusiveZone: 0
+        implicitWidth: pops.width
+        implicitHeight: Math.max(1, pops.implicitHeight)
+        color: "transparent"
+        NotifPopups { id: pops; m: met }
+      }
+    }
+
+    // centro de notificaciones (campana de la barra)
+    LazyLoader {
+      active: ShellState.notifsOpen
+      PanelWindow {
+        screen: sc.modelData
+        WlrLayershell.namespace: "susej-notifcenter"
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+        anchors { top: true; right: true }
+        margins { top: met.gap; right: met.margin }
+        exclusiveZone: 0
+        implicitWidth: center.width
+        implicitHeight: center.implicitHeight
+        color: "transparent"
+        NotifCenter {
+            id: center
+            m: met
+            focus: true
+            maxHeight: sc.modelData.height - met.barH - met.dockH - 4 * met.margin
+            onCloseRequested: ShellState.close()
+            Keys.onEscapePressed: ShellState.close()
         }
       }
     }

@@ -36,7 +36,7 @@ distro/
 └── docs/
 
 ## Fase actual
-ISO Hyprland (2026-12-01): `out/susej-2026.12.01-hyprland-x86_64.iso` (copia en Windows). **Pendiente: prueba en VM.** susej-shell en `configs/quickshell/susej/`: etapas 1-3 (barra, reloj, docks, System Monitor) hechas; ISO `-shell` probada en VM (OK). Ajustes (logo S, compacto más pequeño, paneles exclusivos, cerrar desde el dock, selector de fondos) → ISO `susej-2026.12.01-shell2-x86_64.iso`; **pendiente prueba en VM**; luego etapa 4. Pruebas: `scripts/susej-preview.sh` en KDE; Hyprland real con `configs/hypr/dev-tty.lua` desde TTY.
+ISO Hyprland (2026-12-01): `out/susej-2026.12.01-hyprland-x86_64.iso` (copia en Windows). **Pendiente: prueba en VM.** susej-shell en `configs/quickshell/susej/`: etapas 1-3 (barra, reloj, docks, System Monitor) hechas; ISO `-shell` probada en VM (OK). ISO `-shell2` probada (tamaños aún grandes, Firefox desbordaba). Tamaños por breakpoint + arreglo de ventanas + etapa 4 (notificaciones) hechos → ISO `susej-2026.12.01-shell3-x86_64.iso`; **pendiente prueba en VM**. Etapa 5: lanzador propio. Controles rápidos: después. Pruebas: `scripts/susej-preview.sh` en KDE; Hyprland real con `configs/hypr/dev-tty.lua` desde TTY.
 
 ## Hecho
 - Fase 1 completada (2026-11-21): auditoría de solo lectura. ISO Wayland verificada
