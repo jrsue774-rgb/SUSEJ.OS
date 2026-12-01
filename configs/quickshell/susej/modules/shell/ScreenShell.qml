@@ -9,6 +9,7 @@ import qs.modules.dock
 import qs.modules.sysmon
 import qs.modules.notif
 import qs.modules.launcher
+import qs.modules.quick
 import qs.services
 
 // Shell de una pantalla en Hyprland: escritorio + barra + docks (layer-shell).
@@ -49,6 +50,7 @@ Scope {
             onStatsClicked: ShellState.toggle("sysmon")
             onWallpaperClicked: ShellState.toggle("wallpaper")
             onBellClicked: ShellState.toggle("notifs")
+            onQuickClicked: ShellState.toggle("quick")
         }
     }
 
@@ -143,6 +145,31 @@ Scope {
         implicitHeight: Math.max(1, pops.implicitHeight)
         color: "transparent"
         NotifPopups { id: pops; m: met }
+      }
+    }
+
+    // controles rápidos (barra), arriba a la derecha; solo en la pantalla con el foco
+    LazyLoader {
+      active: ShellState.quickOpen && sc.focusedScreen
+      PanelWindow {
+        screen: sc.modelData
+        WlrLayershell.namespace: "susej-quick"
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+        anchors { top: true; right: true }
+        margins { top: met.gap; right: met.margin }
+        exclusiveZone: 0
+        implicitWidth: quick.width
+        implicitHeight: quick.implicitHeight
+        color: "transparent"
+        QuickPanel {
+            id: quick
+            m: met
+            focus: true
+            maxHeight: sc.modelData.height - met.barH - met.dockH - 4 * met.margin
+            onCloseRequested: ShellState.close()
+            Keys.onEscapePressed: ShellState.close()
+        }
       }
     }
 

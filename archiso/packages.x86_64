@@ -154,3 +154,6 @@ quickshell
 upower
 hyprlock
 libnotify
+brightnessctl
+bluez
+bluez-utils

@@ -6,6 +6,7 @@ import qs.modules.dock
 import qs.modules.sysmon
 import qs.modules.notif
 import qs.modules.launcher
+import qs.modules.quick
 import qs.services
 
 // Composición completa de UNA pantalla como Item (usada por la vista previa).
@@ -28,6 +29,7 @@ Item {
         onStatsClicked: ShellState.toggle("sysmon")
         onWallpaperClicked: ShellState.toggle("wallpaper")
         onBellClicked: ShellState.toggle("notifs")
+        onQuickClicked: ShellState.toggle("quick")
     }
     SideDock {
         visible: met.railVisible
@@ -64,6 +66,17 @@ Item {
         active: ShellState.notifsOpen
         anchors { right: parent.right; rightMargin: met.margin; top: bar.bottom; topMargin: met.gap }
         sourceComponent: NotifCenter {
+            m: met
+            maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
+            onCloseRequested: ShellState.close()
+        }
+    }
+
+    // controles rápidos
+    Loader {
+        active: ShellState.quickOpen
+        anchors { right: parent.right; rightMargin: met.margin; top: bar.bottom; topMargin: met.gap }
+        sourceComponent: QuickPanel {
             m: met
             maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
             onCloseRequested: ShellState.close()

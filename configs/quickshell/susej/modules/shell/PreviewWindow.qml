@@ -63,6 +63,24 @@ FloatingWindow {
         interval: 300
         onTriggered: ShellState.panel = "launcher"
     }
+    // SUSEJ_DEMO=quick → controles rápidos
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO") || "") === "quick"
+        interval: 300
+        onTriggered: ShellState.panel = "quick"
+    }
+    // SUSEJ_DEMO=quick-actions → abre el panel y llama a cada acción (pruebas con herramientas simuladas)
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO") || "") === "quick-actions"
+        interval: 1500
+        onTriggered: {
+            ShellState.panel = "quick";
+            Quick.setVolume(0.3); Quick.toggleMute(); Quick.setBrightness(40); Quick.setBrightness(0);
+            Quick.setWifi(false); Quick.setWifi(true); Quick.rescan();
+            Quick.connect("Oficina: planta 2", "clave secreta"); Quick.disconnect("Casa SUSEJ");
+            Quick.setBluetooth(false); Quick.setBluetooth(true);
+        }
+    }
     // SUSEJ_DEMO=power-sysmon → abre el monitor y luego energía (energía debe cerrar el monitor)
     Timer {
         running: (Quickshell.env("SUSEJ_DEMO") || "") === "power-sysmon"

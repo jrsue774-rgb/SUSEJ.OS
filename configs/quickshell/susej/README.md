@@ -7,12 +7,13 @@ shell.qml            entrada: una ScreenShell por pantalla, o vista previa
 theme/               Theme (colores, fuentes, iconos), Metrics (responsive), Config
 services/            Stats (/proc,/sys), Net (nmcli), Media (MPRIS), Desk (Hyprland),
                      Apps (dock), Power, Wallpapers (fondos), Notifs (notificaciones),
-                     Launcher (lanzador),
+                     Launcher (lanzador), Quick (controles rápidos),
                      ShellState (paneles)
-widgets/             Glass, Ico, Txt, Clickable
+widgets/             Glass, Ico, Txt, Clickable, Slider, Toggle, Ring, Sparkline, BarGraph
 modules/bar/         barra superior
 modules/desktop/     fondo + reloj grande + selector de fondos
 modules/launcher/    lanzador de apps
+modules/quick/       controles rápidos (volumen, brillo, Wi-Fi, Bluetooth, batería)
 modules/notif/       avisos emergentes, tarjeta y centro de notificaciones
 modules/dock/        dock inferior, dock lateral, menú de energía, menú de app
 modules/shell/       ScreenShell (Hyprland), PreviewWindow + Surface (desarrollo)
@@ -54,3 +55,13 @@ Busca mientras escribes en nombre, nombre genérico, palabras clave, id y descri
 Flechas/Tab/RePág/AvPág para moverse, Enter abre, Esc o clic fuera cierra.
 Vista previa: `SUSEJ_DEMO=launcher` (+ `SUSEJ_DEMO_QUERY=texto`, `SUSEJ_DEMO_KEYS=Down,Right,Return`);
 en la vista previa no abre apps ni guarda usos, solo lo registra.
+
+## Controles rápidos
+Botón de ajustes/red/batería de la barra. Volumen y silencio (`wpctl`), brillo
+(`brightnessctl`, nunca baja de 1 %), Wi-Fi (`nmcli`: activar, buscar, conectar con
+contraseña, desconectar), Bluetooth (`bluetoothctl power`, con `rfkill unblock`) y batería
+(UPower). Sin herramienta o sin hardware → «No disponible» con el motivo. Solo consulta
+mientras el panel está abierto (cada 3 s). En la vista previa lee datos reales pero **no
+ejecuta acciones** (solo las registra); `SUSEJ_QS_ACTIONS=1` las ejecuta.
+Demos: `SUSEJ_DEMO=quick`, `SUSEJ_DEMO=quick-actions` (llama a cada acción; usar con
+herramientas simuladas en el PATH).

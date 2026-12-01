@@ -83,3 +83,12 @@
 ## 2026-12-01 — THIRD-PARTY.md actualizado
 - Ruta corregida del fondo: `assets/wallpapers/susej-noche.png`. Añadidos `susej-aurora`, `susej-cumbre` y `susej-medianoche` (CC0, `assets/wallpapers/generar-abstractos.py`).
 - Licencias comprobadas en GitHub: MC-shell MIT (© 2026 MC-shell contributors) — se añade a la copia del texto la nota de su LICENSE sobre quickshell-niri y anomshell (MIT); MacShell MIT (© 2026 Rickky), solo referencia, sin código copiado.
+
+## 2026-12-01 — susej-shell etapa 6: controles rápidos
+- `services/Quick.qml`: un solo proceso lee volumen (`wpctl get-volume`), brillo (`brightnessctl -m -c backlight`), Wi-Fi (`nmcli`: adaptador, radio, redes con SSID escapado, sin ocultas ni duplicadas) y Bluetooth (`bluetoothctl show`), solo con el panel abierto (cada 3 s y tras cada acción). Acciones: `wpctl set-volume -l 1.0` / `set-mute toggle`, `brightnessctl set N%` (mín. 1 %), `nmcli radio wifi on|off`, `device wifi rescan|connect [password]`, `connection down id`, `rfkill unblock bluetooth` + `bluetoothctl power on|off`. Errores reales de nmcli/bluetoothctl se muestran en el panel.
+- `modules/quick/QuickPanel.qml` + `QuickSection.qml`: tarjetas de volumen (deslizador + silenciar), brillo, Wi-Fi (interruptor, buscar, lista de 8 redes con señal/candado, contraseña), Bluetooth (interruptor) y batería (UPower: %, estado, tiempo restante). Sin fuente real → «No disponible» + motivo. Scroll, responsive (compacto ≤ 330 px), un solo panel a la vez (`ShellState.panel = "quick"`), solo en la pantalla con el foco.
+- Barra: red y batería agrupadas con un icono de ajustes en un botón que abre el panel. Widgets nuevos `Slider.qml` y `Toggle.qml`.
+- Vista previa: lee datos reales; las acciones solo se registran (no toca el audio/red de KDE). `SUSEJ_QS_ACTIONS=1` las ejecuta.
+- ISO: + `brightnessctl`, `bluez`, `bluez-utils`; `bluetooth.service` activado (enlaces en `airootfs/etc/systemd/system`). Capa `susej-quick` con blur en PC real.
+- Pruebas: datos reales del PC de desarrollo (VM: volumen 0 % silenciado, batería VirtualBox 85 %, brillo/Wi-Fi/Bluetooth «No disponible»); interfaz con herramientas simuladas en un PATH temporal (`etapa6-*-simulado.png`, datos de prueba); comandos de cada acción verificados con las simuladas; 11 acciones ignoradas en vista previa. Capturas `docs/capturas/etapa6-*.png`.
+- Pendiente: probar con hardware real (Wi-Fi, Bluetooth, brillo) y en la VM.

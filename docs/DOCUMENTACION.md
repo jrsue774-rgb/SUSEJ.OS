@@ -41,10 +41,11 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 | Tamaños por breakpoint | Métricas propias por clase; arreglo de ventanas en VM (config) | `1d2de01` |
 | susej-shell etapa 4 | Notificaciones (avisos, centro con historial, «No molestar») | `cbc89fd` |
 | susej-shell etapa 5 | Lanzador de apps propio (sustituye a wofi) | `21fb6d3` |
+| susej-shell etapa 6 | Controles rápidos (volumen, brillo, Wi-Fi, Bluetooth, batería) | ver CHANGELOG |
 
 ### Etapas pendientes
 
-- **Controles rápidos** (volumen PipeWire, brillo, Wi-Fi, Bluetooth, batería) — **pendiente**.
+- Pruebas de los controles rápidos con hardware real (Wi-Fi, Bluetooth, brillo) — **pendiente**.
 - Revisión contra el documento original del proyecto — **pendiente** (ver §10).
 - Pruebas en VM de la última ISO — **pendiente**.
 
@@ -56,7 +57,7 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 | `susej-2026.12.01-shell2-x86_64.iso` | Logo «S», paneles exclusivos, cerrar desde el dock, fondos | Probada en VM: tamaños aún grandes, Firefox desbordaba |
 | `susej-2026.12.01-shell-x86_64.iso` | Etapas 1-3 | Probada en VM: funciona |
 
-> La etapa 5 (lanzador) **no está en ninguna ISO todavía**: `-shell3` aún usa wofi con
+> Las etapas 5 (lanzador) y 6 (controles rápidos) **no están en ninguna ISO todavía**: `-shell3` aún usa wofi con
 > Super+D. La siguiente ISO (sin construir, a petición del usuario) incluirá el lanzador
 > y ya no llevará el paquete `wofi`.
 
@@ -98,6 +99,7 @@ modules/
   sysmon/        monitor del sistema
   notif/         avisos emergentes, tarjeta y centro de notificaciones
   launcher/      lanzador de apps
+  quick/         controles rápidos
   shell/         composición por pantalla (Hyprland) y vista previa
 assets/          logo y fondos incluidos
 ```
@@ -116,8 +118,9 @@ assets/          logo y fondos incluidos
 | | `Wallpapers.qml` | Lista de fondos y fondo elegido (`~/.config/susej/wallpaper`). |
 | | `Notifs.qml` | Servidor de notificaciones, historial, avisos, «No molestar». |
 | | `Launcher.qml` | Búsqueda de apps, usos, IPC `launcher`. |
+| | `Quick.qml` | Volumen (wpctl), brillo (brightnessctl), Wi-Fi (nmcli), Bluetooth (bluetoothctl). |
 | | `ShellState.qml` | Panel flotante abierto (solo uno a la vez). |
-| `widgets/` | `Glass`, `Txt`, `Ico`, `Clickable`, `Ring`, `Sparkline`, `BarGraph` | Panel de cristal, texto, icono Nerd Font, zona clicable, anillo, gráfica de línea y de barras. |
+| `widgets/` | `Glass`, `Txt`, `Ico`, `Clickable`, `Ring`, `Sparkline`, `BarGraph`, `Slider`, `Toggle` | Panel de cristal, texto, icono Nerd Font, zona clicable, anillo, gráficas, deslizador e interruptor. |
 | `modules/shell/` | `ScreenShell.qml` | En Hyprland: cada pieza en su ventana layer-shell (fondo, barra, dock, dock lateral, paneles). Barra y docks reservan espacio (`exclusiveZone`). |
 | | `Surface.qml`, `PreviewWindow.qml` | Vista previa: todo dentro de una ventana normal, con capturas automáticas (`SUSEJ_SHOT`) y demos (`SUSEJ_DEMO`). |
 
@@ -128,7 +131,8 @@ assets/          logo y fondos incluidos
 ### Barra superior — `modules/bar/`
 - `Bar.qml`: tres grupos de cristal. Izquierda: logo «S», «SUSEJ», lema (solo grande) y
   escritorios. Centro: mini reproductor. Derecha: CPU/RAM/temperatura (en compacto un único
-  botón que abre el monitor), red, batería (si existe), hora, botón de fondos y campana.
+  botón que abre el monitor), botón de controles rápidos (ajustes + red + batería), hora,
+  botón de fondos y campana.
 - `Workspaces.qml` (escritorios de Hyprland; en compacto solo 1-4 + el actual), `MiniPlayer.qml`
   (MPRIS), `StatChip.qml`, `BarClock.qml`. Logo: `assets/susej-logo.svg` (original, CC0).
 
@@ -178,6 +182,21 @@ próxima versión** (pendiente).
 ![Lanzador](capturas/etapa5-1366x768.png)
 ![Búsqueda](capturas/etapa5-1366x768-busqueda.png)
 
+### Controles rápidos — `modules/quick/` + `services/Quick.qml`
+Desde el botón de ajustes/red/batería de la barra:
+- **Volumen**: deslizador y silenciar (`wpctl`, PipeWire).
+- **Brillo**: deslizador (`brightnessctl`, mínimo 1 %).
+- **Wi-Fi**: activar/desactivar, buscar, lista de redes con señal y candado, conectar
+  (con contraseña si hace falta) y desconectar (`nmcli`). Muestra el error real si falla.
+- **Bluetooth**: activar/desactivar (`bluetoothctl`, con `rfkill unblock`).
+- **Batería**: porcentaje, estado y tiempo restante (UPower).
+
+Lo que no tiene herramienta o hardware dice **«No disponible»** con el motivo (en una VM:
+brillo, Wi-Fi y normalmente Bluetooth). Solo consulta con el panel abierto.
+
+![Controles rápidos con datos reales de la VM](capturas/etapa6-1366x768.png)
+![Controles rápidos con herramientas simuladas (datos de prueba)](capturas/etapa6-800x600-simulado.png)
+
 ### Selector de fondos — `modules/desktop/WallpaperPicker.qml` + `services/Wallpapers.qml`
 Botón de imagen de la barra o clic derecho en el escritorio. Lista
 `assets/wallpapers/`, `/usr/share/backgrounds/susej`, `~/Imágenes/Fondos` y
@@ -186,7 +205,7 @@ Botón de imagen de la barra o clic derecho en el escritorio. Lista
 ![Selector de fondos](capturas/ajustes-1024x768-wallpaper.png)
 
 > Solo un panel flotante abierto a la vez (`ShellState.panel`: monitor desplegable, energía,
-> fondos, menú de app, notificaciones, lanzador). Clic izquierdo en el escritorio cierra el abierto.
+> fondos, menú de app, notificaciones, lanzador, controles rápidos). Clic izquierdo en el escritorio cierra el abierto.
 
 ---
 
@@ -216,6 +235,7 @@ Cómo funciona:
 | Lema en la barra | no | no | sí |
 | Monitor del sistema | desplegable con scroll | fijo a la derecha | fijo a la derecha |
 | Lanzador | celdas fijas de 104 px | `c()` | `c()` |
+| Controles rápidos | ancho ≤ 330 px, scroll | 360 px × `cu` | 390 px × `cu` |
 
 | 800×600 | 1366×768 | 1280×800 |
 |---|---|---|
@@ -243,7 +263,7 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + Shift + 1…9 | Mover ventana al escritorio 1…9 |
 | 3 dedos horizontal (touchpad) | Cambiar de escritorio |
 
-Uso con ratón: clic derecho en el escritorio → fondos; clic derecho en una app del dock →
+Uso con ratón: botón de ajustes/red/batería de la barra → controles rápidos; clic derecho en el escritorio → fondos; clic derecho en una app del dock →
 Nueva ventana / Cerrar; campana → notificaciones; botón CPU (compacto) → monitor.
 
 Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprland
@@ -259,7 +279,8 @@ Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprl
 `firefox`, `mpv`, `networkmanager`, `upower`, `hyprlock`, `libnotify`, `pipewire`,
 `pipewire-pulse`, `pipewire-alsa`, `wireplumber`, `mesa`, `polkit`, `noto-fonts`, `inter-font`,
 `ttf-nerd-fonts-symbols`, `papirus-icon-theme`, `wl-clipboard`, `grim`, `slurp`,
-`virtualbox-guest-utils`. `wofi` se quitó en la etapa 5.
+`virtualbox-guest-utils`, `brightnessctl`, `bluez`, `bluez-utils` (etapa 6; `bluetooth.service`
+activado). `wofi` se quitó en la etapa 5.
 
 ### Código y recursos de terceros (`configs/quickshell/susej/THIRD-PARTY.md`)
 
@@ -302,10 +323,11 @@ scripts/susej-preview.sh                 ventana redimensionable
 scripts/susej-preview.sh 800x600         tamaño lógico fijo
 scripts/susej-preview.sh 800x600 x.png   captura y sale
 ```
-Demos: `SUSEJ_DEMO=power|sysmon|wallpaper|appmenu|power-sysmon|notif|notifcenter|dnd|launcher`
+Demos: `SUSEJ_DEMO=power|sysmon|wallpaper|appmenu|power-sysmon|notif|notifcenter|dnd|launcher|quick|quick-actions`
 (+ `SUSEJ_DEMO_QUERY`, `SUSEJ_DEMO_KEYS` para el lanzador). En la vista previa no se apaga
 el equipo, no se abren apps desde el lanzador y no se registra el servidor de notificaciones
-(en KDE pertenece a Plasma). Servidor real aislado:
+(en KDE pertenece a Plasma); los controles rápidos leen datos reales pero no ejecutan acciones
+(`SUSEJ_QS_ACTIONS=1` las ejecuta). Servidor real aislado:
 `dbus-run-session -- sh -c 'SUSEJ_PREVIEW=1366x768 SUSEJ_NOTIF_SERVER=1 qs -p … & sleep 2; notify-send Hola'`.
 
 ### Hyprland real desde TTY
@@ -341,8 +363,7 @@ el dock y Super+D solo se han probado fuera de Hyprland real.
 
 ## 10. Próximos pasos
 
-1. **Controles rápidos** — pendiente: volumen (PipeWire), brillo, Wi-Fi (NetworkManager),
-   Bluetooth y batería, con acciones reales y «No disponible» cuando no exista.
+1. **Controles rápidos** — hechos (etapa 6); falta probarlos con hardware real y en la VM.
 2. **Probar en VM** la ISO `-shell3` y después una ISO con el lanzador (cuando se pida).
 3. **Lo que falta respecto al plan / documento original** (revisión completa pendiente):
 
@@ -356,7 +377,8 @@ el dock y Super+D solo se han probado fuera de Hyprland real.
 | Bloqueo/apagado automático (hypridle) | Pendiente (hypridle no está en la ISO) |
 | OSD de volumen/brillo | Pendiente |
 | Fondos con `awww` y selector Coverflow | Parcial: selector propio en cuadrícula, sin awww ni transiciones |
-| Brillo y multimedia con `brightnessctl` / `playerctl` | Pendiente (no están en la ISO) |
+| Brillo con `brightnessctl` | Hecho en controles rápidos (paquete en la ISO desde la etapa 6) |
+| Multimedia con `playerctl` | Pendiente (la shell usa MPRIS directamente) |
 | Vista previa de ventanas en el dock | Pendiente |
 | Configuración de usuario en JSON editable | Pendiente (`Config.qml` fijo) |
 | Multi-monitor: paneles solo en la pantalla con foco | Pendiente (hecho solo en el lanzador) |

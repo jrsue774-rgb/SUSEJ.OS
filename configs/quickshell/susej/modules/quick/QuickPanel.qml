@@ -1,0 +1,260 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell.Services.UPower
+import qs.theme
+import qs.services
+import qs.widgets
+
+// Controles rápidos SUSEJ (desde la barra): volumen, brillo, Wi-Fi, Bluetooth y batería.
+// Datos reales (services/Quick + UPower); sin fuente → «No disponible». Con scroll.
+Glass {
+    id: qp
+    required property var m
+    property int maxHeight: 600
+    signal closeRequested()
+
+    readonly property int pad: m.c(10, 12, 14)
+    width: m.compact ? Math.min(330, m.w - 2 * m.margin) : m.c(0, 360, 390)
+    implicitHeight: Math.min(maxHeight, header.implicitHeight + content.implicitHeight + 3 * pad)
+    radius: m.radius
+    glow: true
+    color: Qt.rgba(0.03, 0.05, 0.16, 0.97)
+
+    readonly property var bat: UPower.displayDevice
+    readonly property bool hasBat: bat && bat.isPresent && bat.isLaptopBattery
+
+    function pct(v) { return Math.round(v * 100) + " %"; }
+    function hm(sec) {
+        if (!sec || sec <= 0) return "";
+        var h = Math.floor(sec / 3600), mi = Math.round((sec % 3600) / 60);
+        return h > 0 ? h + " h " + mi + " min" : mi + " min";
+    }
+    function batState() {
+        if (!hasBat) return "";
+        var s = bat.state;
+        if (s === UPowerDeviceState.Charging) return "Cargando" + (hm(bat.timeToFull) ? " · llena en " + hm(bat.timeToFull) : "");
+        if (s === UPowerDeviceState.Discharging) return "Con batería" + (hm(bat.timeToEmpty) ? " · quedan " + hm(bat.timeToEmpty) : "");
+        if (s === UPowerDeviceState.FullyCharged) return "Cargada";
+        if (s === UPowerDeviceState.PendingCharge) return "Conectada, sin cargar";
+        if (s === UPowerDeviceState.Empty) return "Vacía";
+        return "Estado desconocido";
+    }
+    function wifiIcon(sig) { return sig >= 75 ? "wifi4" : sig >= 50 ? "wifi3" : sig >= 25 ? "wifi2" : "wifi1"; }
+
+    // ------------------------------------------------ cabecera
+    RowLayout {
+        id: header
+        anchors { left: parent.left; right: parent.right; top: parent.top; margins: qp.pad }
+        spacing: 8
+        Ico { name: "tune"; font.pixelSize: m.barIcon + 2; color: Theme.accent }
+        Txt { text: "Controles rápidos"; font.pixelSize: m.barFs + 3; font.weight: Font.DemiBold; Layout.fillWidth: true }
+        Txt { visible: Quick.dryRun; text: "vista previa"; font.pixelSize: m.barFsSm; color: Theme.textMute }
+        Rectangle {
+            Layout.preferredWidth: 24; Layout.preferredHeight: 24; radius: 12
+            color: closeMa.containsMouse ? Theme.glassHi : "transparent"
+            Ico { anchors.centerIn: parent; name: "close"; font.pixelSize: m.barIcon; color: Theme.textDim }
+            Clickable { id: closeMa; anchors.fill: parent; onClicked: qp.closeRequested() }
+        }
+    }
+
+    Flickable {
+        id: flick
+        anchors { left: parent.left; right: parent.right; top: header.bottom; bottom: parent.bottom
+                  leftMargin: qp.pad; rightMargin: qp.pad; topMargin: qp.pad; bottomMargin: qp.pad }
+        contentHeight: content.implicitHeight
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+
+        ColumnLayout {
+            id: content
+            width: flick.width
+            spacing: m.gap
+
+            // ---------------------------------------- volumen
+            QuickSection {
+                m: qp.m
+                Layout.fillWidth: true
+                icon: !Quick.volAvailable || Quick.muted || Quick.volume === 0 ? "volOff" : Quick.volume < 0.34 ? "volLow" : Quick.volume < 0.67 ? "volMid" : "volHigh"
+                title: "Volumen"
+                available: Quick.volAvailable
+                reason: Quick.ready ? "No hay salida de audio de PipeWire (wpctl)." : "Leyendo…"
+                status: Quick.muted ? "Silenciado · " + qp.pct(Quick.volume) : qp.pct(Quick.volume)
+                trailing: Rectangle {
+                    width: muteTxt.implicitWidth + 18; height: 24; radius: 12
+                    color: Quick.muted ? Qt.rgba(1, 0.18, 0.33, 0.25) : (muteMa.containsMouse ? Theme.glassHi : "transparent")
+                    border.width: 1; border.color: Quick.muted ? Theme.danger : Theme.stroke
+                    Txt { id: muteTxt; anchors.centerIn: parent; text: Quick.muted ? "Activar sonido" : "Silenciar"; font.pixelSize: m.barFsSm }
+                    Clickable { id: muteMa; anchors.fill: parent; onClicked: Quick.toggleMute() }
+                }
+                Slider {
+                    Layout.fillWidth: true
+                    value: Quick.volume
+                    fill: Quick.muted ? Theme.textMute : Theme.accent
+                    onMoved: function (v) { Quick.setVolume(v); }
+                }
+            }
+
+            // ---------------------------------------- brillo
+            QuickSection {
+                m: qp.m
+                Layout.fillWidth: true
+                icon: "bright"
+                iconColor: "#ffc04d"
+                title: "Brillo"
+                available: Quick.briAvailable
+                reason: Quick.ready ? "Esta pantalla no tiene brillo controlable (brightnessctl no encuentra «backlight»; normal en una VM)." : "Leyendo…"
+                status: Quick.brightness + " %"
+                Slider {
+                    Layout.fillWidth: true
+                    value: Quick.brightness / 100
+                    fill: "#ffc04d"
+                    onMoved: function (v) { Quick.setBrightness(v * 100); }
+                }
+            }
+
+            // ---------------------------------------- Wi-Fi
+            QuickSection {
+                id: wifiSec
+                m: qp.m
+                Layout.fillWidth: true
+                property string pwFor: ""        // red cuya contraseña se está escribiendo
+                icon: Quick.wifiEnabled ? "wifi" : "wifiOff"
+                title: "Wi-Fi"
+                available: Quick.wifiAvailable
+                reason: !Quick.ready ? "Leyendo…"
+                      : !Quick.nmAvailable ? "NetworkManager (nmcli) no está disponible."
+                      : "No hay adaptador Wi-Fi."
+                status: {
+                    if (!Quick.wifiEnabled) return "Desactivado";
+                    var a = Quick.networks.filter(function (n) { return n.active; });
+                    return a.length ? "Conectado a " + a[0].ssid : "Activado · sin conexión";
+                }
+                trailing: Row {
+                    spacing: 8
+                    Rectangle {
+                        visible: Quick.wifiEnabled
+                        width: 24; height: 24; radius: 12
+                        anchors.verticalCenter: parent.verticalCenter
+                        color: rsMa.containsMouse ? Theme.glassHi : "transparent"
+                        Ico { anchors.centerIn: parent; name: "refresh"; font.pixelSize: m.barIcon; color: Theme.textDim }
+                        Clickable { id: rsMa; anchors.fill: parent; onClicked: Quick.rescan() }
+                    }
+                    Toggle { anchors.verticalCenter: parent.verticalCenter; checked: Quick.wifiEnabled; onToggled: Quick.setWifi(!Quick.wifiEnabled) }
+                }
+
+                Txt {
+                    visible: Quick.wifiEnabled && Quick.networks.length === 0
+                    text: "No se ven redes. Pulsa ↻ para buscar."
+                    font.pixelSize: m.barFsSm; color: Theme.textMute
+                }
+                Repeater {
+                    model: Quick.networks.slice(0, 8)
+                    delegate: ColumnLayout {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        spacing: 4
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: m.c(30, 32, 34)
+                            radius: 8
+                            color: netMa.containsMouse ? Theme.glassHi : (modelData.active ? Qt.rgba(0.18, 0.48, 1, 0.12) : "transparent")
+                            RowLayout {
+                                anchors { fill: parent; leftMargin: 8; rightMargin: 8 }
+                                spacing: 8
+                                Ico { name: qp.wifiIcon(modelData.signal); font.pixelSize: m.barIcon; color: modelData.active ? Theme.accent : Theme.textDim }
+                                Txt { Layout.fillWidth: true; text: modelData.ssid; font.pixelSize: m.barFs; font.weight: modelData.active ? Font.DemiBold : Font.Normal }
+                                Ico { visible: modelData.secure; name: "lock"; font.pixelSize: m.barFsSm; color: Theme.textMute }
+                                Txt { text: modelData.active ? "Conectada" : modelData.signal + " %"; font.pixelSize: m.barFsSm; color: modelData.active ? Theme.accent : Theme.textMute }
+                            }
+                            Clickable {
+                                id: netMa; anchors.fill: parent
+                                onClicked: {
+                                    if (modelData.active) Quick.disconnect(modelData.ssid);
+                                    else if (modelData.secure) wifiSec.pwFor = (wifiSec.pwFor === modelData.ssid ? "" : modelData.ssid);
+                                    else Quick.connect(modelData.ssid, "");
+                                }
+                            }
+                        }
+                        // contraseña (redes protegidas). Las redes ya guardadas conectan sin escribirla.
+                        RowLayout {
+                            visible: wifiSec.pwFor === modelData.ssid
+                            Layout.fillWidth: true
+                            spacing: 6
+                            Rectangle {
+                                Layout.fillWidth: true; Layout.preferredHeight: 28; radius: 14
+                                color: Qt.rgba(1, 1, 1, 0.06); border.width: 1; border.color: pw.activeFocus ? Theme.strokeHi : Theme.stroke
+                                TextInput {
+                                    id: pw
+                                    anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
+                                    verticalAlignment: TextInput.AlignVCenter
+                                    echoMode: TextInput.Password
+                                    color: Theme.text; font.family: Theme.font; font.pixelSize: m.barFs
+                                    clip: true
+                                    onAccepted: { Quick.connect(modelData.ssid, text); text = ""; wifiSec.pwFor = ""; }
+                                    Txt { visible: pw.text === ""; anchors.verticalCenter: parent.verticalCenter; text: "Contraseña (vacía si ya está guardada)"; font.pixelSize: m.barFsSm; color: Theme.textMute }
+                                }
+                            }
+                            Rectangle {
+                                Layout.preferredWidth: cn.implicitWidth + 20; Layout.preferredHeight: 28; radius: 14
+                                color: cnMa.containsMouse ? Theme.accent : Theme.glassHi
+                                Txt { id: cn; anchors.centerIn: parent; text: "Conectar"; font.pixelSize: m.barFsSm }
+                                Clickable { id: cnMa; anchors.fill: parent; onClicked: { Quick.connect(modelData.ssid, pw.text); pw.text = ""; wifiSec.pwFor = ""; } }
+                            }
+                        }
+                    }
+                }
+                Txt {
+                    visible: Quick.wifiMessage !== ""
+                    Layout.fillWidth: true
+                    text: Quick.wifiMessage
+                    font.pixelSize: m.barFsSm
+                    color: Quick.wifiMessage.indexOf("Error") === 0 ? Theme.danger : Theme.textDim
+                    wrapMode: Text.Wrap
+                }
+            }
+
+            // ---------------------------------------- Bluetooth
+            QuickSection {
+                m: qp.m
+                Layout.fillWidth: true
+                icon: Quick.btPowered ? "bt" : "btOff"
+                title: "Bluetooth"
+                available: Quick.btAvailable
+                reason: !Quick.ready ? "Leyendo…"
+                      : !Quick.btTool ? "BlueZ (bluetoothctl) no está instalado."
+                      : "No hay adaptador Bluetooth (o el servicio bluetooth no está activo)."
+                status: (Quick.btPowered ? "Activado" : "Desactivado") + (Quick.btName ? " · " + Quick.btName : "")
+                trailing: Toggle { checked: Quick.btPowered; onToggled: Quick.setBluetooth(!Quick.btPowered) }
+                Txt {
+                    visible: Quick.btMessage !== ""
+                    Layout.fillWidth: true
+                    text: Quick.btMessage
+                    font.pixelSize: m.barFsSm; color: Theme.danger; wrapMode: Text.Wrap
+                }
+            }
+
+            // ---------------------------------------- batería
+            QuickSection {
+                m: qp.m
+                Layout.fillWidth: true
+                icon: qp.hasBat && qp.bat.state === UPowerDeviceState.Charging ? "batChg" : qp.hasBat ? "bat" : "batNone"
+                iconColor: qp.hasBat && qp.bat.percentage < 0.2 ? Theme.danger : "#3ddc84"
+                title: "Batería"
+                available: qp.hasBat
+                reason: "UPower no detecta batería en este equipo."
+                status: qp.hasBat ? qp.pct(qp.bat.percentage) + " · " + qp.batState() : ""
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 6
+                    radius: 3
+                    color: Qt.rgba(1, 1, 1, 0.10)
+                    Rectangle {
+                        width: parent.width * (qp.hasBat ? Math.max(0, Math.min(1, qp.bat.percentage)) : 0)
+                        height: parent.height; radius: 3
+                        color: qp.hasBat && qp.bat.percentage < 0.2 ? Theme.danger : "#3ddc84"
+                    }
+                }
+            }
+        }
+    }
+}

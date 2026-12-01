@@ -76,7 +76,20 @@ Singleton {
         broom: "\u{f00e2}",
         info: "\u{f02fc}",
         alert: "\u{f0026}",
-        search: "\u{f0349}"
+        search: "\u{f0349}",
+        volHigh: "\u{f057e}",
+        volLow: "\u{f057f}",
+        volMid: "\u{f0580}",
+        volOff: "\u{f0581}",
+        bright: "\u{f00df}",
+        wifi1: "\u{f091f}",
+        wifi2: "\u{f0922}",
+        wifi3: "\u{f0925}",
+        wifi4: "\u{f0928}",
+        bt: "\u{f00af}",
+        btOff: "\u{f00b2}",
+        refresh: "\u{f0450}",
+        tune: "\u{f062e}"
     })
 
     // --- animación (en VM sin GPU se desactivan las periódicas: cada fotograma cuesta CPU)

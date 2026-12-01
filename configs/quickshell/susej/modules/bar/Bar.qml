@@ -13,6 +13,7 @@ Item {
     signal bellClicked()
     signal statsClicked()
     signal wallpaperClicked()
+    signal quickClicked()
 
     implicitHeight: m.barH
 
@@ -89,20 +90,38 @@ Item {
                 Clickable { id: statsMa; anchors.fill: parent; onClicked: bar.statsClicked() }
             }
 
-            // red (datos reales de NetworkManager)
-            Ico {
-                font.pixelSize: m.barIcon
-                name: Net.kind === "wifi" ? "wifi" : Net.kind === "ethernet" ? "eth" : "netOff"
-                color: Net.kind === "none" ? Theme.textMute : Theme.text
-            }
-            // batería (solo si existe)
-            StatChip {
-                visible: bar.hasBat
-                m: bar.m
-                icon: bar.hasBat && bat.state === UPowerDeviceState.Charging ? "batChg" : "bat"
-                label: ""
-                value: bar.hasBat ? bar.pct(bat.percentage) : ""
-                valueColor: bar.hasBat && bat.percentage < 0.2 ? Theme.danger : Theme.text
+            // controles rápidos: un botón con ajustes + red + batería (abre el panel)
+            Rectangle {
+                Layout.preferredHeight: m.barH - (m.compact ? 6 : 10)
+                Layout.preferredWidth: quickRow.implicitWidth + (m.compact ? 12 : 16)
+                radius: height / 2
+                color: quickMa.containsMouse || ShellState.quickOpen ? Theme.glassHi : "transparent"
+                border.width: ShellState.quickOpen ? 1 : 0
+                border.color: Theme.strokeHi
+                Row {
+                    id: quickRow
+                    anchors.centerIn: parent
+                    spacing: m.compact ? 6 : m.c(0, 8, 10)
+                    Ico { anchors.verticalCenter: parent.verticalCenter; name: "tune"; font.pixelSize: m.barIcon; color: Theme.textDim }
+                    // red (datos reales de NetworkManager)
+                    Ico {
+                        anchors.verticalCenter: parent.verticalCenter
+                        font.pixelSize: m.barIcon
+                        name: Net.kind === "wifi" ? "wifi" : Net.kind === "ethernet" ? "eth" : "netOff"
+                        color: Net.kind === "none" ? Theme.textMute : Theme.text
+                    }
+                    // batería (solo si existe)
+                    StatChip {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: bar.hasBat
+                        m: bar.m
+                        icon: bar.hasBat && bat.state === UPowerDeviceState.Charging ? "batChg" : "bat"
+                        label: ""
+                        value: bar.hasBat ? bar.pct(bat.percentage) : ""
+                        valueColor: bar.hasBat && bat.percentage < 0.2 ? Theme.danger : Theme.text
+                    }
+                }
+                Clickable { id: quickMa; anchors.fill: parent; onClicked: bar.quickClicked() }
             }
             Rectangle { visible: !m.compact; width: 1; Layout.preferredHeight: m.barH * 0.45; color: Theme.stroke }
             BarClock { m: bar.m }
