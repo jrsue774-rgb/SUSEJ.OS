@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# SUSEJ — diagnóstico de audio (solo lectura). Uso: susej-audio-diag > ~/audio.txt
+sec() { printf '\n===== %s =====\n' "$*"; }
+sec "Sistema"; uname -r; systemd-detect-virt 2>/dev/null
+sec "Dispositivo de audio (PCI)"; lspci -nnk 2>/dev/null | grep -A3 -iE "audio|hda" || echo "lspci no disponible"
+sec "Módulos snd cargados"; lsmod | grep -E "^snd" || echo "NINGÚN módulo snd cargado"
+sec "Tarjetas ALSA"; cat /proc/asound/cards 2>/dev/null; aplay -l 2>&1
+sec "Mezclador ALSA (tarjeta 0)"; amixer -c 0 scontents 2>&1 | grep -E "Simple|Playback|Mono|Front" | head -20
+sec "Sesión"; echo "USER=$USER XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS"
+ls -ld "${XDG_RUNTIME_DIR:-/run/user/0}" 2>&1; loginctl list-sessions --no-legend 2>&1
+loginctl show-session "$(loginctl list-sessions --no-legend 2>/dev/null | awk 'NR==1{print $1}')" -p Active -p Seat -p Type -p State 2>&1
+sec "systemd --user"; systemctl --user is-system-running 2>&1
+systemctl --user --no-pager status pipewire.socket pipewire.service wireplumber.service pipewire-pulse.service 2>&1 | grep -E "●|Active:|Loaded:"
+sec "Procesos"; pgrep -a -x pipewire; pgrep -a -x wireplumber; pgrep -a -x pipewire-pulse
+sec "wpctl status"; wpctl status 2>&1 | head -40
+sec "Registro de arranque del audio (/tmp/susej-audio.log)"; tail -20 /tmp/susej-audio.log 2>&1
+sec "Errores de WirePlumber/PipeWire"; journalctl --user -b --no-pager -u wireplumber -u pipewire -p warning 2>&1 | tail -20
+sec "Kernel (snd/hda)"; journalctl -k -b --no-pager 2>/dev/null | grep -iE "snd|hda|audio" | tail -15

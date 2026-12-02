@@ -1,0 +1,12 @@
+[Unit]
+Description=SUSEJ: quitar el silencio a las tarjetas de sonido (ALSA)
+# El servicio de releng (livecd-alsa-unmuter) solo actúa con accessibility=on; este siempre.
+Wants=systemd-udev-settle.service
+After=systemd-udev-settle.service sound.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/livecd-sound -u
+
+[Install]
+WantedBy=sound.target
