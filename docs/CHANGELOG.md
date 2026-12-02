@@ -114,3 +114,7 @@
 ## 2026-12-01 — Paquete zip (sin ISO nueva)
 - Pedidos: openssh, rsync, zip, man-db, man-pages. Ya estaban en `packages.x86_64` (lista base de releng) e instalados en `-shell5`: `openssh`, `rsync`, `man-db`, `man-pages`.
 - **Añadido: `zip`** (extra, 3.0-14; depende de `bzip2`, ya incluido). Tamaño instalado 567 KiB (descarga 174 KiB): la ISO crece ≈ 0,2 MB (squashfs zstd-3). Total 173 paquetes.
+
+## 2026-12-01 — ISO de prueba -shell6 (-shell5 + zip)
+- Versión `-shell6`. Copia de la shell en el perfil idéntica a `configs/`; `zip` instalado (`/usr/bin/zip`); `localtime` → America/La_Paz.
+- `out/susej-2026.12.01-shell6-x86_64.iso` (2 099 118 080 bytes; mismo tamaño que `-shell5` por el redondeo de bloques). Copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `06e8d02329e42aeda8eb973f174b38e321f9e6f1d1dd99de5249b66b7559f691` igual en origen y copia. **Pendiente: prueba en VM.**
