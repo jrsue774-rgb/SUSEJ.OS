@@ -34,7 +34,7 @@ RowLayout {
                 anchors.centerIn: parent
                 text: modelData
                 font.pixelSize: m.barFs
-                font.weight: cur ? Font.DemiBold : Font.Normal
+                font.weight: cur ? Font.Bold : Font.Medium
                 color: cur ? "white" : Theme.textDim
             }
             Rectangle {   // escritorio con ventanas

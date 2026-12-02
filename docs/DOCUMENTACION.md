@@ -110,7 +110,7 @@ assets/          logo y fondos incluidos
 
 | Carpeta | Archivos | Qué hace |
 |---|---|---|
-| `theme/` | `Theme.qml` | Paleta SUSEJ (`#05081a`, azul `#2f7bff`, violeta `#8a3dff`, rojo `#ff2d55`), fuentes (Inter, Symbols Nerd Font), iconos y animaciones (desactivadas en VM con `SUSEJ_VM=1`). |
+| `theme/` | `Theme.qml` | Paleta SUSEJ (`#05081a`, azul `#2f7bff`, violeta `#8a3dff`, rojo `#ff2d55`), fuentes (Inter, Symbols Nerd Font), iconos y animaciones (desactivadas en VM con `SUSEJ_VM=1`). Tipografía: Inter Medium (500) con cifras tabulares (`widgets/Txt.qml`), SemiBold en títulos y números importantes. |
 | | `Metrics.qml` | Breakpoints y todos los tamaños (ver §5). |
 | | `Config.qml` | Marca, lema, huecos del dock y del dock lateral, formato de hora, modo vista previa. |
 | | `Settings.qml` | Ajustes del usuario (`~/.config/susej/settings.json`): colores dinámicos, idioma y estilo del reloj. |
@@ -272,10 +272,11 @@ Cómo funciona:
 | Monitor del sistema | desplegable con scroll | fijo a la derecha | fijo a la derecha |
 | Lanzador | celdas fijas de 104 px | `c()` | `c()` |
 | Controles rápidos | ancho ≤ 330 px, scroll | 360 px × `cu` | 390 px × `cu` |
+| Texto de barra/paneles (`barFs`) | 13,5 × `cu` (mín. 11) | 14 × `cu` | 14,5 × `cu` |
 
-| 800×600 | 1366×768 | 1280×800 |
+| 800×600 | 1366×768 | 1920×1080 |
 |---|---|---|
-| ![](capturas/r2-800x600.png) | ![](capturas/r2-1366x768.png) | ![](capturas/r2-1280x800.png) |
+| ![](capturas/tipografia-800x600.png) | ![](capturas/tipografia-1366x768.png) | ![](capturas/tipografia-1920x1080.png) |
 
 ---
 

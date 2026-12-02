@@ -166,7 +166,7 @@ Glass {
                                 anchors { fill: parent; leftMargin: 8; rightMargin: 8 }
                                 spacing: 8
                                 Ico { name: qp.wifiIcon(modelData.signal); font.pixelSize: m.barIcon; color: modelData.active ? Theme.accent : Theme.textDim }
-                                Txt { Layout.fillWidth: true; text: modelData.ssid; font.pixelSize: m.barFs; font.weight: modelData.active ? Font.DemiBold : Font.Normal }
+                                Txt { Layout.fillWidth: true; text: modelData.ssid; font.pixelSize: m.barFs; font.weight: modelData.active ? Font.DemiBold : Font.Medium }
                                 Ico { visible: modelData.secure; name: "lock"; font.pixelSize: m.barFsSm; color: Theme.textMute }
                                 Txt { text: modelData.active ? "Conectada" : modelData.signal + " %"; font.pixelSize: m.barFsSm; color: modelData.active ? Theme.accent : Theme.textMute }
                             }

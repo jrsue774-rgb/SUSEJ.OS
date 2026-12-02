@@ -47,6 +47,7 @@ Item {
                 font.family: bc.bold ? Theme.font : Theme.fontThin
                 font.weight: bc.bold ? Font.Black : Font.Thin
                 font.pixelSize: bc.bold ? Math.round(bc.sz * 0.9) : bc.sz
+                font.features: ({ "tnum": 1 })
                 color: Theme.text
                 style: bc.bold ? Text.Normal : Text.Raised
                 styleColor: Theme.accentSoft

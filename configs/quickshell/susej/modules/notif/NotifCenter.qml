@@ -59,7 +59,7 @@ Glass {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 0
-                Txt { text: "No molestar"; font.pixelSize: m.barFs; font.weight: Font.Medium }
+                Txt { text: "No molestar"; font.pixelSize: m.barFs; font.weight: Font.DemiBold }
                 Txt {
                     Layout.fillWidth: true
                     text: Notifs.dnd ? "Solo se muestran avisos críticos" : "Los avisos aparecen en pantalla"

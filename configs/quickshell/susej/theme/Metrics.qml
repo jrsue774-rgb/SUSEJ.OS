@@ -28,9 +28,9 @@ QtObject {
                                       : Math.max(1.0, Math.min(1.25, w / 1920))
     function px(v) { return Math.round(v * u) }
 
-    readonly property int fs:   Math.max(11, px(13))
-    readonly property int fsSm: Math.max(10, px(11))
-    readonly property int fsLg: Math.max(13, px(16))
+    readonly property int fs:   Math.max(12, px(14))
+    readonly property int fsSm: Math.max(11, px(12))
+    readonly property int fsLg: Math.max(14, px(17))
     readonly property int gap:    compact ? 6 : px(10)
     readonly property int radius: compact ? 10 : px(16)
     readonly property int iconSz: Math.max(14, px(compact ? 16 : 19))
@@ -47,10 +47,10 @@ QtObject {
 
     // barra superior
     readonly property int barH:      Math.max(24, c(32, 38, 44))
-    readonly property int barFs:     Math.max(10, c(12, 12.5, 13))
-    readonly property int barFsSm:   Math.max(9,  c(11, 11, 11))
-    readonly property int barFsLg:   Math.max(11, c(12, 13.5, 15))      // hora
-    readonly property int barIcon:   Math.max(12, c(15, 16, 17))
+    readonly property int barFs:     Math.max(11, c(13.5, 14, 14.5))
+    readonly property int barFsSm:   Math.max(10, c(12, 12, 12))
+    readonly property int barFsLg:   Math.max(12, c(13.5, 15, 16))      // hora
+    readonly property int barIcon:   Math.max(13, c(16, 17, 18))
     readonly property int barRadius: c(10, 13, 14)
     readonly property int barPadX:   c(10, 12, 14)                      // relleno lateral de cada grupo
     readonly property int barSpace:  c(10, 15, 18)                      // separación entre indicadores

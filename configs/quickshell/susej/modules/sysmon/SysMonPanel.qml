@@ -50,7 +50,7 @@ Glass {
             RowLayout {
                 Layout.fillWidth: true
                 Ico { name: "pulse"; font.pixelSize: m.iconSz; color: Theme.accent }
-                Txt { text: "Monitor del sistema"; font.pixelSize: m.fsLg; font.weight: Font.Medium; Layout.fillWidth: true }
+                Txt { text: "Monitor del sistema"; font.pixelSize: m.fsLg; font.weight: Font.DemiBold; Layout.fillWidth: true }
                 Ico {
                     name: panel.closable ? "close" : (panel.showProcs ? "chevDown" : "chevRight")
                     font.pixelSize: m.iconSz - 2; color: hdr.containsMouse ? Theme.text : Theme.textDim

@@ -21,7 +21,7 @@ Rectangle {
         anchors.centerIn: parent
         text: chip.label
         font.pixelSize: chip.m.barFsSm + 1
-        font.weight: chip.selected ? Font.DemiBold : Font.Normal
+        font.weight: chip.selected ? Font.DemiBold : Font.Medium
         color: chip.selected ? "white" : Theme.textDim
     }
     MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: chip.clicked() }

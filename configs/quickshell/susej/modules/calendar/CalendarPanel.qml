@@ -149,7 +149,7 @@ Glass {
                         anchors.centerIn: parent
                         text: modelData.day
                         font.pixelSize: m.barFs
-                        font.weight: modelData.today ? Font.Bold : Font.Normal
+                        font.weight: modelData.today ? Font.Bold : Font.Medium
                         color: modelData.today ? "white"
                              : !modelData.inMonth ? Theme.textMute
                              : modelData.weekend ? Theme.textDim : Theme.text

@@ -20,6 +20,6 @@ RowLayout {
     Column {
         spacing: -2
         Txt { visible: m.wide; text: chip.label; font.pixelSize: m.barFsSm; color: Theme.textDim }
-        Txt { text: chip.value; font.pixelSize: m.wide ? m.barFs : m.barFsSm + 1; font.weight: Font.Medium; color: chip.valueColor }
+        Txt { text: chip.value; font.pixelSize: m.wide ? m.barFs : m.barFsSm + 1; font.weight: Font.DemiBold; color: chip.valueColor }
     }
 }
