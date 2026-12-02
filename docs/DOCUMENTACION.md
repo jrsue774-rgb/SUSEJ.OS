@@ -219,7 +219,7 @@ Desde el botón de ajustes/red/batería de la barra:
 - **Bluetooth**: activar/desactivar (`bluetoothctl`, con `rfkill unblock`).
 - **Batería**: porcentaje, estado y tiempo restante (UPower).
 
-Lo que no tiene herramienta o hardware dice **«No disponible»** con el motivo (en una VM:
+Lo que no tiene herramienta o hardware dice **«No disponible»** con el motivo (en Volumen distingue PipeWire parado, WirePlumber parado o «no hay ninguna salida de audio») (en una VM:
 brillo, Wi-Fi y normalmente Bluetooth). Solo consulta con el panel abierto.
 
 ![Controles rápidos con datos reales de la VM](capturas/etapa6-1366x768.png)
@@ -322,6 +322,11 @@ Idioma, teclado y hora de la ISO:
 - **Zona horaria: America/La_Paz** (`/etc/localtime` → `/usr/share/zoneinfo/America/La_Paz`).
   Los relojes de la shell usan `SystemClock` + hora local del sistema (comprobado: con
   otra `TZ` la vista previa muestra esa hora).
+
+Audio de la ISO: PipeWire, pipewire-pulse y WirePlumber como servicios de usuario activados en
+`airootfs/etc/systemd/user/` (arrancan con la sesión live); además el `.zprofile` los arranca
+explícitamente, se carga `snd_hda_intel` y se quita el silencio a ALSA. Diagnóstico:
+`susej-audio-diag`.
 
 Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprland
 (`susej.nogui` en la línea del kernel lo evita). En VM (`systemd-detect-virt`) se exporta

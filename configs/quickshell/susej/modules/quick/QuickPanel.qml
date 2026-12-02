@@ -77,7 +77,11 @@ Glass {
                 icon: !Quick.volAvailable || Quick.muted || Quick.volume === 0 ? "volOff" : Quick.volume < 0.34 ? "volLow" : Quick.volume < 0.67 ? "volMid" : "volHigh"
                 title: "Volumen"
                 available: Quick.volAvailable
-                reason: Quick.ready ? "No hay salida de audio de PipeWire (wpctl)." : "Leyendo…"
+                reason: !Quick.ready ? "Leyendo…"
+                      : !Quick.pwRunning ? "PipeWire no está en marcha (servicio de usuario pipewire)."
+                      : !Quick.wpRunning ? "WirePlumber no está en marcha: PipeWire no puede crear salidas de audio."
+                      : Quick.sinks === 0 ? "PipeWire funciona, pero no hay ninguna salida de audio: ¿la VM tiene dispositivo de sonido?"
+                      : "No hay salida de audio predeterminada (wpctl)."
                 status: Quick.muted ? "Silenciado · " + qp.pct(Quick.volume) : qp.pct(Quick.volume)
                 trailing: Rectangle {
                     width: muteTxt.implicitWidth + 18; height: 24; radius: 12

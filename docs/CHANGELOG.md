@@ -160,3 +160,8 @@
 ## 2026-12-01 — ISO de prueba -shell9 (-shell8 + arreglo de audio)
 - Versión `-shell9`. Shell idéntica a `configs/`; dentro del sistema construido: `modules-load.d/susej-audio.conf`, `susej-alsa-unmute.service` activado, `susej-audio-diag` (755) y `.zprofile` con el arranque de PipeWire/WirePlumber (`cmp`).
 - `out/susej-2026.12.01-shell9-x86_64.iso` (2 113 830 912 bytes). Copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `e9eda6c6e9af17b308905bb994be5169563aca153191e6fa0d601b75b58b56e0` igual en origen y copia. **Pendiente: prueba de audio en VM.**
+
+## 2026-12-02 — Audio: servicios de usuario explícitos y motivo claro en controles rápidos (sin ISO nueva)
+- Paquetes: `pipewire`, `pipewire-pulse`, `wireplumber` (y `pipewire-alsa`, `alsa-utils`) ya estaban en `packages.x86_64`; no faltaba ninguno.
+- Enlaces: hasta ahora no estaban en el perfil; los creaba al construir el hook de presets de systemd (`90-systemd.preset`), y solo como sockets. Ahora están explícitos en `airootfs/etc/systemd/user/`: `sockets.target.wants/{pipewire,pipewire-pulse}.socket`, `pipewire.service.wants/wireplumber.service`, `pipewire-session-manager.service` → wireplumber, y `default.target.wants/{pipewire,pipewire-pulse,wireplumber}.service` para que arranquen al iniciar la sesión live (no solo al primer uso).
+- Controles rápidos › Volumen: el motivo de «No disponible» distingue PipeWire parado, WirePlumber parado o «PipeWire funciona pero no hay ninguna salida de audio» (cuenta las salidas con `wpctl status`); probado con un `wpctl` simulado sin salidas.

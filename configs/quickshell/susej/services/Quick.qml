@@ -25,6 +25,9 @@ Singleton {
     property bool volAvailable: false
     property real volume: 0                 // 0..1 (puede pasar de 1 si otra app lo subió)
     property bool muted: false
+    property bool pwRunning: false          // proceso pipewire en marcha
+    property bool wpRunning: false          // proceso wireplumber en marcha
+    property int sinks: 0                   // salidas de audio que ve PipeWire
     // brillo
     property bool briAvailable: false
     property int brightness: 0              // %
@@ -56,6 +59,9 @@ Singleton {
         id: reader
         command: ["sh", "-c", `
             v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null) && echo "VOL:$v" || echo "VOL:NA"
+            pgrep -x pipewire >/dev/null && echo "PWR:1" || echo "PWR:0"
+            pgrep -x wireplumber >/dev/null && echo "WPR:1" || echo "WPR:0"
+            echo "SNK:$(wpctl status 2>/dev/null | awk '/Sinks:/{f=1;next} /Sources:|Filters:|Streams:/{f=0} f && /[0-9]+\./{c++} END{print c+0}')"
             b=$(brightnessctl -m -c backlight 2>/dev/null | head -n1) && [ -n "$b" ] && echo "BRI:$b" || echo "BRI:NA"
             if command -v nmcli >/dev/null 2>&1; then
                 echo "NM:1"
@@ -85,7 +91,10 @@ Singleton {
                 var mm = /Volume:\s*([0-9.]+)(\s*\[MUTED\])?/.exec(v);
                 root.volAvailable = !!mm;
                 if (mm) { root.volume = parseFloat(mm[1]); root.muted = !!mm[2]; }
-            } else if (k === "BRI") {
+            } else if (k === "PWR") root.pwRunning = v === "1";
+            else if (k === "WPR") root.wpRunning = v === "1";
+            else if (k === "SNK") root.sinks = parseInt(v) || 0;
+            else if (k === "BRI") {
                 // «intel_backlight,backlight,12000,50%,24000»
                 var f = v.split(",");
                 root.briAvailable = v !== "NA" && f.length >= 4;
