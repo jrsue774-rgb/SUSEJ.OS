@@ -1,0 +1,43 @@
+// SUSEJ — fastfetch con logo propio (ASCII original, CC0).
+// Colores de susej-shell: $1 azul eléctrico #2f7bff, $2 rojo #ff2d55, $3 texto tenue #a9b3d9.
+// Se muestra al abrir kitty (~/.zshrc). Logo de 30 columnas: cabe en una terminal pequeña.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/susej.txt",
+        "color": {
+            "1": "38;2;47;123;255",
+            "2": "38;2;255;45;85",
+            "3": "38;2;169;179;217"
+        },
+        "padding": { "top": 1, "left": 1, "right": 3 }
+    },
+    "display": {
+        "separator": "  ",
+        "color": {
+            "keys": "38;2;47;123;255",
+            "title": "38;2;255;45;85"
+        }
+    },
+    "modules": [
+        "title",
+        "separator",
+        { "type": "os",       "key": "Sistema" },
+        { "type": "kernel",   "key": "Kernel" },
+        { "type": "uptime",   "key": "Encendido" },
+        { "type": "packages", "key": "Paquetes" },
+        { "type": "shell",    "key": "Shell" },
+        { "type": "wm",       "key": "Escritorio" },
+        { "type": "terminal", "key": "Terminal" },
+        { "type": "cpu",      "key": "CPU" },
+        { "type": "gpu",      "key": "GPU" },
+        { "type": "memory",   "key": "Memoria" },
+        { "type": "disk",     "key": "Disco" },
+        { "type": "localip",  "key": "IP local" },
+        { "type": "battery",  "key": "Batería" },
+        { "type": "locale",   "key": "Idioma" },
+        "break",
+        "colors"
+    ]
+}

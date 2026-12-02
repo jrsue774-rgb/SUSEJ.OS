@@ -118,3 +118,9 @@
 ## 2026-12-01 — ISO de prueba -shell6 (-shell5 + zip)
 - Versión `-shell6`. Copia de la shell en el perfil idéntica a `configs/`; `zip` instalado (`/usr/bin/zip`); `localtime` → America/La_Paz.
 - `out/susej-2026.12.01-shell6-x86_64.iso` (2 099 118 080 bytes; mismo tamaño que `-shell5` por el redondeo de bloques). Copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `06e8d02329e42aeda8eb973f174b38e321f9e6f1d1dd99de5249b66b7559f691` igual en origen y copia. **Pendiente: prueba en VM.**
+
+## 2026-12-01 — fastfetch con logo de SUSEJ (sin ISO nueva)
+- `airootfs/root/.config/fastfetch/susej.txt`: logo ASCII original (CC0) con «SUSEJ» en bloques, azul eléctrico `#2f7bff`, acento rojo `#ff2d55` en la J y línea roja, lema «Your desktop, your style» en pequeño y texto tenue. 30 columnas × 6 líneas (cabe en una terminal pequeña de VM).
+- `airootfs/root/.config/fastfetch/config.jsonc`: logo `type: file` con colores ANSI truecolor, claves en español (Sistema, Kernel, Encendido, Paquetes, Shell, Escritorio, Terminal, CPU, GPU, Memoria, Disco, IP local, Batería, Idioma) y paleta de colores. JSON validado.
+- `airootfs/root/.zshrc`: ejecuta fastfetch al abrir kitty (solo si `KITTY_WINDOW_ID`; no en la TTY ni en shells anidadas).
+- Vista previa renderizada con los colores exactos: `docs/capturas/fastfetch-logo-vista-previa.png`. **No probado con fastfetch real** (no está instalado en el PC de desarrollo y no se descargó para ejecutarlo fuera de pacman): pendiente de comprobar en la VM.
