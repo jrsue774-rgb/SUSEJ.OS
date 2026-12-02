@@ -124,3 +124,7 @@
 - `airootfs/root/.config/fastfetch/config.jsonc`: logo `type: file` con colores ANSI truecolor, claves en español (Sistema, Kernel, Encendido, Paquetes, Shell, Escritorio, Terminal, CPU, GPU, Memoria, Disco, IP local, Batería, Idioma) y paleta de colores. JSON validado.
 - `airootfs/root/.zshrc`: ejecuta fastfetch al abrir kitty (solo si `KITTY_WINDOW_ID`; no en la TTY ni en shells anidadas).
 - Vista previa renderizada con los colores exactos: `docs/capturas/fastfetch-logo-vista-previa.png`. **No probado con fastfetch real** (no está instalado en el PC de desarrollo y no se descargó para ejecutarlo fuera de pacman): pendiente de comprobar en la VM.
+
+## 2026-12-01 — ISO de prueba -shell7 (-shell6 + logo SUSEJ en fastfetch)
+- Versión `-shell7`. Shell idéntica a `configs/`; `susej.txt`, `config.jsonc` y `.zshrc` de fastfetch verificados dentro del sistema construido (`cmp`).
+- `out/susej-2026.12.01-shell7-x86_64.iso` (2 099 118 080 bytes). Copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `4db51c2d87d28adae67d9094510a10cb84e613bb40c02c6a96cd87c239d719bc` igual en origen y copia. **Pendiente: prueba en VM** (incluido fastfetch real).
