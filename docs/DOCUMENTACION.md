@@ -338,8 +338,7 @@ Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprl
 activado), `firefox-i18n-es-es`. Herramientas de terminal: `git`, `nano`, `neovim`, `btop`,
 `fastfetch`, `curl`, `wget`, `unzip`, `zip`, `7zip` (sustituye a `p7zip`), `tree`, `fzf`, `ripgrep`,
 `bat`, `tmux`, y de la lista base de releng `openssh`, `rsync`, `man-db`, `man-pages`.
-`matugen` (colores dinámicos). Fuentes CJK para japonés/chino: **pendiente de decidir**
-(`noto-fonts-cjk` 299 MiB o `wqy-zenhei` 16 MiB). `wofi` se quitó en la etapa 5.
+`matugen` (colores dinámicos) y `wqy-zenhei` (fuente para el reloj en japonés y chino). `wofi` se quitó en la etapa 5.
 
 ### Código y recursos de terceros (`configs/quickshell/susej/THIRD-PARTY.md`)
 

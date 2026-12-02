@@ -145,3 +145,4 @@
 - Vista previa: no escribe estado en `$HOME` salvo `SUSEJ_PREVIEW_WRITE=1` (pruebas con HOME temporal, borrado al terminar).
 - ISO: + `matugen` (extra 4.2.0, 11,4 MiB instalado). **Fuentes CJK no añadidas** (pendiente de decisión): `noto-fonts-cjk` 298,8 MiB instalado / 188,7 MiB descarga; alternativa `wqy-zenhei` 16,0 MiB / 7,5 MiB. Sin ellas, japonés y chino se ven como cuadrados (comprobado en la vista previa).
 - Capturas: `color-verde-1366x768`, `color-naranja-calendario-800x600`, `color-noche-ajustes-1920x1080`, `reloj-negrita-ingles-1366x768`, `tema-fijo-800x600`, `carrusel-{800x600,1366x768,1920x1080}`, `calendario-1920x1080` (fondos de colores de prueba generados en un HOME temporal, no incluidos).
+- Fuente CJK elegida por el usuario: **`wqy-zenhei`** añadida a `packages.x86_64` (16 MiB instalado, ≈ +8 MB de ISO) para japonés y chino. Total 175 paquetes.
