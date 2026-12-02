@@ -110,3 +110,7 @@
 - Confirmado antes de construir (código + captura 800×600): logo «S», barra/dock pequeños en compacto, energía cierra el monitor (un panel a la vez), «Cerrar» con clic derecho en el dock.
 - Versión `-shell5`. Copia de la shell en el perfil idéntica a `configs/` (`diff -r`). Paquetes nuevos instalados (firefox-i18n-es-es, git, neovim, btop, fastfetch, wget, unzip, 7zip, tree, fzf, ripgrep, bat). En el sistema construido: `localtime` → America/La_Paz, `LANG=es_ES.UTF-8`, `locale.gen` propio (el de glibc como .pacnew), política de Firefox y `susej-locale.service` activado.
 - `out/susej-2026.12.01-shell5-x86_64.iso` (2 099 118 080 bytes), copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `b626eb35e58afc8a4c1a53fd1ea212fcaad3bc665aaba9cb65c5943c4cb12957` igual en origen y copia. **Pendiente: prueba en VM.**
+
+## 2026-12-01 — Paquete zip (sin ISO nueva)
+- Pedidos: openssh, rsync, zip, man-db, man-pages. Ya estaban en `packages.x86_64` (lista base de releng) e instalados en `-shell5`: `openssh`, `rsync`, `man-db`, `man-pages`.
+- **Añadido: `zip`** (extra, 3.0-14; depende de `bzip2`, ya incluido). Tamaño instalado 567 KiB (descarga 174 KiB): la ISO crece ≈ 0,2 MB (squashfs zstd-3). Total 173 paquetes.

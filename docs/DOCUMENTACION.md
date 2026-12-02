@@ -71,7 +71,7 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 susej/
 ├── AGENTS.md                reglas y estado del proyecto
 ├── archiso/                 perfil de Archiso (copia de releng)
-│   ├── packages.x86_64      paquetes de la ISO (156)
+│   ├── packages.x86_64      paquetes de la ISO (173)
 │   ├── profiledef.sh        nombre (susej) y versión de la ISO
 │   ├── efiboot/, syslinux/, grub/   entradas de arranque (incl. «SUSEJ VirtualBox (noapic)»)
 │   └── airootfs/root/       .zprofile (Hyprland en tty1) y .config/hypr/hyprland.lua
@@ -307,8 +307,8 @@ Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprl
 `ttf-nerd-fonts-symbols`, `papirus-icon-theme`, `wl-clipboard`, `grim`, `slurp`,
 `virtualbox-guest-utils`, `brightnessctl`, `bluez`, `bluez-utils` (etapa 6; `bluetooth.service`
 activado), `firefox-i18n-es-es`. Herramientas de terminal: `git`, `nano`, `neovim`, `btop`,
-`fastfetch`, `curl`, `wget`, `unzip`, `7zip` (sustituye a `p7zip`), `tree`, `fzf`, `ripgrep`,
-`bat`, `tmux`. `wofi` se quitó en la etapa 5.
+`fastfetch`, `curl`, `wget`, `unzip`, `zip`, `7zip` (sustituye a `p7zip`), `tree`, `fzf`, `ripgrep`,
+`bat`, `tmux`, y de la lista base de releng `openssh`, `rsync`, `man-db`, `man-pages`. `wofi` se quitó en la etapa 5.
 
 ### Código y recursos de terceros (`configs/quickshell/susej/THIRD-PARTY.md`)
 
