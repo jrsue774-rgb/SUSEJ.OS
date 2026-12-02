@@ -146,3 +146,7 @@
 - ISO: + `matugen` (extra 4.2.0, 11,4 MiB instalado). **Fuentes CJK no añadidas** (pendiente de decisión): `noto-fonts-cjk` 298,8 MiB instalado / 188,7 MiB descarga; alternativa `wqy-zenhei` 16,0 MiB / 7,5 MiB. Sin ellas, japonés y chino se ven como cuadrados (comprobado en la vista previa).
 - Capturas: `color-verde-1366x768`, `color-naranja-calendario-800x600`, `color-noche-ajustes-1920x1080`, `reloj-negrita-ingles-1366x768`, `tema-fijo-800x600`, `carrusel-{800x600,1366x768,1920x1080}`, `calendario-1920x1080` (fondos de colores de prueba generados en un HOME temporal, no incluidos).
 - Fuente CJK elegida por el usuario: **`wqy-zenhei`** añadida a `packages.x86_64` (16 MiB instalado, ≈ +8 MB de ISO) para japonés y chino. Total 175 paquetes.
+
+## 2026-12-01 — ISO de prueba -shell8 (Matugen, calendario, reloj, carrusel, wqy-zenhei)
+- Versión `-shell8`. Shell idéntica a `configs/`; `matugen` (`/usr/bin/matugen`) y `wqy-zenhei` instalados.
+- `out/susej-2026.12.01-shell8-x86_64.iso` (2 113 830 912 bytes, +14,7 MB respecto a -shell7). Copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `173040ce001d8662e26b6e9cf3a4b6741bbfb40fcc9294a768f8f79a30c90b05` igual en origen y copia. **Pendiente: prueba en VM.**
