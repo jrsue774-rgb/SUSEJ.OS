@@ -53,13 +53,11 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 
 | ISO | Contenido | Estado |
 |---|---|---|
-| `out/susej-2026.12.01-shell7-x86_64.iso` (2,1 GB, sha256 `4db51c2d…19bc`) | `-shell6` + logo de SUSEJ en fastfetch al abrir kitty | Copiada a Windows. **Pendiente: prueba en VM.** |
-| `susej-2026.12.01-shell6-x86_64.iso` (2,1 GB, sha256 `06e8d023…f691`) | `-shell5` + `zip` | Copiada a Windows. **Pendiente: prueba en VM.** |
-| `susej-2026.12.01-shell5-x86_64.iso` (2,1 GB, sha256 `b626eb35…2957`) | `-shell4` + español, America/La_Paz, herramientas de terminal, atajos de captura/volumen/brillo, fondos propios | Copiada a Windows. **Pendiente: prueba en VM.** |
-| `susej-2026.12.01-shell4-x86_64.iso` (2,0 GB, sha256 `b19b4a85…4f32`) | Etapas 1-6: incluye lanzador (sin wofi) y controles rápidos | Copiada a Windows. **Pendiente: prueba en VM.** |
-| `susej-2026.12.01-shell3-x86_64.iso` (sha256 `4b80dfea…690e`) | Hasta la etapa 4 (notificaciones) + tamaños por breakpoint + arreglo de ventanas | Copiada a Windows. **Pendiente: prueba en VM.** |
-| `susej-2026.12.01-shell2-x86_64.iso` | Logo «S», paneles exclusivos, cerrar desde el dock, fondos | Probada en VM: tamaños aún grandes, Firefox desbordaba |
-| `susej-2026.12.01-shell-x86_64.iso` | Etapas 1-3 | Probada en VM: funciona |
+| `out/susej-2026.12.01-shell7-x86_64.iso` (2,1 GB, sha256 `4db51c2d…19bc`) | `-shell6` + logo de SUSEJ en fastfetch al abrir kitty | En `out/` y en Windows. **Pendiente: prueba en VM.** |
+| `out/susej-2026.12.01-shell6-x86_64.iso` (2,1 GB, sha256 `06e8d023…f691`) | Etapas 1-6 + español, America/La_Paz, herramientas, atajos, fondos propios, zip | En `out/` y en Windows. **Pendiente: prueba en VM.** |
+
+Las ISOs anteriores (`-shell` … `-shell5`, `-hyprland`, base y las del 30-nov) se borraron el
+2026-12-01 a petición del usuario; su historia está en el CHANGELOG.
 
 > Desde `-shell4` la ISO incluye el lanzador (Super+D) y los controles rápidos, y ya no lleva `wofi`.
 

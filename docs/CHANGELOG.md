@@ -128,3 +128,10 @@
 ## 2026-12-01 — ISO de prueba -shell7 (-shell6 + logo SUSEJ en fastfetch)
 - Versión `-shell7`. Shell idéntica a `configs/`; `susej.txt`, `config.jsonc` y `.zshrc` de fastfetch verificados dentro del sistema construido (`cmp`).
 - `out/susej-2026.12.01-shell7-x86_64.iso` (2 099 118 080 bytes). Copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `4db51c2d87d28adae67d9094510a10cb84e613bb40c02c6a96cd87c239d719bc` igual en origen y copia. **Pendiente: prueba en VM** (incluido fastfetch real).
+
+## 2026-12-01 — Limpieza de ISOs (autorizada por el usuario)
+- Se conservan solo `susej-2026.12.01-shell6-x86_64.iso` y `susej-2026.12.01-shell7-x86_64.iso` (en `out/` y en `susej_compartido`).
+- Borradas en `out/`: archlinux-2026.12.01 (base), -hyprland, -shell, -shell2, -shell3, -shell4, -shell5 (≈ 14,5 GB).
+- Borradas en `susej_compartido`: susej-20261130 (normal, completa, vm), susej-base-20261201, -hyprland, -shell, -shell2…-shell5 (≈ 21,4 GB).
+- Borrado `work/` (temporales de mkarchiso, 6,7 GB; se regenera al construir).
+- Conservados en Windows: crear-vm-wayland.cmd, FIX-HYPRLAND.txt, susej.bundle, susej-diag.txt, ui-patch/.
