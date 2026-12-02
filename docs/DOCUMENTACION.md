@@ -54,7 +54,8 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 
 | ISO | Contenido | Estado |
 |---|---|---|
-| `out/susej-2026.12.01-shell9-x86_64.iso` (2,1 GB, sha256 `e9eda6c6…56e0`) | `-shell8` + arreglo de audio (snd_hda_intel, unmute, PipeWire en la sesión de root, `susej-audio-diag`) | En `out/` y en Windows. **Pendiente: prueba en VM.** |
+| `out/susej-2026.12.02-shell10-x86_64.iso` (2,1 GB, sha256 `f02e7108…f98c`) | `-shell9` + servicios de audio activados en la sesión live, motivo claro en Volumen, tipografía Inter Medium con cifras tabulares | En `out/` y en Windows. **Pendiente: prueba en VM.** |
+| `susej-2026.12.01-shell9-x86_64.iso` (2,1 GB, sha256 `e9eda6c6…56e0`) | `-shell8` + arreglo de audio (snd_hda_intel, unmute, PipeWire en la sesión de root, `susej-audio-diag`) | En `out/` y en Windows. **Pendiente: prueba en VM.** |
 | `susej-2026.12.01-shell8-x86_64.iso` (2,1 GB, sha256 `173040ce…0b05`) | `-shell7` + colores dinámicos (Matugen), calendario, idioma y estilo del reloj, carrusel de fondos, fuente `wqy-zenhei` | En `out/` y en Windows. **Pendiente: prueba en VM.** |
 | `susej-2026.12.01-shell7-x86_64.iso` (2,1 GB, sha256 `4db51c2d…19bc`) | `-shell6` + logo de SUSEJ en fastfetch al abrir kitty | En `out/` y en Windows. **Pendiente: prueba en VM.** |
 | `susej-2026.12.01-shell6-x86_64.iso` (2,1 GB, sha256 `06e8d023…f691`) | Etapas 1-6 + español, America/La_Paz, herramientas, atajos, fondos propios, zip | En `out/` y en Windows. **Pendiente: prueba en VM.** |

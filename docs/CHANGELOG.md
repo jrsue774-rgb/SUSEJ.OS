@@ -171,3 +171,7 @@
 - `widgets/Txt.qml`: peso **Medium (500)** por defecto y `font.features: { tnum: 1 }` (cifras de ancho fijo: hora y porcentajes no se mueven); también en el reloj grande. SemiBold en títulos y números importantes (valores de CPU/RAM/temperatura de la barra, «Monitor del sistema», «No molestar»; los que ya eran DemiBold se mantienen); escritorio actual en Bold; textos que eran Normal → Medium (escritorios, calendario, botones, redes Wi-Fi).
 - `theme/Metrics.qml`, +1…2 px por breakpoint: `barFs` c(12,12.5,13)→c(13.5,14,14.5) (mín. 11), `barFsSm` 11→12 (mín. 10), `barFsLg` c(12,13.5,15)→c(13.5,15,16), `barIcon` +1, `fs` 13→14, `fsSm` 11→12, `fsLg` 16→17. Ejemplos: barra a 800×600 10→11 px, a 1366×768 11→12 px, a 1920×1080 13→15 px.
 - Capturas `docs/capturas/tipografia-{800x600,1024x600,1366x768,1920x1080}{,-quick,-notifcenter}.png`: sin textos cortados ni superpuestos (a 800×600 «Sin reproducción» se abrevia, como antes).
+
+## 2026-12-02 — ISO de prueba -shell10 (audio en la sesión live + tipografía)
+- Versión `-shell10`. Shell idéntica a `configs/` (con la tipografía nueva: `tnum` en `Txt.qml`); `default.target.wants` de usuario con `pipewire`, `pipewire-pulse` y `wireplumber` dentro del sistema construido.
+- `out/susej-2026.12.02-shell10-x86_64.iso` (2 113 830 912 bytes). Copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `f02e7108a0a1ce6467e9eea525fc24013b6e9d495def535de4d70941db97f98c` igual en origen y copia. **Pendiente: prueba en VM.**
