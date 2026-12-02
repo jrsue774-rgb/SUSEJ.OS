@@ -17,7 +17,7 @@ Glass {
     readonly property int listH: Notifs.history.length === 0 ? empty.implicitHeight + 30 : list.contentHeight
     radius: m.radius
     glow: true
-    color: Qt.rgba(0.03, 0.05, 0.16, 0.97)
+    color: Theme.panel
 
     RowLayout {
         id: header
@@ -49,7 +49,7 @@ Glass {
         anchors { left: parent.left; right: parent.right; top: header.bottom; margins: nc.pad }
         implicitHeight: dndInner.implicitHeight + 14
         radius: m.barRadius
-        color: Notifs.dnd ? Qt.rgba(0.54, 0.24, 1, 0.18) : Theme.glassHi
+        color: Notifs.dnd ? Theme.a(Theme.accent2, 0.18) : Theme.glassHi
         border.width: 1; border.color: Notifs.dnd ? Theme.accent2 : Theme.stroke
         RowLayout {
             id: dndInner

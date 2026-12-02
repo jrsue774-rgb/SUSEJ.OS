@@ -70,7 +70,7 @@ Item {
             Layout.preferredWidth: Math.round(m.barH * 0.7); Layout.preferredHeight: Layout.preferredWidth
             radius: width / 2
             color: Theme.accent
-            Rectangle { z: -1; anchors.centerIn: parent; width: parent.width + 8; height: width; radius: width / 2; color: Qt.rgba(0.18, 0.48, 1, 0.25) }
+            Rectangle { z: -1; anchors.centerIn: parent; width: parent.width + 8; height: width; radius: width / 2; color: Theme.accentSoft }
             Ico {
                 anchors.centerIn: parent
                 anchors.horizontalCenterOffset: Media.playing ? 0 : 1

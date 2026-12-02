@@ -31,7 +31,7 @@ Item {
         color: "white"
         visible: sl.enabled
         border.width: ma.containsMouse || ma.pressed ? 3 : 0
-        border.color: Qt.rgba(0.18, 0.48, 1, 0.5)
+        border.color: Theme.a(Theme.accent, 0.5)
     }
     Timer {
         id: throttle; interval: 100

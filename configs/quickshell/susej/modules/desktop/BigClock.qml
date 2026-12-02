@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.theme
+import qs.services
 import qs.widgets
 
 // Reloj grande central: hora, día, fecha y lema. Se escala para caber en el
@@ -10,11 +11,22 @@ Item {
     required property var m
 
     SystemClock { id: clk; precision: SystemClock.Minutes }
-    readonly property var loc: Qt.locale(Config.locale)
+    readonly property var loc: Qt.locale(Settings.clockLocale)
+    readonly property bool cjk: Settings.clockLang === "ja" || Settings.clockLang === "zh"
+    readonly property bool bold: Settings.clockStyle === "negrita"
+    readonly property string hm: Config.use24h ? Qt.formatTime(clk.date, "HH:mm") : Qt.formatTime(clk.date, "h:mm AP").split(" ")[0]
     readonly property int sz: m.clockSize
 
     // escala de ajuste al hueco disponible
     readonly property real fit: Math.min(1, width / Math.max(1, col.implicitWidth), height / Math.max(1, col.implicitHeight))
+
+    // clic en el reloj → calendario
+    MouseArea {
+        anchors.centerIn: col
+        width: col.width * bc.fit; height: col.height * bc.fit
+        cursorShape: Qt.PointingHandCursor
+        onClicked: ShellState.toggle("calendar")
+    }
 
     Column {
         id: col
@@ -25,15 +37,19 @@ Item {
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: Math.round(bc.sz * 0.06)
+            // estilo «fino»: dígitos finos · «negrita»: horas gruesas y minutos en el color de acento
             Text {
                 id: time
-                text: Config.use24h ? Qt.formatTime(clk.date, "HH:mm") : Qt.formatTime(clk.date, "h:mm AP").split(" ")[0]
-                font.family: Theme.fontThin
-                font.weight: Font.Thin
-                font.pixelSize: bc.sz
+                textFormat: Text.StyledText
+                text: bc.bold
+                    ? bc.hm.split(":")[0] + "<font color='" + Theme.accent + "'>:" + bc.hm.split(":")[1] + "</font>"
+                    : bc.hm
+                font.family: bc.bold ? Theme.font : Theme.fontThin
+                font.weight: bc.bold ? Font.Black : Font.Thin
+                font.pixelSize: bc.bold ? Math.round(bc.sz * 0.9) : bc.sz
                 color: Theme.text
-                style: Text.Raised
-                styleColor: Qt.rgba(0.18, 0.48, 1, 0.35)
+                style: bc.bold ? Text.Normal : Text.Raised
+                styleColor: Theme.accentSoft
             }
             Text {
                 visible: !Config.use24h
@@ -46,10 +62,10 @@ Item {
         }
         Txt {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: clk.date.toLocaleDateString(bc.loc, "dddd").toUpperCase()
+            text: bc.cjk ? clk.date.toLocaleDateString(bc.loc, "dddd") : clk.date.toLocaleDateString(bc.loc, "dddd").toUpperCase()
             font.pixelSize: Math.round(bc.sz * 0.2)
-            font.letterSpacing: Math.round(bc.sz * 0.13)
-            font.weight: Font.Light
+            font.letterSpacing: bc.cjk ? Math.round(bc.sz * 0.04) : Math.round(bc.sz * 0.13)
+            font.weight: bc.bold ? Font.DemiBold : Font.Light
         }
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -62,7 +78,8 @@ Item {
                 Txt {
                     id: dateTxt
                     anchors.centerIn: parent
-                    text: clk.date.toLocaleDateString(bc.loc, "dd MMMM yyyy").toUpperCase()
+                    text: bc.cjk ? Qt.formatDate(clk.date, "yyyy年M月d日")
+                                 : clk.date.toLocaleDateString(bc.loc, "dd MMMM yyyy").toUpperCase()
                     font.pixelSize: Math.round(bc.sz * 0.12)
                     font.letterSpacing: 2
                 }

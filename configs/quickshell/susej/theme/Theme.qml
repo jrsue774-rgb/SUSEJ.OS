@@ -7,18 +7,52 @@ import Quickshell
 Singleton {
     id: root
 
-    // --- colores (tema fijo SUSEJ: azul profundo, negro, azul eléctrico; acentos rojo/violeta)
-    readonly property color bg:        "#05081a"
-    readonly property color glass:     Qt.rgba(0.03, 0.05, 0.16, 0.62)   // fondo de paneles
-    readonly property color glassHi:   Qt.rgba(0.10, 0.16, 0.42, 0.55)   // hover / seleccionado
-    readonly property color stroke:    Qt.rgba(0.36, 0.52, 1.0, 0.28)    // borde de cristal
-    readonly property color strokeHi:  Qt.rgba(0.36, 0.60, 1.0, 0.75)
-    readonly property color accent:    "#2f7bff"     // azul eléctrico
-    readonly property color accent2:   "#8a3dff"     // violeta
-    readonly property color danger:    "#ff2d55"     // rojo
-    readonly property color text:      "#eef2ff"
-    readonly property color textDim:   "#a9b3d9"
-    readonly property color textMute:  "#6d77a3"
+    // --- colores
+    // Tema fijo SUSEJ: azul profundo, negro, azul eléctrico; acentos rojo/violeta.
+    // Colores dinámicos: paleta de Matugen del fondo actual (theme/Matugen.qml), si el
+    // ajuste está activo y hay paleta. El cambio entre paletas es una transición suave.
+    readonly property bool dynamic: Settings.dynamicColors && Matugen.colors !== null
+    // color de la paleta dinámica o, si no hay, el fijo (lectura en un solo paso: sin nulos)
+    function pick(name, fixed) { var q = Matugen.colors; return Settings.dynamicColors && q && q[name] ? q[name] : fixed; }
+    // mismo color con otra transparencia (acepta color o texto; nunca devuelve undefined)
+    function a(c, alpha) {
+        var q = (typeof c === "string") ? Qt.color(c) : c;
+        if (!q || q.r === undefined) return Qt.rgba(0, 0, 0, alpha);
+        return Qt.rgba(q.r, q.g, q.b, alpha);
+    }
+
+    property color bg:       pick("bg", "#05081a")
+    property color glassBase: pick("glass", Qt.rgba(0.03, 0.05, 0.16, 1))
+    property color glassHiBase: pick("glassHi", Qt.rgba(0.10, 0.16, 0.42, 1))
+    property color strokeBase: pick("stroke", Qt.rgba(0.36, 0.56, 1.0, 1))
+    property color accent:   pick("accent", "#2f7bff")      // azul eléctrico
+    property color accent2:  pick("accent2", "#8a3dff")     // violeta
+    property color text:     pick("text", "#eef2ff")
+    property color textDim:  pick("textDim", "#a9b3d9")
+    property color textMute: pick("textMute", "#6d77a3")
+    readonly property color danger: "#ff2d55"                    // rojo (avisos): siempre fijo
+
+    readonly property int colorAnim: 700
+    Behavior on bg { ColorAnimation { duration: root.colorAnim } }
+    Behavior on glassBase { ColorAnimation { duration: root.colorAnim } }
+    Behavior on glassHiBase { ColorAnimation { duration: root.colorAnim } }
+    Behavior on strokeBase { ColorAnimation { duration: root.colorAnim } }
+    Behavior on accent { ColorAnimation { duration: root.colorAnim } }
+    Behavior on accent2 { ColorAnimation { duration: root.colorAnim } }
+    Behavior on text { ColorAnimation { duration: root.colorAnim } }
+    Behavior on textDim { ColorAnimation { duration: root.colorAnim } }
+    Behavior on textMute { ColorAnimation { duration: root.colorAnim } }
+
+    // derivados (transparencias)
+    readonly property color glass:     a(glassBase, 0.62)    // fondo de paneles
+    readonly property color glassHi:   a(glassHiBase, 0.55)  // hover / seleccionado
+    readonly property color panel:     a(glassBase, 0.97)    // paneles flotantes casi opacos
+    readonly property color stroke:    a(strokeBase, 0.28)   // borde de cristal
+    readonly property color strokeHi:  a(strokeBase, 0.75)
+    readonly property color accentSoft: a(accent, 0.22)      // halo / resplandor del acento
+    readonly property color accentFaint: a(accent, 0.12)
+    readonly property color dangerSoft: a(danger, 0.25)
+    readonly property color dangerTile: "#3a0d1f"
 
     // --- tipografía
     readonly property string font:     "Inter"
@@ -64,6 +98,7 @@ Singleton {
         code: "\u{f0169}",
         pulse: "\u{f0430}",
         chevRight: "\u{f054}",
+        chevLeft: "\u{f053}",
         close: "\u{f0156}",
         up: "\u{f005d}",
         down: "\u{f0045}",

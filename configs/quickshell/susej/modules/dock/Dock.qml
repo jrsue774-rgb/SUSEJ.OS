@@ -91,7 +91,7 @@ Item {
                     Rectangle {
                         anchors.centerIn: icon
                         width: icon.width + 10; height: width; radius: width * 0.3
-                        color: Qt.rgba(0.18, 0.48, 1, 0.22)
+                        color: Theme.accentSoft
                         opacity: cellItem.dist === 0 ? 1 : 0
                         scale: cellItem.zoom
                         Behavior on opacity { NumberAnimation { duration: Theme.animFast } }

@@ -28,7 +28,7 @@ RowLayout {
             Rectangle {
                 visible: cur; z: -1; anchors.centerIn: parent
                 width: parent.width + 8; height: parent.height + 8; radius: parent.radius + 4
-                color: Qt.rgba(0.18, 0.48, 1, 0.25)
+                color: Theme.accentSoft
             }
             Txt {
                 anchors.centerIn: parent

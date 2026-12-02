@@ -1,0 +1,58 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+// SUSEJ — ajustes del usuario guardados en ~/.config/susej/settings.json
+//   dynamicColors  true = colores del fondo (Matugen) · false = tema fijo SUSEJ
+//   clockLang      "es" (por defecto), "en", "ja", "zh" — idioma del día y la fecha
+//   clockStyle     "fino" (por defecto) o "negrita"
+Singleton {
+    id: root
+    readonly property string file: (Quickshell.env("HOME") || "") + "/.config/susej/settings.json"
+
+    property bool dynamicColors: true
+    property string clockLang: "es"
+    property string clockStyle: "fino"
+    property bool loaded: false
+
+    readonly property var langs: [
+        { id: "es", label: "Español", locale: "es_ES" },
+        { id: "en", label: "English", locale: "en_US" },
+        { id: "ja", label: "Japonés", locale: "ja_JP" },
+        { id: "zh", label: "Chino",   locale: "zh_CN" }
+    ]
+    readonly property var styles: [
+        { id: "fino", label: "Fino" },
+        { id: "negrita", label: "Negrita" }
+    ]
+    readonly property string clockLocale: {
+        for (var i = 0; i < langs.length; i++) if (langs[i].id === clockLang) return langs[i].locale;
+        return "es_ES";
+    }
+
+    function save() {
+        if (!root.loaded || !Config.canWrite) return;   // no pisar el archivo antes de leerlo
+        var t = JSON.stringify({ dynamicColors: root.dynamicColors, clockLang: root.clockLang, clockStyle: root.clockStyle }, null, 2);
+        Quickshell.execDetached(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf "%s\\n" "$2" > "$1"', "sh", root.file, t]);
+    }
+    function setDynamic(v) { root.dynamicColors = v; root.save(); }
+    function setClockLang(v) { root.clockLang = v; root.save(); }
+    function setClockStyle(v) { root.clockStyle = v; root.save(); }
+
+    FileView {
+        path: root.file
+        printErrors: false
+        onLoaded: {
+            try {
+                var o = JSON.parse(text());
+                if (typeof o.dynamicColors === "boolean") root.dynamicColors = o.dynamicColors;
+                if (["es", "en", "ja", "zh"].indexOf(o.clockLang) >= 0) root.clockLang = o.clockLang;
+                if (["fino", "negrita"].indexOf(o.clockStyle) >= 0) root.clockStyle = o.clockStyle;
+            } catch (e) {}
+            root.loaded = true;
+        }
+        onLoadFailed: root.loaded = true     // sin archivo: valores por defecto
+    }
+}

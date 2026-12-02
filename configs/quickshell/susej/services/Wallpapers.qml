@@ -35,7 +35,16 @@ Singleton {
                                  "sh", root.stateFile, p]);
     }
 
-    function refresh() { lister.running = false; lister.running = true; }
+    function refresh() { if (!lister.running) lister.running = true; }
+
+    // colores dinámicos: Matugen solo al cambiar de fondo (o al activar el ajuste)
+    onCurrentChanged: if (root.current !== "" && Settings.dynamicColors) Matugen.update(root.current)
+    Connections {
+        target: Settings
+        function onDynamicColorsChanged() { if (Settings.dynamicColors && root.current !== "") Matugen.update(root.current); }
+    }
+    // con el selector abierto, la lista se actualiza sola (lo copiado a ~/Pictures/Wallpapers aparece)
+    Timer { interval: 4000; repeat: true; running: ShellState.wallpaperOpen; onTriggered: root.refresh() }
 
     FileView {
         id: saved
@@ -57,7 +66,10 @@ Singleton {
             'for d in "$@"; do [ -d "$d" ] && find "$d" -maxdepth 1 -type f \\( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \\); done 2>/dev/null | sort -u',
             "sh"].concat(root.dirs)
         stdout: StdioCollector {
-            onStreamFinished: root.list = text.split("\n").filter(function (l) { return l !== ""; })
+            onStreamFinished: {
+                var l = text.split("\n").filter(function (x) { return x !== ""; });
+                if (JSON.stringify(l) !== JSON.stringify(root.list)) root.list = l;   // sin parpadeo si no cambia
+            }
         }
     }
 }

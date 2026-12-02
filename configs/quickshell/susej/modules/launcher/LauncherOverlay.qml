@@ -59,7 +59,7 @@ Item {
         y: lo.topReserve + m.gap
         radius: m.radius
         glow: true
-        color: Qt.rgba(0.03, 0.05, 0.16, 0.96)
+        color: Theme.panel
 
         // el panel absorbe sus clics (no llegan al fondo)
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }

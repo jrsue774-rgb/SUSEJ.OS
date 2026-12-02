@@ -41,7 +41,7 @@ Glass {
                 Layout.preferredWidth: Math.max(140, row.implicitWidth + 24)
                 Layout.preferredHeight: Math.max(26, m.barFs + 16)
                 radius: 7
-                color: ma.containsMouse ? (modelData.id === "close" ? Qt.rgba(1, 0.18, 0.33, 0.25) : Theme.glassHi) : "transparent"
+                color: ma.containsMouse ? (modelData.id === "close" ? Theme.dangerSoft : Theme.glassHi) : "transparent"
                 RowLayout {
                     id: row
                     anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }

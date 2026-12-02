@@ -18,7 +18,7 @@ Glass {
 
     implicitHeight: body.implicitHeight + 2 * pad
     radius: m.barRadius
-    color: popup ? Qt.rgba(0.03, 0.05, 0.16, 0.94) : (ma.containsMouse ? Theme.glassHi : Theme.glass)
+    color: popup ? Theme.panel : (ma.containsMouse ? Theme.glassHi : Theme.glass)
     border.color: critical ? Theme.danger : (popup ? Theme.strokeHi : Theme.stroke)
 
     // barra de color a la izquierda: rojo crítica, azul normal
@@ -49,7 +49,7 @@ Glass {
             Rectangle {
                 anchors.fill: parent
                 radius: width * 0.28
-                color: card.critical ? "#3a0d1f" : "#16255e"
+                color: card.critical ? Theme.dangerTile : Theme.glassHiBase
                 border.width: 1; border.color: Theme.stroke
                 visible: img.status !== Image.Ready
                 Ico {

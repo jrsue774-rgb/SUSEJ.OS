@@ -4,8 +4,10 @@ import qs.theme
 import qs.services
 import qs.widgets
 
-// Selector de fondos: cuadrícula de miniaturas; clic = aplicar y guardar.
-// Abre desde el botón de la barra o con clic derecho en el escritorio.
+// Selector de fondos SUSEJ: carrusel deslizable. El fondo seleccionado va grande en el
+// centro; los vecinos, más pequeños y atenuados. Moverse: arrastrar, rueda, ←/→ o clic
+// en un vecino. Aplicar: clic en el central o Enter. Esc cierra.
+// Fondos: los incluidos en la ISO y ~/Pictures/Wallpapers (la lista se actualiza sola).
 Glass {
     id: wp
     required property var m
@@ -14,20 +16,34 @@ Glass {
     signal closeRequested()
 
     readonly property int pad: m.compact ? 10 : m.px(16)
-    readonly property int cols: Math.max(2, Math.min(4, Math.floor((width - 2 * pad) / (m.compact ? 150 : m.px(190)))))
-    readonly property int cellW: Math.floor((width - 2 * pad - (cols - 1) * spacingG) / cols)
-    readonly property int cellH: Math.round(cellW * 9 / 16)
-    readonly property int spacingG: m.compact ? 8 : m.px(12)
-    readonly property int rows: Math.max(1, Math.ceil(Wallpapers.list.length / cols))
-    readonly property int gridH: rows * cellH + (rows - 1) * spacingG
-
-    width: Math.min(maxWidth, m.compact ? 560 : m.px(760))
-    implicitHeight: Math.min(maxHeight, header.height + gridH + footer.height + 2 * pad + 2 * spacingG)
+    width: Math.min(maxWidth, m.compact ? 620 : m.c(0, 760, 900))
+    // tamaño del fondo central (16:9) y alto del carrusel
+    readonly property int bigW: Math.round(Math.min(width * (m.compact ? 0.56 : 0.46), (maxHeight - 120) * 16 / 9))
+    readonly property int bigH: Math.round(bigW * 9 / 16)
+    implicitHeight: Math.min(maxHeight, header.height + bigH + 36 + info.implicitHeight + 3 * pad + 2 * m.gap)
     radius: m.radius
     glow: true
-    color: Qt.rgba(0.03, 0.05, 0.16, 0.97)   // casi opaco: el reloj no se transparenta
+    color: Theme.panel
+
+    readonly property int count: Wallpapers.list.length
+    readonly property string selPath: count > 0 && view.currentIndex >= 0 ? Wallpapers.list[view.currentIndex] : ""
+    function nameOf(p) { return p.split("/").pop().replace(/\.[^.]+$/, ""); }
+    function apply() { if (selPath !== "") Wallpapers.set(selPath); }
 
     Component.onCompleted: Wallpapers.refresh()
+    // al abrir (o al cambiar la lista) centrar el fondo actual
+    function centerCurrent() {
+        var i = Wallpapers.list.indexOf(Wallpapers.current);
+        if (i >= 0) view.positionViewAtIndex(i, PathView.Center);
+    }
+    Connections { target: Wallpapers; function onListChanged() { Qt.callLater(wp.centerCurrent); } }
+
+    focus: true
+    Keys.onLeftPressed: view.decrementCurrentIndex()
+    Keys.onRightPressed: view.incrementCurrentIndex()
+    Keys.onReturnPressed: wp.apply()
+    Keys.onEnterPressed: wp.apply()
+    Keys.onEscapePressed: wp.closeRequested()
 
     RowLayout {
         id: header
@@ -35,6 +51,7 @@ Glass {
         spacing: 8
         Ico { name: "image"; font.pixelSize: m.iconSz; color: Theme.accent }
         Txt { text: "Fondo de pantalla"; font.pixelSize: m.fsLg; font.weight: Font.DemiBold; Layout.fillWidth: true }
+        Txt { visible: wp.count > 0; text: (view.currentIndex + 1) + " / " + wp.count; font.pixelSize: m.fsSm; color: Theme.textMute }
         Rectangle {
             Layout.preferredWidth: 26; Layout.preferredHeight: 26; radius: 13
             color: closeMa.containsMouse ? Theme.glassHi : "transparent"
@@ -43,77 +60,146 @@ Glass {
         }
     }
 
-    Flickable {
-        id: flick
-        anchors { left: parent.left; right: parent.right; top: header.bottom; bottom: footer.top
-                  leftMargin: wp.pad; rightMargin: wp.pad; topMargin: wp.spacingG; bottomMargin: wp.spacingG }
-        contentHeight: wp.gridH
+    // ------------------------------------------------ carrusel
+    Item {
+        id: stage
+        anchors { left: parent.left; right: parent.right; top: header.bottom; topMargin: m.gap }
+        height: wp.bigH + 36
         clip: true
-        boundsBehavior: Flickable.StopAtBounds
 
-        Grid {
-            columns: wp.cols
-            spacing: wp.spacingG
-            Repeater {
-                model: Wallpapers.list
-                delegate: Item {
-                    id: cell
-                    required property string modelData
-                    readonly property bool sel: modelData === Wallpapers.current
-                    width: wp.cellW; height: wp.cellH
+        PathView {
+            id: view
+            anchors.fill: parent
+            model: Wallpapers.list
+            pathItemCount: Math.min(wp.count, m.compact ? 3 : 5)
+            preferredHighlightBegin: 0.5
+            preferredHighlightEnd: 0.5
+            highlightRangeMode: PathView.StrictlyEnforceRange
+            highlightMoveDuration: Theme.anim ? 260 : 0
+            snapMode: PathView.SnapToItem
+            interactive: wp.count > 1
+            Component.onCompleted: wp.centerCurrent()
 
-                    Rectangle {
+            path: Path {
+                startX: -wp.bigW * 0.15; startY: stage.height / 2
+                PathAttribute { name: "s"; value: 0.55 }
+                PathAttribute { name: "o"; value: 0.35 }
+                PathAttribute { name: "z"; value: 0 }
+                PathLine { x: stage.width / 2; y: stage.height / 2 }
+                PathAttribute { name: "s"; value: 1.0 }
+                PathAttribute { name: "o"; value: 1.0 }
+                PathAttribute { name: "z"; value: 10 }
+                PathLine { x: stage.width + wp.bigW * 0.15; y: stage.height / 2 }
+                PathAttribute { name: "s"; value: 0.55 }
+                PathAttribute { name: "o"; value: 0.35 }
+                PathAttribute { name: "z"; value: 0 }
+            }
+
+            delegate: Item {
+                id: card
+                required property string modelData
+                required property int index
+                readonly property bool isCenter: PathView.isCurrentItem
+                readonly property bool isActive: modelData === Wallpapers.current
+                width: wp.bigW; height: wp.bigH
+                scale: PathView.s !== undefined ? PathView.s : 0.5
+                opacity: PathView.o !== undefined ? PathView.o : 0
+                z: PathView.z !== undefined ? PathView.z : 0
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 14
+                    color: Theme.bg
+                    clip: true
+                    Image {
                         anchors.fill: parent
-                        radius: 10
-                        color: Theme.bg
-                        clip: true
-                        Image {
-                            anchors.fill: parent
-                            anchors.margins: 2
-                            source: Wallpapers.url(cell.modelData)
-                            fillMode: Image.PreserveAspectCrop
-                            sourceSize.width: 320
-                            asynchronous: true
-                        }
+                        anchors.margins: 3
+                        source: Wallpapers.url(card.modelData)
+                        fillMode: Image.PreserveAspectCrop
+                        sourceSize.width: 640
+                        asynchronous: true
                     }
-                    Rectangle {   // borde: acento si está elegido, claro al pasar el cursor
-                        anchors.fill: parent
-                        radius: 10
-                        color: "transparent"
-                        border.width: cell.sel ? 3 : (ma.containsMouse ? 2 : 1)
-                        border.color: cell.sel ? Theme.accent : (ma.containsMouse ? Theme.strokeHi : Theme.stroke)
+                }
+                Rectangle {   // borde: acento en el central
+                    anchors.fill: parent
+                    radius: 14
+                    color: "transparent"
+                    border.width: card.isCenter ? 3 : 1
+                    border.color: card.isCenter ? Theme.accent : Theme.stroke
+                }
+                Rectangle {   // check en el fondo aplicado
+                    visible: card.isActive
+                    anchors { right: parent.right; top: parent.top; margins: 10 }
+                    width: 26; height: 26; radius: 13
+                    color: Theme.accent
+                    Ico { anchors.centerIn: parent; name: "check"; font.pixelSize: 16; color: "white" }
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        if (card.isCenter) wp.apply();
+                        else view.currentIndex = card.index;
                     }
-                    Rectangle {
-                        visible: cell.sel
-                        anchors { right: parent.right; top: parent.top; margins: 6 }
-                        width: 22; height: 22; radius: 11
-                        color: Theme.accent
-                        Ico { anchors.centerIn: parent; name: "check"; font.pixelSize: 14; color: "white" }
-                    }
-                    Rectangle {   // nombre del archivo
-                        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 2 }
-                        height: name.implicitHeight + 6
-                        radius: 8
-                        color: Qt.rgba(0, 0, 0, 0.45)
-                        visible: ma.containsMouse || cell.sel
-                        Txt {
-                            id: name
-                            anchors { fill: parent; leftMargin: 8; rightMargin: 8 }
-                            text: cell.modelData.split("/").pop().replace(/\.[^.]+$/, "")
-                            font.pixelSize: m.fsSm
-                        }
-                    }
-                    Clickable { id: ma; anchors.fill: parent; onClicked: Wallpapers.set(cell.modelData) }
                 }
             }
         }
+
+        // rueda del ratón: un fondo por paso
+        WheelHandler {
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            onWheel: function (e) { if (e.angleDelta.y > 0 || e.angleDelta.x > 0) view.decrementCurrentIndex(); else view.incrementCurrentIndex(); }
+        }
+
+        // flechas laterales
+        Repeater {
+            model: [{ g: "chevLeft", left: true }, { g: "chevRight", left: false }]
+            delegate: Rectangle {
+                required property var modelData
+                visible: wp.count > 1
+                width: 34; height: 34; radius: 17
+                anchors.verticalCenter: parent.verticalCenter
+                x: modelData.left ? 8 : stage.width - width - 8
+                z: 20
+                color: arMa.containsMouse ? Theme.accent : Theme.panel
+                border.width: 1; border.color: Theme.stroke
+                Ico { anchors.centerIn: parent; name: modelData.g; font.pixelSize: 16; color: Theme.text }
+                MouseArea {
+                    id: arMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                    onClicked: modelData.left ? view.decrementCurrentIndex() : view.incrementCurrentIndex()
+                }
+            }
+        }
+
+        Column {
+            anchors.centerIn: parent
+            visible: wp.count === 0
+            spacing: 4
+            Ico { anchors.horizontalCenter: parent.horizontalCenter; name: "image"; font.pixelSize: 28; color: Theme.textMute }
+            Txt { anchors.horizontalCenter: parent.horizontalCenter; text: "No se encontraron imágenes."; font.pixelSize: m.fs; color: Theme.textMute }
+        }
     }
 
-    Txt {
-        id: footer
-        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: wp.pad }
-        text: Wallpapers.list.length === 0 ? "No se encontraron imágenes." : "Añade tus imágenes (png, jpg, webp) en ~/Pictures/Wallpapers"
-        font.pixelSize: m.fsSm
-        color: Theme.textMute
+    // ------------------------------------------------ información y ayuda
+    ColumnLayout {
+        id: info
+        anchors { left: parent.left; right: parent.right; top: stage.bottom; topMargin: m.gap; leftMargin: wp.pad; rightMargin: wp.pad }
+        spacing: 2
+        Txt {
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            text: wp.selPath === "" ? "" : wp.nameOf(wp.selPath) + (wp.selPath === Wallpapers.current ? "  ·  fondo actual" : "")
+            font.pixelSize: m.fs
+            font.weight: Font.DemiBold
+        }
+        Txt {
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            text: (m.compact ? "←/→ o rueda · Enter o clic para aplicar" : "Arrastra, usa la rueda o ←/→ · Enter o clic en el central para aplicar")
+                  + "\nTus imágenes (png, jpg, webp) en ~/Pictures/Wallpapers aparecen solas"
+            font.pixelSize: m.fsSm
+            color: Theme.textMute
+            wrapMode: Text.Wrap
+        }
     }
 }

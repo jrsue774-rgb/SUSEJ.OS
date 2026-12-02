@@ -25,8 +25,8 @@ Item {
         radius: ai.size * 0.26
         gradient: Gradient {
             orientation: Gradient.Vertical
-            GradientStop { position: 0; color: ai.item && ai.item.action === "power" ? "#3a0d1f" : "#16255e" }
-            GradientStop { position: 1; color: ai.item && ai.item.action === "power" ? "#1d0710" : "#0a1236" }
+            GradientStop { position: 0; color: ai.item && ai.item.action === "power" ? Theme.dangerTile : Theme.glassHiBase }
+            GradientStop { position: 1; color: ai.item && ai.item.action === "power" ? "#1d0710" : Theme.glassBase }
         }
         border.width: 1
         border.color: Theme.stroke

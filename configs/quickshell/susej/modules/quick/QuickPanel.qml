@@ -18,7 +18,7 @@ Glass {
     implicitHeight: Math.min(maxHeight, header.implicitHeight + content.implicitHeight + 3 * pad)
     radius: m.radius
     glow: true
-    color: Qt.rgba(0.03, 0.05, 0.16, 0.97)
+    color: Theme.panel
 
     readonly property var bat: UPower.displayDevice
     readonly property bool hasBat: bat && bat.isPresent && bat.isLaptopBattery
@@ -81,7 +81,7 @@ Glass {
                 status: Quick.muted ? "Silenciado · " + qp.pct(Quick.volume) : qp.pct(Quick.volume)
                 trailing: Rectangle {
                     width: muteTxt.implicitWidth + 18; height: 24; radius: 12
-                    color: Quick.muted ? Qt.rgba(1, 0.18, 0.33, 0.25) : (muteMa.containsMouse ? Theme.glassHi : "transparent")
+                    color: Quick.muted ? Theme.dangerSoft : (muteMa.containsMouse ? Theme.glassHi : "transparent")
                     border.width: 1; border.color: Quick.muted ? Theme.danger : Theme.stroke
                     Txt { id: muteTxt; anchors.centerIn: parent; text: Quick.muted ? "Activar sonido" : "Silenciar"; font.pixelSize: m.barFsSm }
                     Clickable { id: muteMa; anchors.fill: parent; onClicked: Quick.toggleMute() }
@@ -157,7 +157,7 @@ Glass {
                             Layout.fillWidth: true
                             Layout.preferredHeight: m.c(30, 32, 34)
                             radius: 8
-                            color: netMa.containsMouse ? Theme.glassHi : (modelData.active ? Qt.rgba(0.18, 0.48, 1, 0.12) : "transparent")
+                            color: netMa.containsMouse ? Theme.glassHi : (modelData.active ? Theme.accentFaint : "transparent")
                             RowLayout {
                                 anchors { fill: parent; leftMargin: 8; rightMargin: 8 }
                                 spacing: 8
@@ -230,6 +230,38 @@ Glass {
                     Layout.fillWidth: true
                     text: Quick.btMessage
                     font.pixelSize: m.barFsSm; color: Theme.danger; wrapMode: Text.Wrap
+                }
+            }
+
+            // ---------------------------------------- apariencia (ajustes de SUSEJ)
+            QuickSection {
+                m: qp.m
+                Layout.fillWidth: true
+                icon: "image"
+                title: "Apariencia"
+                status: !Settings.dynamicColors ? "Tema fijo SUSEJ (azul eléctrico y rojo)"
+                      : !Matugen.available ? "Matugen no disponible · tema fijo"
+                      : Matugen.busy ? "Calculando colores del fondo…"
+                      : Matugen.colors ? "Colores del fondo (Matugen)" : "Colores del fondo: sin paleta aún"
+                trailing: Toggle { checked: Settings.dynamicColors; onToggled: Settings.setDynamic(!Settings.dynamicColors) }
+
+                Txt { text: "Idioma del reloj"; font.pixelSize: m.barFsSm; color: Theme.textMute }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Repeater {
+                        model: Settings.langs
+                        delegate: Chip { required property var modelData; m: qp.m; label: modelData.label; selected: Settings.clockLang === modelData.id; onClicked: Settings.setClockLang(modelData.id) }
+                    }
+                }
+                Txt { text: "Estilo del reloj"; font.pixelSize: m.barFsSm; color: Theme.textMute }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Repeater {
+                        model: Settings.styles
+                        delegate: Chip { required property var modelData; m: qp.m; label: modelData.label; selected: Settings.clockStyle === modelData.id; onClicked: Settings.setClockStyle(modelData.id) }
+                    }
                 }
             }
 

@@ -42,6 +42,7 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 | susej-shell etapa 4 | Notificaciones (avisos, centro con historial, «No molestar») | `cbc89fd` |
 | susej-shell etapa 5 | Lanzador de apps propio (sustituye a wofi) | `21fb6d3` |
 | susej-shell etapa 6 | Controles rápidos (volumen, brillo, Wi-Fi, Bluetooth, batería) | ver CHANGELOG |
+| Mejoras visuales | Colores dinámicos (Matugen), calendario, idioma y estilo del reloj, carrusel de fondos | ver CHANGELOG |
 
 ### Etapas pendientes
 
@@ -99,6 +100,7 @@ modules/
   sysmon/        monitor del sistema
   notif/         avisos emergentes, tarjeta y centro de notificaciones
   launcher/      lanzador de apps
+  calendar/      calendario mensual
   quick/         controles rápidos
   shell/         composición por pantalla (Hyprland) y vista previa
 assets/          logo y fondos incluidos
@@ -109,6 +111,8 @@ assets/          logo y fondos incluidos
 | `theme/` | `Theme.qml` | Paleta SUSEJ (`#05081a`, azul `#2f7bff`, violeta `#8a3dff`, rojo `#ff2d55`), fuentes (Inter, Symbols Nerd Font), iconos y animaciones (desactivadas en VM con `SUSEJ_VM=1`). |
 | | `Metrics.qml` | Breakpoints y todos los tamaños (ver §5). |
 | | `Config.qml` | Marca, lema, huecos del dock y del dock lateral, formato de hora, modo vista previa. |
+| | `Settings.qml` | Ajustes del usuario (`~/.config/susej/settings.json`): colores dinámicos, idioma y estilo del reloj. |
+| | `Matugen.qml` | Paleta del fondo con Matugen (solo al cambiar de fondo; caché `~/.cache/susej/palette.json`). |
 | `services/` | `Stats.qml` | CPU, RAM, temperatura, disco, red, GPU y procesos desde `/proc` y `/sys` (derivado de MC-shell, MIT). |
 | | `Net.qml` | Tipo de conexión con `nmcli`. |
 | | `Media.qml` | Reproductor MPRIS (título, artista, carátula, controles). |
@@ -149,7 +153,29 @@ assets/          logo y fondos incluidos
 
 ### Reloj grande — `modules/desktop/BigClock.qml`
 Hora, día de la semana, fecha y lema sobre el fondo; se coloca en el hueco libre que dejan
-barra, docks y monitor (`DesktopLayer.qml`). Se actualiza por minuto.
+barra, docks y monitor (`DesktopLayer.qml`). Se actualiza por minuto. Dos estilos: «Fino» y
+«Negrita» (horas gruesas, minutos en color de acento). Día y fecha en español (por defecto),
+inglés, japonés o chino. Clic → calendario.
+
+![Reloj en negrita e inglés con calendario](capturas/reloj-negrita-ingles-1366x768.png)
+
+### Calendario — `modules/calendar/CalendarPanel.qml`
+Clic en el reloj grande o en la hora de la barra. Mes en el idioma del reloj, semana de lunes
+a domingo, hoy resaltado, días de otros meses atenuados; ‹ ›, rueda o ←/→ cambian de mes y
+«Hoy» vuelve al actual. Cabe completo en 800×600.
+
+![Calendario con colores del fondo naranja](capturas/color-naranja-calendario-800x600.png)
+
+### Colores dinámicos — `theme/Matugen.qml` + `theme/Theme.qml`
+Al elegir un fondo (incluidos los de `~/Pictures/Wallpapers`) Matugen extrae su paleta y
+barra, dock, reloj, paneles y botones toman esos tonos con una transición suave (lila →
+lilas, verde → verdes). Si el contraste es bajo se aclara el texto o se oscurece el acento.
+Matugen solo se ejecuta al cambiar de fondo (con caché). Interruptor en controles rápidos ›
+Apariencia para volver al tema fijo SUSEJ (azul eléctrico y rojo).
+
+| Fondo verde | Tema fijo SUSEJ |
+|---|---|
+| ![](capturas/color-verde-1366x768.png) | ![](capturas/tema-fijo-800x600.png) |
 
 ### Monitor del sistema — `modules/sysmon/`
 `SysMonPanel.qml` (+ `MetricRow.qml`, `InfoRow.qml`): CPU, RAM y GPU con anillo y gráfica,
@@ -198,19 +224,22 @@ brillo, Wi-Fi y normalmente Bluetooth). Solo consulta con el panel abierto.
 ![Controles rápidos con herramientas simuladas (datos de prueba)](capturas/etapa6-800x600-simulado.png)
 
 ### Selector de fondos — `modules/desktop/WallpaperPicker.qml` + `services/Wallpapers.qml`
-Botón de imagen de la barra o clic derecho en el escritorio. Muestra los fondos incluidos
+Botón de imagen de la barra o clic derecho en el escritorio. **Carrusel**: el fondo
+seleccionado grande en el centro, los vecinos más pequeños; arrastrar, rueda, ←/→ o clic en
+un vecino para moverse; clic en el central o Enter para aplicar (con fundido). Con el selector
+abierto la lista se actualiza sola cada 4 s. Muestra los fondos incluidos
 (`assets/wallpapers/`, `/usr/share/backgrounds/susej`) y los **fondos propios** del usuario:
 imágenes png, jpg, jpeg y webp (también en mayúsculas) de `~/Pictures/Wallpapers` (y
 `~/Imágenes/Fondos`). Si la carpeta no existe o está vacía no hay error. Esas imágenes
 quedan en la carpeta del usuario: nunca se copian a la ISO ni al repositorio. Clic aplica
 y guarda la elección (`~/.config/susej/wallpaper`). `Wallpaper.qml` dibuja el fondo.
 
-![Fondos propios (imágenes de prueba generadas)](capturas/fondos-propios-1366x768.png)
+![Carrusel de fondos](capturas/carrusel-1366x768.png)
 
 ![Selector de fondos](capturas/ajustes-1024x768-wallpaper.png)
 
 > Solo un panel flotante abierto a la vez (`ShellState.panel`: monitor desplegable, energía,
-> fondos, menú de app, notificaciones, lanzador, controles rápidos). Clic izquierdo en el escritorio cierra el abierto.
+> fondos, menú de app, notificaciones, lanzador, controles rápidos, calendario). Clic izquierdo en el escritorio cierra el abierto.
 
 ---
 
@@ -308,7 +337,9 @@ Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprl
 `virtualbox-guest-utils`, `brightnessctl`, `bluez`, `bluez-utils` (etapa 6; `bluetooth.service`
 activado), `firefox-i18n-es-es`. Herramientas de terminal: `git`, `nano`, `neovim`, `btop`,
 `fastfetch`, `curl`, `wget`, `unzip`, `zip`, `7zip` (sustituye a `p7zip`), `tree`, `fzf`, `ripgrep`,
-`bat`, `tmux`, y de la lista base de releng `openssh`, `rsync`, `man-db`, `man-pages`. `wofi` se quitó en la etapa 5.
+`bat`, `tmux`, y de la lista base de releng `openssh`, `rsync`, `man-db`, `man-pages`.
+`matugen` (colores dinámicos). Fuentes CJK para japonés/chino: **pendiente de decidir**
+(`noto-fonts-cjk` 299 MiB o `wqy-zenhei` 16 MiB). `wofi` se quitó en la etapa 5.
 
 ### Código y recursos de terceros (`configs/quickshell/susej/THIRD-PARTY.md`)
 
@@ -397,17 +428,17 @@ el dock y Super+D solo se han probado fuera de Hyprland real.
 
 | Requisito | Estado |
 |---|---|
-| Calendario | Pendiente (módulo `calendar` previsto en el plan) |
+| Calendario | Hecho (`modules/calendar/`) |
 | Visualizador de audio con cava | Pendiente (cava instalado en el PC; no en la ISO ni en la shell) |
-| Colores dinámicos con Matugen (interruptor auto/fijo) | Pendiente (tema SUSEJ fijo) |
+| Colores dinámicos con Matugen (interruptor auto/fijo) | Hecho (`theme/Matugen.qml`); probar en la VM |
 | Gestos del touchpad | Parcial: 3 dedos horizontal cambia de escritorio |
 | Pantalla de bloqueo con estilo SUSEJ | Pendiente: `hyprlock` en la ISO sin configuración propia |
 | Bloqueo/apagado automático (hypridle) | Pendiente (hypridle no está en la ISO) |
 | OSD de volumen/brillo | Pendiente |
-| Fondos con `awww` y selector Coverflow | Parcial: selector propio en cuadrícula, sin awww ni transiciones |
+| Fondos con `awww` y selector Coverflow | Parcial: carrusel propio con fundido; sin awww ni cambio automático |
 | Brillo con `brightnessctl` | Hecho en controles rápidos (paquete en la ISO desde la etapa 6) |
 | Multimedia con `playerctl` | Pendiente (la shell usa MPRIS directamente) |
 | Vista previa de ventanas en el dock | Pendiente |
-| Configuración de usuario en JSON editable | Pendiente (`Config.qml` fijo) |
+| Configuración de usuario en JSON editable | Parcial: `~/.config/susej/settings.json` (colores, reloj); huecos del dock aún fijos |
 | Multi-monitor: paneles solo en la pantalla con foco | Pendiente (hecho solo en el lanzador) |
 | Instalador / ISO definitiva | Pendiente |

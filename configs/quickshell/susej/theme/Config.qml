@@ -39,4 +39,6 @@ Singleton {
     // modo vista previa (desarrollo en KDE): "1366x768", "auto" o vacío
     readonly property string preview: Quickshell.env("SUSEJ_PREVIEW") || ""
     readonly property bool isPreview: preview !== ""
+    // en la vista previa no se escribe estado en $HOME salvo que se pida (pruebas con HOME temporal)
+    readonly property bool canWrite: !isPreview || Quickshell.env("SUSEJ_PREVIEW_WRITE") === "1"
 }

@@ -35,7 +35,7 @@ Rectangle {
             Rectangle {
                 Layout.preferredWidth: m.c(28, 30, 32); Layout.preferredHeight: Layout.preferredWidth
                 radius: width * 0.3
-                color: qs_.available ? Qt.rgba(0.18, 0.48, 1, 0.16) : Qt.rgba(1, 1, 1, 0.05)
+                color: qs_.available ? Theme.accentFaint : Qt.rgba(1, 1, 1, 0.05)
                 Ico { anchors.centerIn: parent; name: qs_.icon; font.pixelSize: m.barIcon + 1; color: qs_.available ? qs_.iconColor : Theme.textMute }
             }
             ColumnLayout {

@@ -7,6 +7,7 @@ import qs.modules.sysmon
 import qs.modules.notif
 import qs.modules.launcher
 import qs.modules.quick
+import qs.modules.calendar
 import qs.services
 
 // Composición completa de UNA pantalla como Item (usada por la vista previa).
@@ -70,6 +71,13 @@ Item {
             maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
             onCloseRequested: ShellState.close()
         }
+    }
+
+    // calendario
+    Loader {
+        active: ShellState.calendarOpen
+        anchors { right: parent.right; rightMargin: met.margin; top: bar.bottom; topMargin: met.gap }
+        sourceComponent: CalendarPanel { m: met; onCloseRequested: ShellState.close() }
     }
 
     // controles rápidos

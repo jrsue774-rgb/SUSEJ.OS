@@ -10,6 +10,7 @@ import qs.modules.sysmon
 import qs.modules.notif
 import qs.modules.launcher
 import qs.modules.quick
+import qs.modules.calendar
 import qs.services
 
 // Shell de una pantalla en Hyprland: escritorio + barra + docks (layer-shell).
@@ -170,6 +171,24 @@ Scope {
             onCloseRequested: ShellState.close()
             Keys.onEscapePressed: ShellState.close()
         }
+      }
+    }
+
+    // calendario (clic en el reloj): arriba a la derecha, bajo la hora de la barra
+    LazyLoader {
+      active: ShellState.calendarOpen && sc.focusedScreen
+      PanelWindow {
+        screen: sc.modelData
+        WlrLayershell.namespace: "susej-calendar"
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+        anchors { top: true; right: true }
+        margins { top: met.gap; right: met.margin }
+        exclusiveZone: 0
+        implicitWidth: calendar.width
+        implicitHeight: calendar.implicitHeight
+        color: "transparent"
+        CalendarPanel { id: calendar; m: met; onCloseRequested: ShellState.close() }
       }
     }
 

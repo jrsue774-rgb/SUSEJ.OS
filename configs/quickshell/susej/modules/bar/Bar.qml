@@ -124,7 +124,13 @@ Item {
                 Clickable { id: quickMa; anchors.fill: parent; onClicked: bar.quickClicked() }
             }
             Rectangle { visible: !m.compact; width: 1; Layout.preferredHeight: m.barH * 0.45; color: Theme.stroke }
-            BarClock { m: bar.m }
+            // hora (clic → calendario)
+            Item {
+                Layout.preferredWidth: barClock.implicitWidth
+                Layout.preferredHeight: barClock.implicitHeight
+                BarClock { id: barClock; m: bar.m; anchors.fill: parent }
+                Clickable { anchors.fill: parent; anchors.margins: -4; onClicked: ShellState.toggle("calendar") }
+            }
             // fondos de pantalla
             Item {
                 Layout.preferredWidth: m.barIcon + 8; Layout.preferredHeight: m.barIcon + 8

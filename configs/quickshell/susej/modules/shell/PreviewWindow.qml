@@ -63,6 +63,18 @@ FloatingWindow {
         interval: 300
         onTriggered: ShellState.panel = "launcher"
     }
+    // SUSEJ_DEMO_SETWP=/ruta/imagen → a los 2 s cambia el fondo (prueba de la transición de colores)
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO_SETWP") || "") !== ""
+        interval: 2000
+        onTriggered: Wallpapers.set(Quickshell.env("SUSEJ_DEMO_SETWP"))
+    }
+    // SUSEJ_DEMO=calendar → calendario
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO") || "") === "calendar"
+        interval: 300
+        onTriggered: ShellState.panel = "calendar"
+    }
     // SUSEJ_DEMO=quick → controles rápidos
     Timer {
         running: (Quickshell.env("SUSEJ_DEMO") || "") === "quick"

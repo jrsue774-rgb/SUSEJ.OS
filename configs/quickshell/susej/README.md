@@ -13,6 +13,7 @@ widgets/             Glass, Ico, Txt, Clickable, Slider, Toggle, Ring, Sparkline
 modules/bar/         barra superior
 modules/desktop/     fondo + reloj grande + selector de fondos
 modules/launcher/    lanzador de apps
+modules/calendar/    calendario mensual
 modules/quick/       controles rápidos (volumen, brillo, Wi-Fi, Bluetooth, batería)
 modules/notif/       avisos emergentes, tarjeta y centro de notificaciones
 modules/dock/        dock inferior, dock lateral, menú de energía, menú de app
@@ -31,10 +32,12 @@ Barra, dock y dock lateral tienen tamaños base propios por clase (`Metrics.c(co
 - Hyprland: `qs -p ~/.config/quickshell/susej`
 - Vista previa en cualquier escritorio: `scripts/susej-preview.sh [auto|1366x768] [captura.png]`
 
-## Fondos
-Botón de imagen en la barra o clic derecho en el escritorio. Se listan
-`assets/wallpapers/`, `/usr/share/backgrounds/susej`, `~/Imágenes/Fondos` y
-`~/Pictures/Wallpapers`. La elección se guarda en `~/.config/susej/wallpaper`.
+## Fondos (carrusel)
+Botón de imagen en la barra o clic derecho en el escritorio. Carrusel con el fondo
+seleccionado grande en el centro: arrastrar, rueda, ←/→ o clic en un vecino; clic en el
+central o Enter aplica. Lista `assets/wallpapers/`, `/usr/share/backgrounds/susej`,
+`~/Pictures/Wallpapers` y `~/Imágenes/Fondos`; con el selector abierto se actualiza cada
+4 s. La elección se guarda en `~/.config/susej/wallpaper`. Cambio con fundido.
 
 ## Dock
 Clic = enfocar o abrir. Clic derecho en una app = «Nueva ventana» / «Cerrar».
@@ -65,3 +68,20 @@ mientras el panel está abierto (cada 3 s). En la vista previa lee datos reales 
 ejecuta acciones** (solo las registra); `SUSEJ_QS_ACTIONS=1` las ejecuta.
 Demos: `SUSEJ_DEMO=quick`, `SUSEJ_DEMO=quick-actions` (llama a cada acción; usar con
 herramientas simuladas en el PATH).
+
+## Colores dinámicos (Matugen)
+`theme/Matugen.qml`: al cambiar de fondo ejecuta `matugen image … -m dark --json hex
+--dry-run --prefer saturation` (una vez; caché en `~/.cache/susej/palette.json`) y
+`theme/Theme.qml` toma los tonos (acento tono 50, cristal 10, texto 95…) con transición
+de 700 ms. Si el contraste es bajo se aclara el texto o se oscurece el acento. Interruptor
+en controles rápidos › Apariencia (`~/.config/susej/settings.json`, `dynamicColors`);
+apagado o sin Matugen → tema fijo SUSEJ. El rojo de avisos es siempre fijo.
+
+## Reloj y calendario
+Clic en el reloj grande o en la hora de la barra → calendario mensual (lunes primero,
+hoy resaltado, ‹ › / rueda / ←→, «Hoy»). Controles rápidos › Apariencia: idioma del
+reloj (español, inglés, japonés, chino) y estilo («Fino» o «Negrita»), guardados en
+`settings.json`. Japonés y chino necesitan una fuente CJK (no incluida todavía).
+
+Vista previa: no escribe estado en `$HOME` salvo `SUSEJ_PREVIEW_WRITE=1`. Demos:
+`SUSEJ_DEMO=calendar`, `SUSEJ_DEMO_SETWP=/ruta/imagen` (cambia el fondo a los 2 s).
