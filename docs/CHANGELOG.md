@@ -199,3 +199,7 @@
 ## 2026-12-02 — Captura y grabación de pantalla
 - `scripts/susej-capture` (grim, slurp, wf-recorder), `services/Capture.qml` y `modules/tools/CapturePanel.qml`: región o pantalla, imagen o vídeo, con aviso. Imágenes ahora en `~/Pictures/Screenshots` (antes `~/Pictures/Capturas`) y vídeos en `~/Videos`, con sonido del sistema si hay salida. Indicador con tiempo en la barra (clic = detener). Atajos: Impr, Super+Shift+S y nuevo Super+Shift+G (grabar/detener).
 - Paquete añadido: `wf-recorder`. `profiledef.sh`: permisos de `scripts/`. Probado con herramientas simuladas; la captura real solo puede probarse en Hyprland. Capturas `captura-*`, `grabando-800x600`.
+
+## 2026-12-02 — Historial del portapapeles (Super+V)
+- `services/Clip.qml` + `modules/tools/ClipboardPanel.qml` (cliphist): búsqueda sin acentos, ↑ ↓ y Enter, miniaturas de imágenes, borrar uno o todo (con confirmación), 50 entradas. Para guardar lo copiado hacen falta dos vigilantes `wl-paste --watch` (en `hyprland.lua`): son lo único que queda en segundo plano y duermen hasta que se copia algo.
+- Paquete añadido: `cliphist`. Widget `SearchField`. Probado con cliphist simulado. Capturas `portapapeles*`.

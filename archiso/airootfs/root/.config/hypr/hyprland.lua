@@ -7,6 +7,7 @@ local vm    = os.getenv("SUSEJ_VM") == "1"
 local shelldir = os.getenv("HOME") .. "/.config/quickshell/susej"
 local shell = "qs -p " .. shelldir
 local launcher = "qs ipc -p " .. shelldir .. " call launcher toggle"   -- lanzador de susej-shell
+local panel = "qs ipc -p " .. shelldir .. " call panel toggle "          -- otros paneles
 
 -- Escala: en VM siempre 1. VirtualBox (VMSVGA) envía un EDID con tamaño físico
 -- falso y «auto» puede elegir una escala fraccionaria: las apps calculan mal su
@@ -55,6 +56,7 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 -- apps
 hl.bind(mod .. " + Return",    hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + D",         hl.dsp.exec_cmd(launcher))
+hl.bind(mod .. " + V",         hl.dsp.exec_cmd(panel .. "clipboard"))   -- historial del portapapeles
 hl.bind(mod .. " + E",         hl.dsp.exec_cmd("thunar"))
 hl.bind(mod .. " + B",         hl.dsp.exec_cmd("firefox"))
 -- ventanas
@@ -84,6 +86,12 @@ hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_
 hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true })
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -q set 5%+"),                       { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -q -n1 set 5%-"),                   { locked = true, repeating = true })
+
+-- historial del portapapeles: vigilantes de wl-paste (duermen hasta que se copia algo), 50 entradas
+hl.on("hyprland.start", function()
+    hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 50 store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist -max-items 50 store")
+end)
 
 -- arranque: susej-shell (registro en /tmp/susej-shell.log)
 hl.on("hyprland.start", function() hl.exec_cmd(shell .. " > /tmp/susej-shell.log 2>&1") end)

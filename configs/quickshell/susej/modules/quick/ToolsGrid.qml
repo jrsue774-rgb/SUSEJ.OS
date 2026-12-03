@@ -12,6 +12,7 @@ GridLayout {
         { id: "themes", icon: "palette", label: "Temas" },
         { id: "media", icon: "music", label: "Multimedia" },
         { id: "capture", icon: "camera", label: "Captura" },
+        { id: "clipboard", icon: "clipboard", label: "Portapapeles" },
         { id: "lock", icon: "lock", label: "Bloquear" }
     ]
     columns: 4
