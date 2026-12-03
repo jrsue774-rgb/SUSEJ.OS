@@ -464,10 +464,32 @@ EFI, VMSVGA con 3D, 128 MB de vídeo, ≥ 4 GB RAM, ≥ 2 CPU. Arrancar con
 | Hyprland anidado dentro de KDE no arranca | El PC de desarrollo es una VM VirtualBox (vmwgfx): `no allocator available` | Probar con la vista previa (`susej-preview.sh`) o Hyprland real desde TTY (`dev-tty.lua`). |
 | Ventanas (Firefox) más grandes que la pantalla en la VM, tapando la barra | Probable: `scale = auto` con el EDID falso de VirtualBox y ventanas flotantes sin límite | Escala 1 en VM, Firefox nativo Wayland, `size_limits_tiled = false`, `force_zero_scaling`, regla de flotantes 90 %×80 % centradas. **Pendiente de probar en VM** (`-shell3`). |
 | Barra y docks demasiado grandes en la VM | Mediano/grande usaban los tamaños grandes | Tamaños base por breakpoint (`1d2de01`). **Pendiente de probar en VM.** |
+| El escritorio cambia de 1 a 2 en el borde, el cursor desaparece y los clics fallan (VM) | Probable: segunda pantalla de VirtualBox conectada que no se ve | Una sola pantalla en modo VM; en VirtualBox, 1 monitor. **Pendiente de probar en VM.** |
+| El botón de energía no hacía nada con dos pantallas | Cada dock alternaba el menú: se abría y se cerraba | Lo decide `Apps.powerRequested()` una sola vez; acciones en `scripts/susej-power`. |
 | Menú de energía encima del monitor | Paneles independientes | Un solo panel abierto a la vez (`ShellState.panel`). |
 | El dock se quedaba sin apps | Las entradas .desktop cargaban después del cálculo | `Apps.resolve` depende de `DesktopEntries` (`21fb6d3`). |
 | `cp` a la carpeta compartida falla («enlace cruzado entre dispositivos») | vboxsf no admite bien `copy_file_range` | Copiar con `dd` y verificar con `sha256sum`. Si `dd` también se corta, copiar por trozos de 64 MB con `conv=notrunc,fsync` y reintentos. |
 | Escritorio gráfico no iniciaba en la ISO | Faltaba el arranque de Hyprland | `.zprofile` en tty1 (sin `exec`: si falla, queda la terminal). |
+
+### Ratón, pantalla y táctil en VirtualBox
+
+VirtualBox no pasa el touchpad del portátil a la VM: Hyprland solo ve ratones. En la VM de
+desarrollo aparecen «VirtualBox mouse integration» (posición absoluta) e «ImExPS/2 Generic Explorer
+Mouse»; en la de pruebas, compruébalo con `hyprctl devices`.
+
+| Ajuste | En VM | En PC con touchpad |
+|---|---|---|
+| `touchpad.natural_scroll`, `touchpad.tap_to_click` | Sin efecto (decide Windows) | Sí |
+| Gesto de 3 dedos en horizontal | Desactivado | Cambia de escritorio |
+| `no_hardware_cursors`, `no_warps`, una sola pantalla | Sí | No |
+
+Ajustes recomendados (VM apagada):
+- **Pantalla:** número de monitores **1**, VMSVGA, 128 MB de vídeo. Si el cursor falla, prueba sin 3D.
+- **Sistema › Dispositivo apuntador:** **Ratón PS/2** o «Tableta USB»; no «Tableta multitáctil USB».
+- **Entrada › Integración del ratón:** activada. Si los clics caen desplazados, desactívala
+  (Host+I) y el ratón quedará capturado en la VM (Ctrl derecho lo suelta).
+
+Comprobar en la VM: `hyprctl monitors all`, `hyprctl devices`, `hyprctl binds`, `hyprctl workspaces`.
 
 Pendientes conocidos: con varias pantallas, la campana, los fondos y el monitor desplegable
 se abrirían en todas a la vez (el lanzador ya solo en la pantalla con foco); «Cerrar» desde
