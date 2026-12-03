@@ -32,11 +32,6 @@ Item {
     implicitHeight: m.dockH + Math.max(m.tipRoom, menuH)
     property alias body: body
 
-    Connections {
-        target: Apps
-        function onPowerRequested() { if (!m.railVisible) ShellState.toggle("power"); }
-    }
-
     PowerMenu {
         id: power
         m: dock.m

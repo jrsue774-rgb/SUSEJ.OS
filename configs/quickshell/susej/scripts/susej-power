@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# SUSEJ — apagar, reiniciar, suspender, cerrar sesión o bloquear.
+#   susej-power poweroff|reboot|suspend|logout|lock
+# Registro en /tmp/susej-power.log: acción, comando y código de salida.
+# `-i` ignora los bloqueos de otros programas (desde systemd 257 también frenan a root). Si logind
+# no responde y somos root, `systemctl --force` habla directamente con systemd, sin logind ni polkit.
+set -u
+log=${SUSEJ_POWER_LOG:-/tmp/susej-power.log}
+here=$(cd "$(dirname "$0")" && pwd)
+say() { printf '%s  %s\n' "$(date '+%F %T')" "$*" >> "$log"; }
+run() {
+    local out code
+    out=$(timeout 20 "$@" 2>&1); code=$?
+    say "  $* → código $code${out:+ · ${out//$'\n'/ · }}"
+    return $code
+}
+act=${1:-}
+say "acción: $act (usuario $(id -un), live: $([ -d /run/archiso ] && echo sí || echo no))"
+case $act in
+poweroff|reboot)
+    run systemctl -i "$act" && exit 0
+    [ "$(id -u)" -eq 0 ] && { sync; run systemctl --force "$act" && exit 0; } ;;
+suspend) run systemctl -i suspend && exit 0 ;;
+logout)
+    run hyprctl dispatch 'hl.dsp.exit()' && exit 0
+    run pkill -TERM -u "$(id -u)" -x Hyprland && exit 0 ;;
+lock)
+    "$here/susej-lock" 2>> "$log"; code=$?; say "  susej-lock → código $code"; [ $code -eq 0 ] && exit 0 ;;
+*) say "  acción desconocida"; exit 64 ;;
+esac
+notify-send -a SUSEJ -u critical "No se pudo completar la acción" "Mira el registro en $log" 2>/dev/null
+exit 1

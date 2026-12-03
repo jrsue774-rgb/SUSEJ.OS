@@ -99,6 +99,17 @@ FloatingWindow {
         interval: 2000
         onTriggered: Settings.setClockStyle(Quickshell.env("SUSEJ_DEMO_CLOCK"))
     }
+    // SUSEJ_DEMO_SCREENS=2 → simula una segunda pantalla (otra copia completa, fuera de la vista)
+    Loader {
+        active: Quickshell.env("SUSEJ_DEMO_SCREENS") === "2"
+        sourceComponent: Surface { x: -5000; width: surface.width; height: surface.height }
+    }
+    // SUSEJ_DEMO_STATE=1 → registra qué panel se abre o se cierra
+    Connections {
+        target: ShellState
+        enabled: Quickshell.env("SUSEJ_DEMO_STATE") === "1"
+        function onPanelChanged() { console.log("SUSEJ panel:", ShellState.panel === "" ? "(ninguno)" : ShellState.panel); }
+    }
     // SUSEJ_DEMO=night → controles rápidos con el modo noche encendido, cambio de temperatura y apagado a los 4 s
     Timer {
         property int n: 0

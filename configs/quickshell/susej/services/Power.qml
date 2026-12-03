@@ -2,7 +2,6 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.theme
 
@@ -10,7 +9,7 @@ import qs.theme
 // para no apagar el equipo de desarrollo por accidente.
 Singleton {
     id: root
-    readonly property string lockScript: ("" + Qt.resolvedUrl("../scripts/susej-lock")).replace(/^file:\/\//, "")
+    readonly property string script: ("" + Qt.resolvedUrl("../scripts/susej-power")).replace(/^file:\/\//, "")
 
     // colores del tema para la pantalla de bloqueo (scripts/susej-lock los lee)
     readonly property string lockColors: {
@@ -34,15 +33,16 @@ Singleton {
     readonly property var actions: [
         { id: "lock",     label: "Bloquear",       glyph: "lock" },
         { id: "logout",   label: "Cerrar sesión",  glyph: "logout" },
+        { id: "suspend",  label: "Suspender",     glyph: "moon" },
         { id: "reboot",   label: "Reiniciar",      glyph: "reboot" },
         { id: "poweroff", label: "Apagar",         glyph: "power" }
-    ]
+    ].filter(function (a) { return a.id !== "suspend" || !root.vm; })     // suspender una VM la deja colgada
+    readonly property bool vm: Quickshell.env("SUSEJ_VM") === "1"
 
+    // registro de /tmp/susej-power.log (acción y código de salida): lo escribe el script
     function run(id) {
         if (Config.isPreview) { console.log("SUSEJ (vista previa) acción de energía ignorada:", id); return; }
-        if (id === "lock") Quickshell.execDetached([root.lockScript]);
-        else if (id === "logout") Hyprland.dispatch("hl.dsp.exit()");
-        else if (id === "reboot") Quickshell.execDetached(["systemctl", "reboot"]);
-        else if (id === "poweroff") Quickshell.execDetached(["systemctl", "poweroff"]);
+        console.log("SUSEJ energía:", id);
+        Quickshell.execDetached([root.script, id]);
     }
 }

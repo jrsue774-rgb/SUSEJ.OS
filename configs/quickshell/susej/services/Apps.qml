@@ -118,7 +118,9 @@ Singleton {
     }
 
     signal launcherRequested()
-    signal powerRequested()
+    // se decide aquí, una sola vez: si lo hiciera cada dock, con dos pantallas el menú se
+    // abriría y se cerraría en el mismo clic
+    function powerRequested() { ShellState.toggle("power"); }
 
     function runAction(a) {
         if (a === "launcher") root.launcherRequested();

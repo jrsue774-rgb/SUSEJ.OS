@@ -16,11 +16,6 @@ Item {
     implicitHeight: body.implicitHeight
     property alias body: body
 
-    Connections {
-        target: Apps
-        function onPowerRequested() { if (m.railVisible) ShellState.toggle("power"); }
-    }
-
     Glass {
         id: body
         width: m.railW

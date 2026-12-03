@@ -265,3 +265,8 @@
 ## 2026-12-03 — ISO de prueba -shell0.1 (reloj Geométrico)
 - Nombre elegido por el usuario; es **posterior** a `-shell12`. Igual que esa, con el reloj «Geométrico» en lugar de Cyber y Pincel.
 - `out/susej-2026.12.03-shell0.1-x86_64.iso` (2 113 830 912 bytes), en `susej_compartido` con el mismo sha256 `44c592caef81d78fe8c0888e928295364f492ddb76363930f3b19faa708f9afb`. `airootfs.sfs` coincide con su sha512; shell idéntica a `configs/`. Copia por trozos de 64 MB sin reintentos. **Pendiente: prueba en VM.**
+
+## 2026-12-03 — Botón de energía (sin ISO nueva)
+- **Causa** (reproducida): el dock de cada pantalla recibía la señal y alternaba el menú; con dos pantallas se abría y se cerraba en el mismo clic. Ahora lo decide `Apps.powerRequested()` una sola vez.
+- `scripts/susej-power`: apagar/reiniciar/suspender con `systemctl -i` y, si falla y es root, `systemctl --force` (sin logind ni polkit); cerrar sesión con `hyprctl dispatch 'hl.dsp.exit()'` (respaldo: `pkill -TERM Hyprland`); bloquear con `susej-lock`. Registra acción, comando y código en `/tmp/susej-power.log` y avisa si falla. Nueva acción «Suspender», oculta en VM.
+- Probado con `systemctl`/`hyprctl` simulados. El apagado real está pendiente de la VM. Vista previa: `SUSEJ_DEMO_SCREENS=2`, `SUSEJ_DEMO_STATE=1`.
