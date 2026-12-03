@@ -6,8 +6,7 @@
 | [MacShell](https://github.com/0-ss/MacShell) — © 2026 Rickky | MIT | Referencia para el dock y el efecto cristal (etapa 2). No se copió código. |
 | Prism Shell, teashopmanager/quickshell | Sin licencia | **Solo inspiración visual. No se copió código.** |
 | Inter (rsms) | SIL OFL 1.1 | Tipografía (paquete `inter-font`). |
-| [Orbitron](https://github.com/theleagueof/orbitron) — © 2018 The Orbitron Project Authors | SIL OFL 1.1 (`assets/fonts/Orbitron-OFL.txt`) | Reloj «Cyber». Archivo sin modificar. |
-| [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script) — © 2011 Pablo Impallari | SIL OFL 1.1 (`assets/fonts/KaushanScript-OFL.txt`) | Reloj «Pincel». Archivo sin modificar. |
+| [Michroma](https://github.com/googlefonts/Michroma-font) — © 2011 The Michroma Project Authors | SIL OFL 1.1 (`assets/fonts/Michroma-OFL.txt`) | Reloj «Geométrico». Archivo sin modificar. |
 | Symbols Nerd Font | MIT | Iconos (paquete `ttf-nerd-fonts-symbols`). |
 
 ## Datos en línea

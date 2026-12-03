@@ -93,7 +93,7 @@ FloatingWindow {
             Quick.setBluetooth(false); Quick.setBluetooth(true);
         }
     }
-    // SUSEJ_DEMO_CLOCK=cyber → a los 2 s cambia el estilo del reloj (prueba de la transición)
+    // SUSEJ_DEMO_CLOCK=geometrico → a los 2 s cambia el estilo del reloj (prueba de la transición)
     Timer {
         running: (Quickshell.env("SUSEJ_DEMO_CLOCK") || "") !== ""
         interval: 2000

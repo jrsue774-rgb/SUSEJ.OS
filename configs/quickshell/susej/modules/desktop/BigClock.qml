@@ -11,15 +11,20 @@ Item {
     required property var m
 
     SystemClock { id: clk; precision: SystemClock.Minutes }
+    // SUSEJ_DEMO_DATE=2026-12-02T10:24 fija la fecha en la vista previa (probar días largos)
+    readonly property string demoDate: Config.isPreview ? (Quickshell.env("SUSEJ_DEMO_DATE") || "") : ""
+    readonly property date now: demoDate !== "" ? new Date(demoDate) : clk.date
     readonly property var loc: Qt.locale(Settings.clockLocale)
     readonly property bool cjk: Settings.clockLang === "ja" || Settings.clockLang === "zh"
     readonly property bool bold: shown === "negrita"
-    readonly property string hm: Config.use24h ? Qt.formatTime(clk.date, "HH:mm") : Qt.formatTime(clk.date, "h:mm AP").split(" ")[0]
+    readonly property bool geo: shown === "geometrico"
+    readonly property color geoTone: Settings.clockAccent ? Theme.accent : Theme.text      // su único color
+    readonly property string hm: Config.use24h ? Qt.formatTime(bc.now, "HH:mm") : Qt.formatTime(bc.now, "h:mm AP").split(" ")[0]
     readonly property int sz: m.clockSize
 
-    readonly property string ap: Config.use24h ? "" : Qt.formatTime(clk.date, "AP")
-    readonly property string dayText: { var d = clk.date.toLocaleDateString(loc, "dddd"); return cjk ? d : d.toUpperCase(); }
-    readonly property string dateText: cjk ? Qt.formatDate(clk.date, "yyyy年M月d日") : clk.date.toLocaleDateString(loc, "dd MMMM yyyy")
+    readonly property string ap: Config.use24h ? "" : Qt.formatTime(bc.now, "AP")
+    readonly property string dayText: { var d = bc.now.toLocaleDateString(loc, "dddd"); return cjk ? d : d.toUpperCase(); }
+    readonly property string dateText: cjk ? Qt.formatDate(bc.now, "yyyy年M月d日") : bc.now.toLocaleDateString(loc, "dd MMMM yyyy")
 
     // cambio de estilo: se desvanece, cambia y vuelve (solo entonces hay animación)
     property string shown: Settings.clockStyle
@@ -120,7 +125,7 @@ Item {
 
     Column {
         id: col
-        x: bc.cx - width / 2; y: bc.cy - height / 2
+        x: Math.round(bc.cx - width / 2); y: Math.round(bc.cy - height / 2)      // píxeles enteros: texto nítido
         scale: bc.fit
         spacing: Math.round(bc.sz * 0.06)
 
@@ -128,10 +133,11 @@ Item {
         Loader {
             id: body
             anchors.horizontalCenter: parent.horizontalCenter
-            sourceComponent: bc.shown === "cyber" ? cyber : bc.shown === "pincel" ? pincel : classic
+            sourceComponent: bc.geo ? geometrico : classic
         }
         Txt {
             anchors.horizontalCenter: parent.horizontalCenter
+            visible: !bc.geo          // «Geométrico»: solo día, fecha y hora
             text: Config.motto
             font.pixelSize: Math.round(bc.sz * 0.11)
             color: Theme.textDim
@@ -146,7 +152,7 @@ Item {
                 id: wr
                 anchors.centerIn: parent
                 spacing: Math.round(bc.sz * 0.06)
-                Ico { anchors.verticalCenter: parent.verticalCenter; name: Weather.now ? Weather.icon(Weather.now.code, Weather.now.day) : Weather.offline ? "netOff" : "partly"; font.pixelSize: Math.max(13, Math.round(bc.sz * 0.14)); color: Theme.accent }
+                Ico { anchors.verticalCenter: parent.verticalCenter; name: Weather.now ? Weather.icon(Weather.now.code, Weather.now.day) : Weather.offline ? "netOff" : "partly"; font.pixelSize: Math.max(13, Math.round(bc.sz * 0.14)); color: bc.geo ? bc.geoTone : Theme.accent }
                 Txt {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Settings.place.name + "  ·  " + (Weather.now ? Math.round(Weather.now.temp) + " °C" : Weather.offline ? (Weather.httpError ? "No disponible" : "Sin conexión") : "…")
@@ -157,8 +163,14 @@ Item {
         }
     }
 
-    Component { id: cyber;  ClockCyber  { sz: bc.sz * 1.0; hm: bc.hm; ap: bc.ap; day: bc.dayText; date: bc.dateText.toUpperCase(); cjk: bc.cjk } }
-    Component { id: pincel; ClockPincel { sz: bc.sz * 1.02; hm: bc.hm; ap: bc.ap; day: bc.dayText; date: bc.dateText; cjk: bc.cjk } }
+    Component {
+        id: geometrico
+        ClockGeometrico {
+            sz: bc.sz; cjk: bc.cjk; day: bc.dayText; tone: bc.geoTone
+            time: bc.hm + (bc.ap ? " " + bc.ap : "")
+            date: bc.cjk ? bc.dateText : bc.now.toLocaleDateString(bc.loc, "dd MMM yyyy").replace(".", "").toUpperCase()
+        }
+    }
     Component {
         id: classic
         Column {
@@ -184,7 +196,7 @@ Item {
             Text {
                 visible: !Config.use24h
                 anchors.baseline: time.baseline
-                text: Qt.formatTime(clk.date, "AP")
+                text: Qt.formatTime(bc.now, "AP")
                 font.family: Theme.font
                 font.pixelSize: Math.round(bc.sz * 0.2)
                 color: Theme.accent
@@ -192,7 +204,7 @@ Item {
         }
         Txt {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: bc.cjk ? clk.date.toLocaleDateString(bc.loc, "dddd") : clk.date.toLocaleDateString(bc.loc, "dddd").toUpperCase()
+            text: bc.cjk ? bc.now.toLocaleDateString(bc.loc, "dddd") : bc.now.toLocaleDateString(bc.loc, "dddd").toUpperCase()
             font.pixelSize: Math.round(bc.sz * 0.2)
             font.letterSpacing: bc.cjk ? Math.round(bc.sz * 0.04) : Math.round(bc.sz * 0.13)
             font.weight: bc.bold ? Font.DemiBold : Font.Light
@@ -208,8 +220,8 @@ Item {
                 Txt {
                     id: dateTxt
                     anchors.centerIn: parent
-                    text: bc.cjk ? Qt.formatDate(clk.date, "yyyy年M月d日")
-                                 : clk.date.toLocaleDateString(bc.loc, "dd MMMM yyyy").toUpperCase()
+                    text: bc.cjk ? Qt.formatDate(bc.now, "yyyy年M月d日")
+                                 : bc.now.toLocaleDateString(bc.loc, "dd MMMM yyyy").toUpperCase()
                     font.pixelSize: Math.round(bc.sz * 0.12)
                     font.letterSpacing: 2
                 }

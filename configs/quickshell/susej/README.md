@@ -87,7 +87,7 @@ apagado o sin Matugen → tema fijo SUSEJ. El rojo de avisos es siempre fijo.
 ## Reloj y calendario
 Clic en el reloj grande o en la hora de la barra → calendario mensual (lunes primero,
 hoy resaltado, ‹ › / rueda / ←→, «Hoy»). Controles rápidos › Apariencia: idioma del
-reloj (español, inglés, japonés, chino) y estilo («Fino», «Negrita», «Cyber» o «Pincel»: `ClockCyber.qml` y `ClockPincel.qml`), guardados en
+reloj (español, inglés, japonés, chino) y estilo («Fino», «Negrita» o «Geométrico»: `ClockGeometrico.qml`, con color de texto o de acento), guardados en
 `settings.json`. Posición: 9 predefinidas o arrastrando el reloj (`clockPos`, fracción de la
 pantalla); siempre se ajusta al área libre. Japonés y chino necesitan una fuente CJK (no incluida todavía).
 

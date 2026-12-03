@@ -254,3 +254,10 @@
 ## 2026-12-02 — Limpieza de ISOs (autorizada por el usuario)
 - Se conservan `-shell11` (solo en `out/`) y `-shell12` (en `out/` y en `susej_compartido`).
 - Borradas `-shell6` a `-shell10` en los dos sitios (≈ 10,5 GB en cada uno) y `work/` (≈ 6,8 GB, se regenera al construir). Conservados los archivos pequeños de Windows.
+
+## 2026-12-03 — Reloj «Geométrico» en lugar de «Cyber» y «Pincel» (sin ISO nueva)
+- `modules/desktop/ClockGeometrico.qml`: un solo color; día grande, ancho y muy espaciado con cortes angulares de plantilla, debajo la fecha («02 DIC 2026») y la hora entre guiones. Color del texto por defecto o de acento (Controles rápidos › Apariencia › «Color del reloj», `clockAccent`), opacidad 0,88 y sombra suave. El lema no se muestra en este estilo y el icono del clima usa el mismo color.
+- Fuente: **Michroma** (OFL 1.1, `assets/fonts/`), elegida en la comparación `reloj-geometrico-fuentes.png` frente a Zen Dots, Orbitron, Saira Stencil One y Big Shoulders Stencil (OFL) y Syncopate (descartada: Apache 2.0). Solo tiene un peso fino: las letras del día se dibujan como trazados con contorno proporcional (entre Medium y SemiBold) y los cortes son propios. Japonés y chino usan la fuente de respaldo.
+- **Retirados** `ClockCyber.qml`, `ClockPincel.qml`, Orbitron y Kaushan Script (siguen en el historial, commit `8664e03`; sus capturas se conservan). Si estaban guardados, el reloj pasa a «Fino». El rojo de `accent2` en el tema SUSEJ se mantiene.
+- Se conservan Fino, Negrita, la posición movible y el clic que abre el calendario. El reloj se coloca en píxeles enteros para que el texto salga nítido.
+- Probado a 800×600, 1024×600, 1366×768 y 1920×1080, con los 7 días en español, WEDNESDAY en esquinas, arrastre, panel abierto y clic: siempre dentro del área libre. CPU en reposo en modo VM: 0,8 % (Fino: 0,9 %). `SUSEJ_DEMO_DATE` fija la fecha en la vista previa. Capturas `reloj-geometrico-*`.

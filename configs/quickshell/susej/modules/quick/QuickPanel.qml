@@ -288,6 +288,13 @@ Glass {
                         delegate: Chip { required property var modelData; m: qp.m; label: modelData.label; selected: Settings.clockStyle === modelData.id; onClicked: Settings.setClockStyle(modelData.id) }
                     }
                 }
+                Txt { visible: Settings.clockStyle === "geometrico"; text: "Color del reloj"; font.pixelSize: m.barFsSm; color: Theme.textMute }
+                Row {
+                    visible: Settings.clockStyle === "geometrico"
+                    spacing: 6
+                    Chip { m: qp.m; label: "Texto"; selected: !Settings.clockAccent; onClicked: Settings.setClockAccent(false) }
+                    Chip { m: qp.m; label: "Acento"; selected: Settings.clockAccent; onClicked: Settings.setClockAccent(true) }
+                }
                 Txt { text: "Posición del reloj"; font.pixelSize: m.barFsSm; color: Theme.textMute }
                 RowLayout {
                     Layout.fillWidth: true

@@ -154,9 +154,10 @@ assets/          logo y fondos incluidos
 
 ### Reloj grande — `modules/desktop/BigClock.qml`
 Hora, día de la semana, fecha y lema sobre el fondo; se coloca en el hueco libre que dejan
-barra, docks y monitor (`DesktopLayer.qml`). Se actualiza por minuto. Cuatro estilos: «Fino»,
-«Negrita» (horas gruesas, minutos en color de acento), «Cyber» (futurista, `ClockCyber.qml`, fuente
-Orbitron) y «Pincel» (tinta japonesa, `ClockPincel.qml`, fuente Kaushan Script). Día y fecha en español (por defecto),
+barra, docks y monitor (`DesktopLayer.qml`). Se actualiza por minuto. Tres estilos: «Fino»,
+«Negrita» (horas gruesas, minutos en color de acento) y «Geométrico» (un solo color, día grande con
+cortes angulares, fecha y hora entre guiones; `ClockGeometrico.qml`, fuente Michroma; color del
+texto o de acento). Día y fecha en español (por defecto),
 inglés, japonés o chino. Clic → calendario. **Se puede mover**: arrastrándolo o con las 9
 posiciones de Controles rápidos › Apariencia (centro por defecto, con «Restablecer posición»). Se
 guarda como fracción de la pantalla y siempre se ajusta al área libre; si un panel abierto lo
@@ -166,9 +167,9 @@ taparía, se aparta.
 |---|---|
 | ![](capturas/reloj-arrastrado-800x600.png) | ![](capturas/reloj-panel-abierto-800x600.png) |
 
-| Cyber | Pincel |
+| Geométrico | En color de acento |
 |---|---|
-| ![](capturas/reloj-cyber-1366x768.png) | ![](capturas/reloj-pincel-1366x768.png) |
+| ![](capturas/reloj-geometrico-1366x768.png) | ![](capturas/reloj-geometrico-acento-1366x768.png) |
 
 ![Reloj en negrita e inglés con calendario](capturas/reloj-negrita-ingles-1366x768.png)
 
@@ -390,7 +391,7 @@ activado), `firefox-i18n-es-es`. Herramientas de terminal: `git`, `nano`, `neovi
 | Prism Shell | Sin licencia | **Solo inspiración visual. No se copió código.** |
 | teashopmanager/quickshell («Hampus Quickshell») | Sin licencia | **Solo inspiración visual. No se copió código.** |
 | Inter | SIL OFL 1.1 | Tipografía. |
-| Orbitron, Kaushan Script | SIL OFL 1.1 | Relojes «Cyber» y «Pincel» (`assets/fonts/`, con su licencia). |
+| Michroma | SIL OFL 1.1 | Reloj «Geométrico» (`assets/fonts/`, con su licencia). |
 | Symbols Nerd Font | MIT | Iconos. |
 | Papirus | GPL-3.0 (paquete de Arch) | Iconos de apps. |
 
