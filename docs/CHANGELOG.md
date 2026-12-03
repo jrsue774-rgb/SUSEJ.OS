@@ -250,3 +250,7 @@
 - Todo lo de `-shell11` más los dos estilos de reloj y el reloj movible. Dentro del sistema construido: shell idéntica a `configs/`, fuentes OFL, scripts con permiso de ejecución, `.zprofile` y `hyprland.lua` al día. `airootfs.sfs` coincide con su sha512.
 - `out/susej-2026.12.02-shell12-x86_64.iso` (2 113 830 912 bytes), en `susej_compartido` con el mismo sha256 `f2d6c18f7f033e42019a7639609c59e87662b26f01741fa11ed7d56131385ace`. **Pendiente: prueba en VM.**
 - La copia con `dd` se cortó a los 63 MB por un fallo de `vboxsf` (aviso del kernel en `iov_iter_revert`). Se completó por trozos de 64 MB con `fsync` y reintentos (2). `-shell11` no se copió a Windows.
+
+## 2026-12-02 — Limpieza de ISOs (autorizada por el usuario)
+- Se conservan `-shell11` (solo en `out/`) y `-shell12` (en `out/` y en `susej_compartido`).
+- Borradas `-shell6` a `-shell10` en los dos sitios (≈ 10,5 GB en cada uno) y `work/` (≈ 6,8 GB, se regenera al construir). Conservados los archivos pequeños de Windows.
