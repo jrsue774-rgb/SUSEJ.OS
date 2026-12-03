@@ -14,6 +14,26 @@ local panel = "qs ipc -p " .. shelldir .. " call panel toggle "          -- otro
 -- tamaño inicial y las ventanas salen más grandes que la pantalla visible.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = vm and "1" or "auto" })
 
+-- VM: una sola pantalla. VirtualBox ofrece hasta 8 (Virtual-1…8); si aparece otra conectada que
+-- no se ve, el puntero se va a ella al cruzar el borde: la barra pasa al escritorio 2, el cursor
+-- «desaparece» y los clics caen donde no se mira. Solo si Virtual-1 está conectada.
+-- Para usar dos pantallas en una VM, quita este bloque.
+if vm then
+    local function connected(name)
+        for card = 0, 3 do
+            local f = io.open("/sys/class/drm/card" .. card .. "-" .. name .. "/status")
+            if f then
+                local st = f:read("l"); f:close()
+                if st == "connected" then return true end
+            end
+        end
+        return false
+    end
+    if connected("Virtual-1") then
+        for i = 2, 8 do hl.monitor({ output = "Virtual-" .. i, disabled = true }) end
+    end
+end
+
 hl.env("XCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("MOZ_ENABLE_WAYLAND", "1")          -- Firefox nativo en Wayland (no XWayland)
@@ -36,7 +56,9 @@ hl.config({
     -- size_limits_tiled = false: una ventana en mosaico nunca crece más que su hueco
     -- aunque la app pida un tamaño mínimo mayor.
     misc    = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0,
-                size_limits_tiled = false },
+                size_limits_tiled = false,
+                mouse_move_focuses_monitor = not vm },      -- VM: mover el puntero nunca cambia de pantalla
+    gestures = { workspace_swipe_touch = false },           -- deslizar desde el borde (táctil): nunca
     xwayland = { force_zero_scaling = true },
     ecosystem = { no_update_news = true, no_donation_nag = true },
 })
@@ -51,7 +73,11 @@ end
 hl.window_rule({ name = "susej-flotantes", match = { float = true },
                  max_size = "(monitor_w*0.9) (monitor_h*0.8)", center = true })
 
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- Escritorios: solo teclado y botones de la barra. Única excepción, en PC real: 3 dedos en
+-- horizontal en el touchpad. Ni rueda, ni bordes, ni esquinas, en ningún modo.
+if not vm then
+    hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+end
 
 -- apps
 hl.bind(mod .. " + Return",    hl.dsp.exec_cmd("kitty"))

@@ -270,3 +270,9 @@
 - **Causa** (reproducida): el dock de cada pantalla recibía la señal y alternaba el menú; con dos pantallas se abría y se cerraba en el mismo clic. Ahora lo decide `Apps.powerRequested()` una sola vez.
 - `scripts/susej-power`: apagar/reiniciar/suspender con `systemctl -i` y, si falla y es root, `systemctl --force` (sin logind ni polkit); cerrar sesión con `hyprctl dispatch 'hl.dsp.exit()'` (respaldo: `pkill -TERM Hyprland`); bloquear con `susej-lock`. Registra acción, comando y código en `/tmp/susej-power.log` y avisa si falla. Nueva acción «Suspender», oculta en VM.
 - Probado con `systemctl`/`hyprctl` simulados. El apagado real está pendiente de la VM. Vista previa: `SUSEJ_DEMO_SCREENS=2`, `SUSEJ_DEMO_STATE=1`.
+
+## 2026-12-03 — Escritorios: solo teclado y botones de la barra (sin ISO nueva)
+- Revisado: no había `mouse_down`/`mouse_up`, rueda sobre los botones de escritorio ni reglas de bordes o esquinas. Lo único que cambiaba de escritorio sin teclado ni botones: el gesto de 3 dedos, el botón «Inicio» del dock lateral (iba a un escritorio vacío) y **cruzar a otra pantalla**.
+- **Causa probable** del salto de 1 a 2 en el borde: `hl.monitor({ output = "" })` activaba todas las pantallas que ofreciera VirtualBox (hasta 8). El escritorio 2 vive en la segunda, que no se ve. Sin confirmar hasta ver `hyprctl monitors all` en la VM de pruebas.
+- Modo VM: solo `Virtual-1` (las demás, desactivadas si `Virtual-1` está conectada), sin gestos y `mouse_move_focuses_monitor = false`. PC real: solo 3 dedos en horizontal. En ambos: `workspace_swipe_touch = false`. «Inicio» abre ahora la carpeta personal.
+- Super+1…9 y Super+Shift+1…9, sin cambios. `--verify-config` correcto en PC y en VM.

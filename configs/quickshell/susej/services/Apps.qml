@@ -126,7 +126,7 @@ Singleton {
         if (a === "launcher") root.launcherRequested();
         else if (a === "power") root.powerRequested();
         else if (a === "trash") Quickshell.execDetached(["gio", "open", "trash:///"]);
-        else if (a === "home" && hypr) Hyprland.dispatch("hl.dsp.focus({workspace=\"emptym\"})");
+        else if (a === "home") Quickshell.execDetached(["gio", "open", Quickshell.env("HOME") || "/"]);     // carpeta personal
     }
 
     // Lanzador propio de SUSEJ (services/Launcher + modules/launcher)
