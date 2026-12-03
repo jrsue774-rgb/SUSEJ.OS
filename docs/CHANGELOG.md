@@ -209,3 +209,8 @@
 
 ## 2026-12-02 — Modo noche
 - `services/Night.qml` (hyprsunset) y sección en controles rápidos: interruptor y deslizador de 6000 a 2500 K. El proceso solo existe con el modo encendido. Paquete añadido: `hyprsunset`. Probado con herramientas simuladas; en VirtualBox la pantalla puede no admitir el cambio de color (el panel lo diría si hyprsunset se cierra). Capturas `noche-*`.
+
+## 2026-12-02 — Clima (Open-Meteo)
+- `services/Weather.qml`, `modules/tools/WeatherPanel.qml` e indicador bajo el reloj grande: Cochabamba por defecto, cambio de ciudad con buscador (guardado en `settings.json`), tiempo actual y 4 días. Consulta al arrancar, cada 30 minutos, al volver la red o al pulsar actualizar. «Sin conexión» si falla la red; mensaje distinto si el servicio contesta con error.
+- Atribución en el panel y en `THIRD-PARTY.md` (Open-Meteo y GeoNames, CC BY 4.0). La API rechazaba (403) la combinación `forecast_days`+`timezone=auto`: se pide sin `forecast_days`.
+- Probado con la API real, cambiando a La Paz y sin conexión. Capturas `clima*`.

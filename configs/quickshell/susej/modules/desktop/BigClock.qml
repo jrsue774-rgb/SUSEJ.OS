@@ -93,5 +93,24 @@ Item {
             font.pixelSize: Math.round(bc.sz * 0.11)
             color: Theme.textDim
         }
+        // clima (clic → panel)
+        Glass {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: wr.implicitWidth + bc.sz * 0.22; height: wr.implicitHeight + bc.sz * 0.1
+            radius: height / 2
+            hovered: wMa.containsMouse
+            Row {
+                id: wr
+                anchors.centerIn: parent
+                spacing: Math.round(bc.sz * 0.06)
+                Ico { anchors.verticalCenter: parent.verticalCenter; name: Weather.now ? Weather.icon(Weather.now.code, Weather.now.day) : Weather.offline ? "netOff" : "partly"; font.pixelSize: Math.max(13, Math.round(bc.sz * 0.14)); color: Theme.accent }
+                Txt {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Settings.place.name + "  ·  " + (Weather.now ? Math.round(Weather.now.temp) + " °C" : Weather.offline ? (Weather.httpError ? "No disponible" : "Sin conexión") : "…")
+                    font.pixelSize: Math.max(11, Math.round(bc.sz * 0.1))
+                }
+            }
+            MouseArea { id: wMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.toggle("weather") }
+        }
     }
 }

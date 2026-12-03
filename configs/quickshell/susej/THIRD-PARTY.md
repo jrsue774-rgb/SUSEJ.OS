@@ -8,6 +8,12 @@
 | Inter (rsms) | SIL OFL 1.1 | Tipografía (paquete `inter-font`). |
 | Symbols Nerd Font | MIT | Iconos (paquete `ttf-nerd-fonts-symbols`). |
 
+## Datos en línea
+
+| Origen | Licencia | Uso en SUSEJ |
+|---|---|---|
+| [Open-Meteo](https://open-meteo.com/) — Weather data by Open-Meteo.com | Datos [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); API gratuita para uso no comercial | Widget del clima (`services/Weather.qml`) y búsqueda de ciudades (geocodificación con datos de [GeoNames](https://www.geonames.org/), CC BY 4.0). Los datos se muestran redondeados. |
+
 ## Fondos de pantalla y logo (obras originales de SUSEJ, CC0 / dominio público)
 
 | Archivo | Generado por |
