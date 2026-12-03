@@ -305,3 +305,7 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 - El usuario informa de que Enter con el campo vacío no desbloquea la sesión live. **Causa sin encontrar** (PAM de la ISO admite contraseñas vacías); ahora la salida de hyprlock queda en `/tmp/susej-lock.log`.
 - Si el usuario no tiene contraseña: botón «Desbloquear» y cursor visible en lugar del campo de contraseña (`assets/hyprlock-live.conf`), y atajo Super+Shift+L, que actúa con la pantalla bloqueada. Ambos llaman a `scripts/susej-unlock` (`SIGUSR1` a hyprlock).
 - Con contraseña no hay botón (`assets/hyprlock-clave.conf`) y `susej-unlock` se niega. Probado con `passwd` y `pkill` simulados; hyprlock real, pendiente de la VM.
+
+## 2026-12-03 — ISO de prueba -shell0.3 (botón «Desbloquear»)
+- Lo de `-shell0.2` más el botón «Desbloquear» y Super+Shift+L. Sonido y franjas en la VM, sin resolver.
+- `out/susej-2026.12.03-shell0.3-x86_64.iso` (2 113 830 912 bytes), en `susej_compartido` con el mismo sha256 `74a6f5c1e1f45b5579fa150fd1a4c00ab3948be17a213e8cc4b30f55f9af4989`. `airootfs.sfs` coincide con su sha512. Copia por trozos con 2 reintentos. **Pendiente: prueba en VM.**

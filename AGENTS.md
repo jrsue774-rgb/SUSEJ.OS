@@ -46,7 +46,10 @@ Solo comprobable en Hyprland/VM: audio, hyprlock, miniaturas de ventanas, captur
 reales, hyprsunset, cliphist, instalación de programas. Pendiente: copiar el escritorio SUSEJ al
 disco al instalar.
 
-### 2026-12-03, incluido en `-shell0.2` (la ISO más reciente, en Windows)
+### 2026-12-03: la ISO más reciente es `-shell0.3` (`-shell0.2` + botón «Desbloquear»), en Windows
+Abierto en la VM: sonido, franjas y por qué Enter no desbloquea (`/tmp/susej-lock.log`).
+
+Incluido desde `-shell0.2`:
 Energía (menú con dos pantallas, `susej-power` con registro), una sola pantalla y sin gestos en VM,
 cursor, atajos Super+A/W/N/M/X. Hipótesis por confirmar con `hyprctl monitors all`: segunda pantalla.
 
