@@ -12,8 +12,11 @@ Singleton {
     // Colores dinámicos: paleta de Matugen del fondo actual (theme/Matugen.qml), si el
     // ajuste está activo y hay paleta. El cambio entre paletas es una transición suave.
     readonly property bool dynamic: Settings.dynamicColors && Matugen.colors !== null
-    // color de la paleta dinámica o, si no hay, el fijo (lectura en un solo paso: sin nulos)
-    function pick(name, fixed) { var q = Matugen.colors; return Settings.dynamicColors && q && q[name] ? q[name] : fixed; }
+    // color de la paleta dinámica o, si no hay, el del tema elegido (theme/Themes.qml)
+    function pick(name) {
+        var q = Matugen.colors, t = Themes.byId(Settings.theme).colors;
+        return Settings.dynamicColors && q && q[name] ? q[name] : t[name];
+    }
     // mismo color con otra transparencia (acepta color o texto; nunca devuelve undefined)
     function a(c, alpha) {
         var q = (typeof c === "string") ? Qt.color(c) : c;
@@ -21,15 +24,15 @@ Singleton {
         return Qt.rgba(q.r, q.g, q.b, alpha);
     }
 
-    property color bg:       pick("bg", "#05081a")
-    property color glassBase: pick("glass", Qt.rgba(0.03, 0.05, 0.16, 1))
-    property color glassHiBase: pick("glassHi", Qt.rgba(0.10, 0.16, 0.42, 1))
-    property color strokeBase: pick("stroke", Qt.rgba(0.36, 0.56, 1.0, 1))
-    property color accent:   pick("accent", "#2f7bff")      // azul eléctrico
-    property color accent2:  pick("accent2", "#8a3dff")     // violeta
-    property color text:     pick("text", "#eef2ff")
-    property color textDim:  pick("textDim", "#a9b3d9")
-    property color textMute: pick("textMute", "#6d77a3")
+    property color bg:       pick("bg")
+    property color glassBase: pick("glass")
+    property color glassHiBase: pick("glassHi")
+    property color strokeBase: pick("stroke")
+    property color accent:   pick("accent")      // azul eléctrico
+    property color accent2:  pick("accent2")     // violeta
+    property color text:     pick("text")
+    property color textDim:  pick("textDim")
+    property color textMute: pick("textMute")
     readonly property color danger: "#ff2d55"                    // rojo (avisos): siempre fijo
 
     readonly property int colorAnim: 700

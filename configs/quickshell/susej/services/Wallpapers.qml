@@ -31,9 +31,13 @@ Singleton {
 
     function set(p) {
         root.current = p;
+        if (!Config.canWrite) return;
         Quickshell.execDetached(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf "%s\\n" "$2" > "$1"',
                                  "sh", root.stateFile, p]);
     }
+
+    // tema de SUSEJ: sus colores y su fondo
+    function applyTheme(id) { var t = Themes.byId(id); Settings.setTheme(t.id); root.set(root.bundled + "/" + t.wall); }
 
     function refresh() { if (!lister.running) lister.running = true; }
 

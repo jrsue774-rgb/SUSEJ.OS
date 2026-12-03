@@ -13,6 +13,7 @@ Singleton {
     readonly property string file: (Quickshell.env("HOME") || "") + "/.config/susej/settings.json"
 
     property bool dynamicColors: true
+    property string theme: "susej"         // theme/Themes.qml
     property string clockLang: "es"
     property string clockStyle: "fino"
     property bool loaded: false
@@ -34,10 +35,11 @@ Singleton {
 
     function save() {
         if (!root.loaded || !Config.canWrite) return;   // no pisar el archivo antes de leerlo
-        var t = JSON.stringify({ dynamicColors: root.dynamicColors, clockLang: root.clockLang, clockStyle: root.clockStyle }, null, 2);
+        var t = JSON.stringify({ dynamicColors: root.dynamicColors, theme: root.theme, clockLang: root.clockLang, clockStyle: root.clockStyle }, null, 2);
         Quickshell.execDetached(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf "%s\\n" "$2" > "$1"', "sh", root.file, t]);
     }
     function setDynamic(v) { root.dynamicColors = v; root.save(); }
+    function setTheme(v) { root.theme = v; root.dynamicColors = false; root.save(); }
     function setClockLang(v) { root.clockLang = v; root.save(); }
     function setClockStyle(v) { root.clockStyle = v; root.save(); }
 
@@ -48,6 +50,7 @@ Singleton {
             try {
                 var o = JSON.parse(text());
                 if (typeof o.dynamicColors === "boolean") root.dynamicColors = o.dynamicColors;
+                if (typeof o.theme === "string") root.theme = Themes.byId(o.theme).id;
                 if (["es", "en", "ja", "zh"].indexOf(o.clockLang) >= 0) root.clockLang = o.clockLang;
                 if (["fino", "negrita"].indexOf(o.clockStyle) >= 0) root.clockStyle = o.clockStyle;
             } catch (e) {}

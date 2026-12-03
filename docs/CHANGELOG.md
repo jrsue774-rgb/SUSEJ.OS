@@ -187,3 +187,7 @@
 - Rendimiento: solo existen los huecos visibles + 2, con `sourceSize` y carga asíncrona.
 - Bases comunes: `modules/shell/Overlays.qml` y `Modal.qml`, widgets `Btn`, `IconButton`, `Empty`; IPC `panel toggle <nombre>`; `SUSEJ_DEMO_STEPS` para probar paneles en la vista previa.
 - Probado: navegación, filtro (9 fondos), filtro vacío y aplicar. Capturas `carrusel2-*`.
+
+## 2026-12-02 — Selector de temas
+- `theme/Themes.qml`: SUSEJ, Aurora, Cumbre y Brasa (colores + fondo propio CC0). `modules/tools/ThemesPanel.qml`; elegir uno apaga los colores dinámicos, y el interruptor de Matugen los recupera. Guardado en `settings.json` (`theme`). Transición de colores existente.
+- Controles rápidos › rejilla de herramientas (`modules/quick/ToolsGrid.qml`). Capturas `temas-*`.

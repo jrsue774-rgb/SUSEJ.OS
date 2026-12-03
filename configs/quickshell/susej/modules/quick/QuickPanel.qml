@@ -70,6 +70,8 @@ Glass {
             width: flick.width
             spacing: m.gap
 
+            ToolsGrid { m: qp.m; Layout.fillWidth: true }
+
             // ---------------------------------------- volumen
             QuickSection {
                 m: qp.m
@@ -243,7 +245,7 @@ Glass {
                 Layout.fillWidth: true
                 icon: "image"
                 title: "Apariencia"
-                status: !Settings.dynamicColors ? "Tema fijo SUSEJ (azul eléctrico y rojo)"
+                status: !Settings.dynamicColors ? "Tema " + Themes.byId(Settings.theme).name
                       : !Matugen.available ? "Matugen no disponible · tema fijo"
                       : Matugen.busy ? "Calculando colores del fondo…"
                       : Matugen.colors ? "Colores del fondo (Matugen)" : "Colores del fondo: sin paleta aún"

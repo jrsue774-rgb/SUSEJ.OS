@@ -3,6 +3,7 @@ import Quickshell
 import qs.theme
 import qs.services
 import qs.modules.desktop
+import qs.modules.tools
 
 // Paneles a pantalla completa: escritorio oscurecido y el panel abierto encima.
 // Los usan ScreenShell (Hyprland) y Surface (vista previa). Cerrados, no existen.
@@ -22,7 +23,7 @@ Item {
         id: ld
         anchors.fill: parent
         focus: true
-        sourceComponent: ({ wallpaper: wallpaper })[ShellState.panel] || null
+        sourceComponent: ({ wallpaper: wallpaper, themes: themes })[ShellState.panel] || null
         onLoaded: { item.forceActiveFocus(); intro.restart(); }
         NumberAnimation { id: intro; target: ld; property: "opacity"; from: 0; to: 1; duration: 200; easing.type: Easing.OutCubic }
     }
@@ -41,5 +42,6 @@ Item {
         }
     }
 
+    Component { id: themes; ThemesPanel { m: ov.m } }
     Component { id: wallpaper; WallpaperPicker { m: ov.m } }
 }

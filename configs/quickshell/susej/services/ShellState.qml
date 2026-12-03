@@ -19,7 +19,7 @@ Singleton {
     readonly property bool calendarOpen: panel === "calendar"
 
     // paneles a pantalla completa (modules/shell/Overlays.qml)
-    readonly property var overlays: ["wallpaper"]
+    readonly property var overlays: ["wallpaper", "themes"]
     readonly property bool overlayOpen: overlays.indexOf(panel) >= 0
 
     // menú contextual de una app del dock: { item, x } (x = centro del icono en el dock)
