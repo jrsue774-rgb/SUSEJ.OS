@@ -294,3 +294,9 @@
 ## 2026-12-03 — ISO de prueba -shell0.2 (energía, escritorios, cursor y atajos)
 - Lo de `-shell0.1` más: botón de energía corregido y con registro, una sola pantalla y sin gestos en VM, cursor siempre visible y atajos Super+A/W/N/M/X.
 - `out/susej-2026.12.03-shell0.2-x86_64.iso` (2 113 830 912 bytes), en `susej_compartido` con el mismo sha256 `8ae4350a34836f0edaa6766b9159f3b038f9c33bf535dafc7e76b397a93e4209`. `airootfs.sfs` coincide con su sha512; shell idéntica a `configs/`. **Pendiente: prueba en VM.**
+
+## 2026-12-03 — Investigación: sonido, cursor y franjas en la VM de pruebas (sin cambios en el perfil)
+Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de pruebas están **sin confirmar**.
+- **Audio**: instalados `alsa-utils`, `pipewire`, `pipewire-pulse`, `pipewire-alsa`, `wireplumber`; `snd_hda_intel` forzado; servicios de usuario activados y `ConditionUser` anulado; `susej-alsa-unmute` en `sound.target`. Que el panel muestre 98 % indica que PipeWire responde, **no que haya tarjeta**: sin ella, WirePlumber crea «Dummy Output» (`auto_null`), con volumen y sin sonido. **Defecto de la shell**: `services/Quick.qml` la cuenta como salida real.
+- **Cursor**: `cursor.no_hardware_cursors = 1` en modo VM; `input` solo fija `kb_layout`, `follow_mouse = 1` y touchpad. `virtualbox-guest-utils` instalado y `vboxservice` activado; `VBoxClient` (portapapeles y cambio de tamaño) no arranca en Hyprland, que no lee `/etc/xdg/autostart`.
+- **Gráficos**: el kernel avisa con VMSVGA de que `vmwgfx` está en «unsupported hypervisor» y «likely broken» (visto en la VM de desarrollo, mismo VirtualBox). No hay nada configurado para ello. Candidatos por probar, de menos a más invasivo: 3D desactivado, `debug.damage_tracking = 0`, `AQ_NO_MODIFIERS=1`, `AQ_NO_ATOMIC=1`, render por software, o controlador VBoxSVGA (`vboxvideo`).
