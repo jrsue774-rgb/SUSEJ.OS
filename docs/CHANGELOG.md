@@ -214,3 +214,8 @@
 - `services/Weather.qml`, `modules/tools/WeatherPanel.qml` e indicador bajo el reloj grande: Cochabamba por defecto, cambio de ciudad con buscador (guardado en `settings.json`), tiempo actual y 4 días. Consulta al arrancar, cada 30 minutos, al volver la red o al pulsar actualizar. «Sin conexión» si falla la red; mensaje distinto si el servicio contesta con error.
 - Atribución en el panel y en `THIRD-PARTY.md` (Open-Meteo y GeoNames, CC BY 4.0). La API rechazaba (403) la combinación `forecast_days`+`timezone=auto`: se pide sin `forecast_days`.
 - Probado con la API real, cambiando a La Paz y sin conexión. Capturas `clima*`.
+
+## 2026-12-02 — App de bienvenida (programas)
+- `modules/tools/WelcomePanel.qml`, `services/Live.qml`, `scripts/susej-install-apps`: 24 programas de los repositorios oficiales (comprobados con `pacman -Si`), marca los ya instalados e instala con pacman en una terminal a la vista. Comprueba Internet. En la sesión live usa `-Sy` y avisa de que se pierde al apagar; en un sistema instalado, `-Syu`. Se abre sola la primera vez (en la sesión live, en cada arranque).
+- `profiledef.sh`: `cow_spacesize=2G` (antes 256 MB) para que quepan programas en la sesión live.
+- No se ha ejecutado ninguna instalación real. Capturas `bienvenida*`.

@@ -15,6 +15,7 @@ GridLayout {
         { id: "clipboard", icon: "clipboard", label: "Portapapeles" },
         { id: "windows", icon: "grid", label: "Ventanas" },
         { id: "weather", icon: "partly", label: "Clima" },
+        { id: "welcome", icon: "package", label: "Programas" },
         { id: "lock", icon: "lock", label: "Bloquear" }
     ]
     columns: 4

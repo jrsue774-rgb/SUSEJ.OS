@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# SUSEJ — instala programas de los repositorios oficiales con pacman (lo abre la app de bienvenida).
+# En la sesión live solo se actualizan las listas (-Sy); en un sistema instalado, todo (-Syu),
+# porque Arch no admite actualizaciones parciales.
+set -u
+fin() { printf '\n%s\nPulsa Enter para cerrar.' "$1"; read -r _; exit "${2:-0}"; }
+[ $# -gt 0 ] || { echo "uso: susej-install-apps paquete…" >&2; exit 64; }
+for p; do [[ $p =~ ^[a-z0-9][a-z0-9@._+-]*$ ]] || fin "Nombre de paquete no válido: $p" 64; done
+printf '\e[1;34m SUSEJ · Instalar programas\e[0m\n\n  %s\n\n' "$*"
+curl -fsS -m 10 -o /dev/null https://archlinux.org/ || fin "Sin conexión a Internet: conéctate y vuelve a intentarlo." 2
+op=-Syu
+if [ -d /run/archiso ]; then
+    op=-Sy
+    printf 'Sesión live: lo que instales se pierde al apagar. Espacio libre: %s\n\n' "$(df -h --output=avail / | tail -n1 | tr -d ' ')"
+fi
+[ "$(id -u)" -eq 0 ] && su=() || su=(sudo)
+if "${su[@]}" pacman "$op" --needed "$@"; then
+    notify-send -a SUSEJ "Programas instalados" "$*"; fin "Listo."
+else
+    notify-send -a SUSEJ -u critical "La instalación no terminó" "Revisa los mensajes de la terminal."; fin "No se completó la instalación." 1
+fi
