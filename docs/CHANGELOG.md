@@ -290,3 +290,7 @@
 
 ## 2026-12-03 — Preparación para GitHub (sin subir nada)
 - `README.md` en la raíz; ruta personal quitada de la documentación; etiqueta local `v0-anterior` en el último commit ya subido (`cced1d7`). `main` continúa esa historia: el push no necesita forzarse. Sin ISOs ni secretos en el repositorio. **Falta elegir licencia.**
+
+## 2026-12-03 — ISO de prueba -shell0.2 (energía, escritorios, cursor y atajos)
+- Lo de `-shell0.1` más: botón de energía corregido y con registro, una sola pantalla y sin gestos en VM, cursor siempre visible y atajos Super+A/W/N/M/X.
+- `out/susej-2026.12.03-shell0.2-x86_64.iso` (2 113 830 912 bytes), en `susej_compartido` con el mismo sha256 `8ae4350a34836f0edaa6766b9159f3b038f9c33bf535dafc7e76b397a93e4209`. `airootfs.sfs` coincide con su sha512; shell idéntica a `configs/`. **Pendiente: prueba en VM.**

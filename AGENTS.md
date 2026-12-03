@@ -46,7 +46,7 @@ Solo comprobable en Hyprland/VM: audio, hyprlock, miniaturas de ventanas, captur
 reales, hyprsunset, cliphist, instalación de programas. Pendiente: copiar el escritorio SUSEJ al
 disco al instalar.
 
-### 2026-12-03, después de `-shell0.1` (en el perfil, sin ISO)
+### 2026-12-03, incluido en `-shell0.2` (la ISO más reciente, en Windows)
 Energía (menú con dos pantallas, `susej-power` con registro), una sola pantalla y sin gestos en VM,
 cursor, atajos Super+A/W/N/M/X. Hipótesis por confirmar con `hyprctl monitors all`: segunda pantalla.
 
