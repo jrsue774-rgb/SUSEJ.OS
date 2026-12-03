@@ -203,3 +203,6 @@
 ## 2026-12-02 — Historial del portapapeles (Super+V)
 - `services/Clip.qml` + `modules/tools/ClipboardPanel.qml` (cliphist): búsqueda sin acentos, ↑ ↓ y Enter, miniaturas de imágenes, borrar uno o todo (con confirmación), 50 entradas. Para guardar lo copiado hacen falta dos vigilantes `wl-paste --watch` (en `hyprland.lua`): son lo único que queda en segundo plano y duermen hasta que se copia algo.
 - Paquete añadido: `cliphist`. Widget `SearchField`. Probado con cliphist simulado. Capturas `portapapeles*`.
+
+## 2026-12-02 — Vista general de ventanas (Super+Tab)
+- `modules/tools/WindowsPanel.qml`: cuadrícula con miniatura (`ScreencopyView`; en VM una imagen fija), icono y título; Super+Tab/Tab/flechas, Enter, Supr o ✕. Si no hay miniatura se ve el icono. Solo captura con el panel abierto. En la vista previa se prueba con ventanas de muestra (`SUSEJ_DEMO_WINDOWS=n`); **las miniaturas reales solo pueden probarse en Hyprland**. Capturas `ventanas*`.

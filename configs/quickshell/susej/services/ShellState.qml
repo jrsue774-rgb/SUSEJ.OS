@@ -19,7 +19,7 @@ Singleton {
     readonly property bool calendarOpen: panel === "calendar"
 
     // paneles a pantalla completa (modules/shell/Overlays.qml)
-    readonly property var overlays: ["wallpaper", "themes", "media", "capture", "clipboard"]
+    readonly property var overlays: ["wallpaper", "themes", "media", "capture", "clipboard", "windows"]
     readonly property bool overlayOpen: overlays.indexOf(panel) >= 0
 
     // menú contextual de una app del dock: { item, x } (x = centro del icono en el dock)
@@ -32,6 +32,10 @@ Singleton {
         function toggle(name: string): void { st.toggle(name); }
         function close(): void { st.close(); }
     }
+
+    // Super+Tab: abre la vista de ventanas; si ya está abierta, pasa a la siguiente
+    signal nextWindow()
+    IpcHandler { target: "windows"; function next(): void { if (st.panel === "windows") st.nextWindow(); else st.panel = "windows"; } }
 
     function toggle(name) { panel = (panel === name) ? "" : name; }
     function close() { panel = ""; }

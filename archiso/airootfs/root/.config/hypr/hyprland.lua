@@ -57,6 +57,7 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.bind(mod .. " + Return",    hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + D",         hl.dsp.exec_cmd(launcher))
 hl.bind(mod .. " + V",         hl.dsp.exec_cmd(panel .. "clipboard"))   -- historial del portapapeles
+hl.bind(mod .. " + Tab",       hl.dsp.exec_cmd("qs ipc -p " .. shelldir .. " call windows next"))   -- vista de ventanas
 hl.bind(mod .. " + E",         hl.dsp.exec_cmd("thunar"))
 hl.bind(mod .. " + B",         hl.dsp.exec_cmd("firefox"))
 -- ventanas

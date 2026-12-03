@@ -23,7 +23,7 @@ Item {
         id: ld
         anchors.fill: parent
         focus: true
-        sourceComponent: ({ wallpaper: wallpaper, themes: themes, media: media, capture: capture, clipboard: clipboard })[ShellState.panel] || null
+        sourceComponent: ({ wallpaper: wallpaper, themes: themes, media: media, capture: capture, clipboard: clipboard, windows: windows })[ShellState.panel] || null
         onLoaded: { item.forceActiveFocus(); intro.restart(); }
         NumberAnimation { id: intro; target: ld; property: "opacity"; from: 0; to: 1; duration: 200; easing.type: Easing.OutCubic }
     }
@@ -42,6 +42,7 @@ Item {
         }
     }
 
+    Component { id: windows; WindowsPanel { m: ov.m } }
     Component { id: clipboard; ClipboardPanel { m: ov.m } }
     Component { id: capture; CapturePanel { m: ov.m } }
     Component { id: media; MediaPanel { m: ov.m } }
