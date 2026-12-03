@@ -34,6 +34,7 @@ if vm then
     end
 end
 
+hl.env("XCURSOR_THEME", "Adwaita")         -- incluido en la ISO (adwaita-cursors)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("MOZ_ENABLE_WAYLAND", "1")          -- Firefox nativo en Wayland (no XWayland)
@@ -52,7 +53,12 @@ hl.config({
         shadow = { enabled = not vm, range = 12, render_power = 3, color = "rgba(00000099)" },
     },
     animations = { enabled = not vm },
-    cursor  = { no_hardware_cursors = vm and 1 or 0 },
+    -- Cursor siempre visible. En VM lo dibuja Hyprland (no_hardware_cursors = 1) y no salta solo
+    -- (no_warps): con la integración del ratón, VirtualBox da posiciones absolutas y cada salto
+    -- descoloca el puntero. hide_on_touch/tablet lo ocultan por defecto si VirtualBox usa una
+    -- «tableta USB» o «multitáctil» como ratón.
+    cursor  = { no_hardware_cursors = vm and 1 or 0, no_warps = vm, enable_hyprcursor = false,
+                inactive_timeout = 0, hide_on_key_press = false, hide_on_touch = not vm, hide_on_tablet = false },
     -- size_limits_tiled = false: una ventana en mosaico nunca crece más que su hueco
     -- aunque la app pida un tamaño mínimo mayor.
     misc    = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0,

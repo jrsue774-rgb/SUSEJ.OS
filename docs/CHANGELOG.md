@@ -276,3 +276,8 @@
 - **Causa probable** del salto de 1 a 2 en el borde: `hl.monitor({ output = "" })` activaba todas las pantallas que ofreciera VirtualBox (hasta 8). El escritorio 2 vive en la segunda, que no se ve. Sin confirmar hasta ver `hyprctl monitors all` en la VM de pruebas.
 - Modo VM: solo `Virtual-1` (las demás, desactivadas si `Virtual-1` está conectada), sin gestos y `mouse_move_focuses_monitor = false`. PC real: solo 3 dedos en horizontal. En ambos: `workspace_swipe_touch = false`. «Inicio» abre ahora la carpeta personal.
 - Super+1…9 y Super+Shift+1…9, sin cambios. `--verify-config` correcto en PC y en VM.
+
+## 2026-12-03 — Cursor en la VM (sin ISO nueva)
+- `hyprland.lua`: `XCURSOR_THEME=Adwaita` explícito (está en la ISO, 63 cursores, y era ya el tema por defecto), `enable_hyprcursor = false` (no hay temas hyprcursor). En VM: `no_hardware_cursors = 1` (ya estaba), `no_warps` y `hide_on_touch = false` (por defecto oculta el puntero si VirtualBox simula una tableta multitáctil). Nunca se oculta por inactividad ni al escribir.
+- `WLR_NO_HARDWARE_CURSORS` (en `.zprofile`) no tiene efecto: Hyprland 0.57 no la lee. Se deja como estaba.
+- Capas de la shell: el lanzador y los paneles a pantalla completa toman todo el ratón y el teclado a propósito mientras están abiertos y desaparecen al cerrarse; con dos pantallas podían abrirse en la que no se ve. Ninguna capa oculta el cursor.
