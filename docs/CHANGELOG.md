@@ -222,3 +222,8 @@
 
 ## 2026-12-02 — Acceso «Instalar SUSEJ»
 - `modules/tools/InstallPanel.qml` y `scripts/susej-install-system`: solo en la sesión live; aviso de borrado de disco, casilla obligatoria y palabra INSTALAR en la terminal antes de abrir `archinstall`. **Instala Arch Linux: el escritorio SUSEJ todavía no se copia al disco** (dicho en pantalla). No se ha probado ninguna instalación. Capturas `instalar-*`.
+
+## 2026-12-02 — Pantalla de bloqueo
+- `assets/hyprlock.conf` y `scripts/susej-lock`: fondo actual difuminado, reloj, fecha en español, logo «S», campo de contraseña y colores del tema. Super+L, menú de energía y Herramientas. Bloqueo automático opcional (5/10/30 min) en controles rápidos, **desactivado por defecto** (`IdleMonitor` de Quickshell, sin hypridle).
+- Sesión live: root no tiene contraseña; se desbloquea con **Enter** y el campo vacío (la pantalla lo dice). No se ha puesto una contraseña conocida porque la ISO lleva `sshd` con acceso de root por contraseña. Salida de emergencia: Ctrl+Alt+F2, entrar como `root` y `pkill -USR1 hyprlock`.
+- Opciones contrastadas con el binario y el ejemplo oficial de hyprlock. **Sin probar en pantalla**: hyprlock necesita Hyprland (en KDE bloquearía la sesión del usuario).

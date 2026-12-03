@@ -65,7 +65,7 @@ hl.bind(mod .. " + Q",         hl.dsp.window.close())
 hl.bind(mod .. " + F",         hl.dsp.window.fullscreen({ state = 2 }))
 hl.bind(mod .. " + T",         hl.dsp.window.float({ action = "toggle" }))
 -- sesión
-hl.bind(mod .. " + L",         hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mod .. " + L",         hl.dsp.exec_cmd(shelldir .. "/scripts/susej-lock"))
 hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("pkill -x qs; " .. shell))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 -- escritorios

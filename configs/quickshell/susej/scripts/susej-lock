@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# SUSEJ — bloquea la pantalla con hyprlock: fondo actual difuminado y colores del tema.
+# La shell guarda los colores en $XDG_RUNTIME_DIR/susej-lock-colors.conf.
+set -u
+here=$(cd "$(dirname "$0")/.." && pwd)
+run=${XDG_RUNTIME_DIR:-/tmp}
+command -v hyprlock >/dev/null || { notify-send -a SUSEJ -u critical "No se puede bloquear" "Falta hyprlock."; exit 3; }
+[ -z "${SUSEJ_LOCK_PRINT:-}" ] && pgrep -u "$(id -u)" -x hyprlock >/dev/null && exit 0
+wall=$(head -n1 "$HOME/.config/susej/wallpaper" 2>/dev/null); [ -f "$wall" ] || wall=$here/assets/wallpapers/susej-noche.png
+hint="Escribe tu contraseña y pulsa Enter"
+# usuario sin contraseña (sesión live de root): basta con Enter
+[ "$(passwd -S 2>/dev/null | cut -d' ' -f2)" = NP ] && hint="Sesión live: pulsa Enter para desbloquear"
+conf=$run/susej-lock.conf
+{
+    echo "\$wall = ${wall//#/##}"; echo "\$logo = $here/assets/susej-logo.png"; echo "\$hint = $hint"
+    echo "\$anim = $([ "${SUSEJ_VM:-}" = 1 ] && echo false || echo true)"
+    printf '%s\n' '$accent = rgb(2f7bff)' '$danger = rgb(ff2d55)' '$text = rgb(eef2ff)' '$dim = rgb(a9b3d9)' '$panel = rgba(080d29cc)'
+    cat "$run/susej-lock-colors.conf" 2>/dev/null
+    cat "$here/assets/hyprlock.conf"
+} > "$conf"
+[ -n "${SUSEJ_LOCK_PRINT:-}" ] && { cat "$conf"; exit 0; }     # solo mostrar la configuración
+exec hyprlock -c "$conf"

@@ -290,6 +290,23 @@ Glass {
                 }
             }
 
+            // ---------------------------------------- bloqueo automático
+            QuickSection {
+                m: qp.m
+                Layout.fillWidth: true
+                icon: "lock"
+                title: "Bloqueo automático"
+                status: Settings.autoLock === 0 ? "Desactivado" : "Tras " + Settings.autoLock + " minutos sin uso"
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Repeater {
+                        model: [0, 5, 10, 30]
+                        delegate: Chip { required property int modelData; m: qp.m; label: modelData === 0 ? "Nunca" : modelData + " min"; selected: Settings.autoLock === modelData; onClicked: Settings.setAutoLock(modelData) }
+                    }
+                }
+            }
+
             // ---------------------------------------- batería
             QuickSection {
                 m: qp.m
