@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 // SUSEJ — estado compartido de la interfaz.
 // Solo un panel flotante abierto a la vez, para que nunca se tapen entre sí:
@@ -17,9 +18,20 @@ Singleton {
     readonly property bool quickOpen: panel === "quick"
     readonly property bool calendarOpen: panel === "calendar"
 
+    // paneles a pantalla completa (modules/shell/Overlays.qml)
+    readonly property var overlays: ["wallpaper"]
+    readonly property bool overlayOpen: overlays.indexOf(panel) >= 0
+
     // menú contextual de una app del dock: { item, x } (x = centro del icono en el dock)
     property var appMenu: null
     readonly property bool appMenuOpen: panel === "appmenu" && appMenu !== null
+
+    // atajos de Hyprland:  qs ipc -p <carpeta> call panel toggle clipboard
+    IpcHandler {
+        target: "panel"
+        function toggle(name: string): void { st.toggle(name); }
+        function close(): void { st.close(); }
+    }
 
     function toggle(name) { panel = (panel === name) ? "" : name; }
     function close() { panel = ""; }

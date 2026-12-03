@@ -217,29 +217,18 @@ Scope {
       }
     }
 
-    // selector de fondos (capa superior, centrado bajo la barra; Esc cierra)
+    // paneles a pantalla completa (carrusel de fondos…): teclado exclusivo, pantalla con el foco
     LazyLoader {
-      active: ShellState.wallpaperOpen
+      active: ShellState.overlayOpen && sc.focusedScreen
       PanelWindow {
         screen: sc.modelData
-        WlrLayershell.namespace: "susej-wallpaper"
-        WlrLayershell.layer: WlrLayer.Top
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
-        anchors { top: true }
-        margins.top: met.gap
-        exclusiveZone: 0
-        implicitWidth: picker.width
-        implicitHeight: picker.implicitHeight
+        WlrLayershell.namespace: "susej-overlay"
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        exclusionMode: ExclusionMode.Ignore
+        anchors { top: true; bottom: true; left: true; right: true }
         color: "transparent"
-        WallpaperPicker {
-            id: picker
-            m: met
-            focus: true
-            maxWidth: sc.modelData.width - 2 * met.margin
-            maxHeight: sc.modelData.height - met.barH - met.dockH - 4 * met.margin
-            onCloseRequested: ShellState.close()
-            Keys.onEscapePressed: ShellState.close()
-        }
+        Overlays { anchors.fill: parent; m: met }
       }
     }
 }

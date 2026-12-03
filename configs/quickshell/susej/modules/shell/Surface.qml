@@ -102,15 +102,11 @@ Item {
         }
     }
 
-    // selector de fondos
+    // paneles a pantalla completa (carrusel de fondos…)
     Loader {
-        active: ShellState.wallpaperOpen
-        anchors { horizontalCenter: parent.horizontalCenter; top: bar.bottom; topMargin: met.gap }
-        sourceComponent: WallpaperPicker {
-            m: met
-            maxWidth: s.width - 2 * met.margin
-            maxHeight: s.height - bar.y - bar.height - met.dockH - 3 * met.margin
-            onCloseRequested: ShellState.close()
-        }
+        active: ShellState.overlayOpen
+        anchors.fill: parent
+        z: 20
+        sourceComponent: Overlays { m: met }
     }
 }

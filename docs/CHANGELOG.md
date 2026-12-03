@@ -180,3 +180,10 @@
 - **Causa**: `pipewire.service/.socket` y `pipewire-pulse.service/.socket` de Arch llevan `ConditionUser=!root` (comprobado en el sistema construido de `-shell10`) y la sesión live es de root: systemd las salta siempre. Los paquetes están todos. **Los arreglos de `-shell9` y `-shell10` no podían funcionar**: `systemctl --user start` devuelve éxito aunque la condición salte la unidad, y el arranque a mano solo se usaba sin `systemd --user`.
 - Arreglo: `airootfs/etc/systemd/user/<unidad>.d/susej-root.conf` (`ConditionUser=` vacío anula la condición) y `/usr/local/bin/susej-audio-start`, lanzado desde `.zprofile`: arranca los servicios, comprueba que los procesos existan y, si no, los lanza a mano. Registro en `/tmp/susej-audio.log`. `susej-audio-diag` muestra además `ConditionResult` y `pactl info`.
 - Probado con herramientas simuladas (unidades saltadas, arranque normal, sin `systemd --user`). **Pendiente: prueba en la VM**, incluidas las teclas de volumen y el deslizador.
+
+## 2026-12-02 — Carrusel de fondos a pantalla completa
+- `modules/desktop/WallpaperPicker.qml` reescrito (código propio, hecho a partir de la descripción del usuario, sin la imagen de referencia): escritorio oscurecido y franja centrada de 5/7/9 paralelogramos (compacto/mediano/grande) inclinados 13°, separados 5 px y con los extremos cortados por el borde; el central es más grande, elevado y con borde claro. Franja circular con deslizamiento de 240 ms.
+- Rueda o ←/→, clic para centrar, Enter o clic en el central aplica y cierra, Esc o clic fuera cierra. Filtro por color dominante (`services/WallColors.qml`, `ColorQuantizer` de Quickshell a 64 px, de una en una y solo con el carrusel abierto).
+- Rendimiento: solo existen los huecos visibles + 2, con `sourceSize` y carga asíncrona.
+- Bases comunes: `modules/shell/Overlays.qml` y `Modal.qml`, widgets `Btn`, `IconButton`, `Empty`; IPC `panel toggle <nombre>`; `SUSEJ_DEMO_STEPS` para probar paneles en la vista previa.
+- Probado: navegación, filtro (9 fondos), filtro vacío y aplicar. Capturas `carrusel2-*`.

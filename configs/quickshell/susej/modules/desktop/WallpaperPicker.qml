@@ -1,205 +1,210 @@
 import QtQuick
-import QtQuick.Layouts
 import qs.theme
 import qs.services
 import qs.widgets
 
-// Selector de fondos SUSEJ: carrusel deslizable. El fondo seleccionado va grande en el
-// centro; los vecinos, más pequeños y atenuados. Moverse: arrastrar, rueda, ←/→ o clic
-// en un vecino. Aplicar: clic en el central o Enter. Esc cierra.
-// Fondos: los incluidos en la ISO y ~/Pictures/Wallpapers (la lista se actualiza sola).
-Glass {
+// Carrusel de fondos SUSEJ a pantalla completa: franja de paralelogramos inclinados, el
+// seleccionado más grande en el centro. Rueda o ←/→ deslizan; clic en un panel lo centra;
+// Enter o clic en el central aplica y cierra; Esc o clic fuera cierra.
+// Solo existen los huecos visibles: al deslizar se reciclan y cargan otra miniatura.
+Item {
     id: wp
     required property var m
-    property int maxWidth: 720
-    property int maxHeight: 520
     signal closeRequested()
 
-    readonly property int pad: m.compact ? 10 : m.px(16)
-    width: Math.min(maxWidth, m.compact ? 620 : m.c(0, 760, 900))
-    // tamaño del fondo central (16:9) y alto del carrusel
-    readonly property int bigW: Math.round(Math.min(width * (m.compact ? 0.56 : 0.46), (maxHeight - 120) * 16 / 9))
-    readonly property int bigH: Math.round(bigW * 9 / 16)
-    implicitHeight: Math.min(maxHeight, header.height + bigH + 36 + info.implicitHeight + 3 * pad + 2 * m.gap)
-    radius: m.radius
-    glow: true
-    color: Theme.panel
+    // ------------------------------------------------ lista y filtro por color
+    property string filter: ""
+    readonly property var items: filter === "" ? Wallpapers.list
+        : Wallpapers.list.filter(function (p) { return WallColors.groups[p] === wp.filter; })
+    readonly property int count: items.length
+    property int target: 0                 // índice virtual (la franja es circular)
+    property real pos: target
+    property bool animate: false
+    Behavior on pos { enabled: wp.animate; NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+    function mod(a, n) { return ((a % n) + n) % n; }
+    readonly property string selPath: count > 0 ? items[mod(target, count)] : ""
 
-    readonly property int count: Wallpapers.list.length
-    readonly property string selPath: count > 0 && view.currentIndex >= 0 ? Wallpapers.list[view.currentIndex] : ""
-    function nameOf(p) { return p.split("/").pop().replace(/\.[^.]+$/, ""); }
-    function apply() { if (selPath !== "") Wallpapers.set(selPath); }
-
-    Component.onCompleted: Wallpapers.refresh()
-    // al abrir (o al cambiar la lista) centrar el fondo actual
-    function centerCurrent() {
-        var i = Wallpapers.list.indexOf(Wallpapers.current);
-        if (i >= 0) view.positionViewAtIndex(i, PathView.Center);
-    }
-    Connections { target: Wallpapers; function onListChanged() { Qt.callLater(wp.centerCurrent); } }
+    function center() { animate = false; target = Math.max(0, items.indexOf(Wallpapers.current)); Qt.callLater(function () { wp.animate = true; }); }
+    function demoState() { return count + " fondos, central: " + selPath.split("/").pop(); }
+    function setFilter(f) { filter = f; }
+    function go(d) { if (count > 1) target += d; }
+    function apply() { if (selPath !== "") { Wallpapers.set(selPath); closeRequested(); } }
+    onItemsChanged: center()
+    Component.onCompleted: { Wallpapers.refresh(); WallColors.step(); center(); }
 
     focus: true
-    Keys.onLeftPressed: view.decrementCurrentIndex()
-    Keys.onRightPressed: view.incrementCurrentIndex()
-    Keys.onReturnPressed: wp.apply()
-    Keys.onEnterPressed: wp.apply()
-    Keys.onEscapePressed: wp.closeRequested()
+    Keys.onLeftPressed: go(-1)
+    Keys.onRightPressed: go(1)
+    Keys.onReturnPressed: apply()
+    Keys.onEnterPressed: apply()
+    Keys.onEscapePressed: closeRequested()
 
-    RowLayout {
-        id: header
-        anchors { left: parent.left; right: parent.right; top: parent.top; margins: wp.pad }
-        spacing: 8
-        Ico { name: "image"; font.pixelSize: m.iconSz; color: Theme.accent }
-        Txt { text: "Fondo de pantalla"; font.pixelSize: m.fsLg; font.weight: Font.DemiBold; Layout.fillWidth: true }
-        Txt { visible: wp.count > 0; text: (view.currentIndex + 1) + " / " + wp.count; font.pixelSize: m.fsSm; color: Theme.textMute }
-        Rectangle {
-            Layout.preferredWidth: 26; Layout.preferredHeight: 26; radius: 13
-            color: closeMa.containsMouse ? Theme.glassHi : "transparent"
-            Ico { anchors.centerIn: parent; name: "close"; font.pixelSize: m.iconSz; color: Theme.textDim }
-            Clickable { id: closeMa; anchors.fill: parent; onClicked: wp.closeRequested() }
+    // ------------------------------------------------ geometría
+    readonly property int shown: m.compact ? 5 : m.medium ? 7 : 9
+    readonly property real tan: 0.2309                                  // 13°
+    readonly property real gapW: 5
+    readonly property real bigH: Math.round(height * (m.compact ? 0.40 : 0.46))
+    readonly property real bigW: Math.round(Math.min(width * (m.compact ? 0.42 : 0.32), bigH * 1.35))
+    readonly property real smallH: Math.round(bigH * 0.80)
+    // los extremos quedan cortados por el borde de la pantalla
+    readonly property real smallW: (width - bigW - (shown - 1) * gapW) / (shown - 1.9)
+    function offset(d) {
+        var a = Math.abs(d), first = (bigW + smallW) / 2 + gapW;
+        return (d < 0 ? -1 : 1) * (a <= 1 ? a * first : first + (a - 1) * (smallW + gapW));
+    }
+
+    MouseArea { anchors.fill: parent; onClicked: wp.closeRequested() }
+    WheelHandler {
+        property real acc: 0               // touchpad: acumula hasta un paso
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: function (e) {
+            acc += e.angleDelta.y !== 0 ? e.angleDelta.y : e.angleDelta.x;
+            while (Math.abs(acc) >= 120) { wp.go(acc > 0 ? -1 : 1); acc += acc > 0 ? -120 : 120; }
         }
     }
 
-    // ------------------------------------------------ carrusel
+    // ------------------------------------------------ franja
     Item {
-        id: stage
-        anchors { left: parent.left; right: parent.right; top: header.bottom; topMargin: m.gap }
-        height: wp.bigH + 36
-        clip: true
+        id: strip
+        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter }
+        height: wp.bigH + 24
 
-        PathView {
-            id: view
-            anchors.fill: parent
-            model: Wallpapers.list
-            pathItemCount: Math.min(wp.count, m.compact ? 3 : 5)
-            preferredHighlightBegin: 0.5
-            preferredHighlightEnd: 0.5
-            highlightRangeMode: PathView.StrictlyEnforceRange
-            highlightMoveDuration: Theme.anim ? 260 : 0
-            snapMode: PathView.SnapToItem
-            interactive: wp.count > 1
-            Component.onCompleted: wp.centerCurrent()
-
-            path: Path {
-                startX: -wp.bigW * 0.15; startY: stage.height / 2
-                PathAttribute { name: "s"; value: 0.55 }
-                PathAttribute { name: "o"; value: 0.35 }
-                PathAttribute { name: "z"; value: 0 }
-                PathLine { x: stage.width / 2; y: stage.height / 2 }
-                PathAttribute { name: "s"; value: 1.0 }
-                PathAttribute { name: "o"; value: 1.0 }
-                PathAttribute { name: "z"; value: 10 }
-                PathLine { x: stage.width + wp.bigW * 0.15; y: stage.height / 2 }
-                PathAttribute { name: "s"; value: 0.55 }
-                PathAttribute { name: "o"; value: 0.35 }
-                PathAttribute { name: "z"; value: 0 }
-            }
-
-            delegate: Item {
-                id: card
-                required property string modelData
-                required property int index
-                readonly property bool isCenter: PathView.isCurrentItem
-                readonly property bool isActive: modelData === Wallpapers.current
-                width: wp.bigW; height: wp.bigH
-                scale: PathView.s !== undefined ? PathView.s : 0.5
-                opacity: PathView.o !== undefined ? PathView.o : 0
-                z: PathView.z !== undefined ? PathView.z : 0
-
-                Rectangle {
-                    anchors.fill: parent
-                    radius: 14
-                    color: Theme.bg
-                    clip: true
-                    Image {
-                        anchors.fill: parent
-                        anchors.margins: 3
-                        source: Wallpapers.url(card.modelData)
-                        fillMode: Image.PreserveAspectCrop
-                        sourceSize.width: 640
-                        asynchronous: true
-                    }
-                }
-                Rectangle {   // borde: acento en el central
-                    anchors.fill: parent
-                    radius: 14
-                    color: "transparent"
-                    border.width: card.isCenter ? 3 : 1
-                    border.color: card.isCenter ? Theme.accent : Theme.stroke
-                }
-                Rectangle {   // check en el fondo aplicado
-                    visible: card.isActive
-                    anchors { right: parent.right; top: parent.top; margins: 10 }
-                    width: 26; height: 26; radius: 13
-                    color: Theme.accent
-                    Ico { anchors.centerIn: parent; name: "check"; font.pixelSize: 16; color: "white" }
-                }
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: {
-                        if (card.isCenter) wp.apply();
-                        else view.currentIndex = card.index;
-                    }
-                }
-            }
-        }
-
-        // rueda del ratón: un fondo por paso
-        WheelHandler {
-            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-            onWheel: function (e) { if (e.angleDelta.y > 0 || e.angleDelta.x > 0) view.decrementCurrentIndex(); else view.incrementCurrentIndex(); }
-        }
-
-        // flechas laterales
         Repeater {
-            model: [{ g: "chevLeft", left: true }, { g: "chevRight", left: false }]
-            delegate: Rectangle {
-                required property var modelData
-                visible: wp.count > 1
-                width: 34; height: 34; radius: 17
-                anchors.verticalCenter: parent.verticalCenter
-                x: modelData.left ? 8 : stage.width - width - 8
-                z: 20
-                color: arMa.containsMouse ? Theme.accent : Theme.panel
-                border.width: 1; border.color: Theme.stroke
-                Ico { anchors.centerIn: parent; name: modelData.g; font.pixelSize: 16; color: Theme.text }
+            model: wp.count > 0 ? wp.shown + 2 : 0
+            delegate: Item {
+                id: slot
+                required property int index
+                readonly property int n: wp.shown + 2
+                // índice virtual de este hueco: el congruente con `index` más cercano al centro
+                readonly property int v: index + n * Math.round((wp.pos - index) / n)
+                readonly property real d: v - wp.pos
+                readonly property real near: Math.max(0, 1 - Math.abs(d))          // 1 = central
+                readonly property string path: wp.count > 0 ? wp.items[wp.mod(v, wp.count)] : ""
+                visible: wp.count > 1 || v === wp.target
+                width: wp.smallW + (wp.bigW - wp.smallW) * near
+                height: wp.smallH + (wp.bigH - wp.smallH) * near
+                x: strip.width / 2 + wp.offset(d) - width / 2
+                y: (strip.height - height) / 2 - 8 * near                          // central, ligeramente elevado
+                z: near
+                transform: Matrix4x4 {
+                    matrix: Qt.matrix4x4(1, -wp.tan, 0, wp.tan * slot.height / 2, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+                }
+
+                Rectangle {   // sombra suave del central
+                    anchors { fill: parent; margins: -7; topMargin: 4; bottomMargin: -14 }
+                    radius: 10; color: "black"; opacity: 0.35 * slot.near
+                }
+                Item {
+                    id: frame
+                    anchors.fill: parent
+                    clip: true
+                    Rectangle { anchors.fill: parent; color: Theme.glassBase }
+                    Ico {
+                        anchors.centerIn: parent
+                        visible: img.status !== Image.Ready
+                        name: img.status === Image.Error ? "alert" : "image"
+                        font.pixelSize: 26; color: Theme.textMute
+                    }
+                    Image {   // se desinclina: la foto queda recta y solo el recorte es oblicuo
+                        id: img
+                        width: frame.width + wp.tan * frame.height; height: frame.height
+                        x: -wp.tan * frame.height / 2
+                        source: slot.path !== "" ? Wallpapers.url(slot.path) : ""
+                        sourceSize.height: Math.ceil(wp.bigH)
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                        opacity: status === Image.Ready ? 1 : 0
+                        Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+                        transform: Matrix4x4 {
+                            matrix: Qt.matrix4x4(1, wp.tan, 0, -wp.tan * frame.height / 2, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+                        }
+                    }
+                    Rectangle {   // los laterales, atenuados
+                        anchors.fill: parent; color: "black"
+                        opacity: (1 - slot.near) * (ma.containsMouse ? 0.12 : 0.38)
+                        Behavior on opacity { NumberAnimation { duration: 150 } }
+                    }
+                }
+                Rectangle {   // borde fino claro; tapa además el dentado del recorte
+                    anchors.fill: parent
+                    color: "transparent"; antialiasing: true
+                    border.width: slot.near > 0.5 ? 2 : 1
+                    border.color: Qt.rgba(1, 1, 1, 0.14 + 0.76 * slot.near)
+                }
+                Rectangle {   // fondo en uso
+                    visible: slot.path === Wallpapers.current
+                    anchors { right: parent.right; top: parent.top; margins: 10 }
+                    width: 24; height: 24; radius: 12; color: Theme.accent
+                    Ico { anchors.centerIn: parent; name: "check"; font.pixelSize: 14; color: "white" }
+                }
                 MouseArea {
-                    id: arMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                    onClicked: modelData.left ? view.decrementCurrentIndex() : view.incrementCurrentIndex()
+                    id: ma
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: if (slot.v === wp.target) wp.apply(); else wp.target = slot.v
                 }
             }
-        }
-
-        Column {
-            anchors.centerIn: parent
-            visible: wp.count === 0
-            spacing: 4
-            Ico { anchors.horizontalCenter: parent.horizontalCenter; name: "image"; font.pixelSize: 28; color: Theme.textMute }
-            Txt { anchors.horizontalCenter: parent.horizontalCenter; text: "No se encontraron imágenes."; font.pixelSize: m.fs; color: Theme.textMute }
         }
     }
 
-    // ------------------------------------------------ información y ayuda
-    ColumnLayout {
-        id: info
-        anchors { left: parent.left; right: parent.right; top: stage.bottom; topMargin: m.gap; leftMargin: wp.pad; rightMargin: wp.pad }
-        spacing: 2
+    // ------------------------------------------------ filtro por color dominante
+    Glass {
+        anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: m.barH + 2 * m.margin + m.gap }
+        width: dots.implicitWidth + 24; height: 40; radius: 20
+        color: Theme.panel
+        Row {
+            id: dots
+            anchors.centerIn: parent
+            spacing: m.compact ? 8 : 10
+            Repeater {
+                model: [{ id: "", label: "Todos", color: "transparent" }].concat(WallColors.defs)
+                delegate: Item {
+                    id: dot
+                    required property var modelData
+                    readonly property bool sel: wp.filter === modelData.id
+                    readonly property bool has: modelData.id === "" || Wallpapers.list.some(function (p) { return WallColors.groups[p] === dot.modelData.id; })
+                    width: modelData.id === "" ? all.implicitWidth + 18 : 24; height: 24
+                    opacity: has ? 1 : 0.28
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: dot.modelData.id === "" ? parent.width : (dot.sel || dotMa.containsMouse ? 22 : 18)
+                        height: dot.modelData.id === "" ? 24 : width
+                        radius: height / 2
+                        color: dot.modelData.id === "" ? (dot.sel ? Theme.accent : dotMa.containsMouse ? Theme.glassHi : "transparent") : dot.modelData.color
+                        border.width: dot.sel ? 2 : 1
+                        border.color: dot.sel ? "white" : Theme.stroke
+                        Behavior on width { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+                    }
+                    Txt { id: all; visible: dot.modelData.id === ""; anchors.centerIn: parent; text: "Todos"; font.pixelSize: m.barFsSm; color: dot.sel ? "white" : Theme.textDim }
+                    MouseArea {
+                        id: dotMa
+                        anchors.fill: parent
+                        enabled: dot.has
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: wp.setFilter(dot.sel ? "" : dot.modelData.id)
+                    }
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------ nombre y ayuda
+    Column {
+        anchors { horizontalCenter: parent.horizontalCenter; top: strip.bottom; topMargin: m.compact ? 10 : 20 }
+        width: parent.width - 40
+        spacing: 4
         Txt {
-            Layout.fillWidth: true
-            horizontalAlignment: Text.AlignHCenter
-            text: wp.selPath === "" ? "" : wp.nameOf(wp.selPath) + (wp.selPath === Wallpapers.current ? "  ·  fondo actual" : "")
-            font.pixelSize: m.fs
-            font.weight: Font.DemiBold
+            width: parent.width; horizontalAlignment: Text.AlignHCenter
+            text: wp.count === 0 ? "No se encontraron fondos"
+                : wp.selPath.split("/").pop().replace(/\.[^.]+$/, "") + (wp.selPath === Wallpapers.current ? "  ·  en uso" : "")
+            font.pixelSize: m.fsLg; font.weight: Font.DemiBold
         }
         Txt {
-            Layout.fillWidth: true
-            horizontalAlignment: Text.AlignHCenter
-            text: (m.compact ? "←/→ o rueda · Enter o clic para aplicar" : "Arrastra, usa la rueda o ←/→ · Enter o clic en el central para aplicar")
-                  + "\nTus imágenes (png, jpg, webp) en ~/Pictures/Wallpapers aparecen solas"
-            font.pixelSize: m.fsSm
-            color: Theme.textMute
-            wrapMode: Text.Wrap
+            width: parent.width; horizontalAlignment: Text.AlignHCenter
+            text: wp.count === 0 && wp.filter !== "" ? "Ningún fondo de este color; elige otro punto o «Todos»" : wp.count === 0 ? "Copia imágenes png, jpg o webp en ~/Pictures/Wallpapers" : "← → o rueda para moverte  ·  Enter para aplicar  ·  Esc para cerrar"
+            font.pixelSize: m.fsSm; color: Theme.textDim
         }
     }
 }

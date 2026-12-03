@@ -42,7 +42,7 @@ hl.config({
 
 -- capas de susej-shell: desenfoque detrás de barra, docks y paneles (solo PC real)
 if not vm then
-    hl.layer_rule({ name = "susej-blur", match = { namespace = "^susej-(bar|dock|rail|sysmon|wallpaper|notif|notifcenter|launcher|quick|calendar)$" }, blur = true, ignore_alpha = 0.3 })
+    hl.layer_rule({ name = "susej-blur", match = { namespace = "^susej-(bar|dock|rail|sysmon|wallpaper|notif|notifcenter|launcher|quick|calendar|overlay)$" }, blur = true, ignore_alpha = 0.3 })
 end
 
 -- ventanas flotantes (diálogos, ventanas que piden tamaño propio): nunca más grandes
