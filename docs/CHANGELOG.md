@@ -227,3 +227,7 @@
 - `assets/hyprlock.conf` y `scripts/susej-lock`: fondo actual difuminado, reloj, fecha en español, logo «S», campo de contraseña y colores del tema. Super+L, menú de energía y Herramientas. Bloqueo automático opcional (5/10/30 min) en controles rápidos, **desactivado por defecto** (`IdleMonitor` de Quickshell, sin hypridle).
 - Sesión live: root no tiene contraseña; se desbloquea con **Enter** y el campo vacío (la pantalla lo dice). No se ha puesto una contraseña conocida porque la ISO lleva `sshd` con acceso de root por contraseña. Salida de emergencia: Ctrl+Alt+F2, entrar como `root` y `pkill -USR1 hyprlock`.
 - Opciones contrastadas con el binario y el ejemplo oficial de hyprlock. **Sin probar en pantalla**: hyprlock necesita Hyprland (en KDE bloquearía la sesión del usuario).
+
+## 2026-12-02 — ISO de prueba -shell11 (audio corregido, carrusel y herramientas)
+- `out/susej-2026.12.02-shell11-x86_64.iso` (2 113 830 912 bytes), sha256 `3f32981b99c8788a6a65804c21dbc02f63462ddf7d80b845ceb48e6f510466f3`. Dentro del sistema construido: shell idéntica a `configs/`, paquetes nuevos, `ConditionUser=` anulado en las 4 unidades de PipeWire y `cow_spacesize=2G` en el arranque.
+- **Pendiente: copiarla a `susej_compartido`** (polkit no autorizó la copia), comprobar los permisos de `/root` dentro del sistema construido y probarla en la VM.
