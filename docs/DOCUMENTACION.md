@@ -329,6 +329,11 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + Shift + E | Salir de Hyprland |
 | Super + 1…9 | Ir al escritorio 1…9 |
 | Super + Shift + 1…9 | Mover ventana al escritorio 1…9 |
+| Super + A | Controles rápidos |
+| Super + W | Carrusel de fondos |
+| Super + N | Centro de notificaciones |
+| Super + M | Monitor del sistema (flotante) |
+| Super + X | Menú de energía (↑ ↓ y Enter) |
 | Super + V | Historial del portapapeles |
 | Super + Tab | Vista general de ventanas (repetir: siguiente) |
 | Impr (Print) | Captura de pantalla completa |
@@ -338,11 +343,18 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Silenciar (XF86AudioMute) | wpctl silenciar/activar salida |
 | Silenciar micrófono (XF86AudioMicMute) | wpctl silenciar/activar entrada |
 | Brillo + / − (XF86MonBrightnessUp/Down) | brightnessctl ±5 % (sin bajar de 1 %; se repite al mantener) |
-| 3 dedos horizontal (touchpad) | Cambiar de escritorio |
+| 3 dedos horizontal (touchpad, solo PC real) | Cambiar de escritorio |
 
 Los vídeos van a `~/Videos`. Las capturas se guardan en `~/Pictures/Screenshots/susej-AAAAMMDD-HHMMSS.png`, se copian al
 portapapeles (`wl-copy`) y avisan con una notificación de SUSEJ. Si se cancela la selección
 de zona, no se guarda nada.
+
+Los atajos de paneles abren y cierran; Esc cierra y solo hay un panel abierto a la vez. Cada panel
+tiene su IPC: `qs ipc -p ~/.config/quickshell/susej call quick toggle` (`quick`, `wallpaper`,
+`notifs`, `sysmon`, `power`, `launcher`; también `open` y `close`).
+
+El escritorio solo cambia con Super+1…9, con los botones de la barra o al ir a una ventana que está
+en otro (dock, Super+Tab). Ni rueda, ni bordes, ni esquinas.
 
 Uso con ratón: botón de ajustes/red/batería de la barra → controles rápidos; clic derecho en el escritorio → fondos; clic derecho en una app del dock →
 Nueva ventana / Cerrar; campana → notificaciones; botón CPU (compacto) → monitor.

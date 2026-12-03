@@ -32,6 +32,8 @@ Item {
     implicitHeight: m.dockH + Math.max(m.tipRoom, menuH)
     property alias body: body
 
+    Keys.onPressed: function (e) { if (dock.powerOpen) e.accepted = power.key(e.key); else if (dock.menuOpen && e.key === Qt.Key_Escape) { ShellState.close(); e.accepted = true; } }
+
     PowerMenu {
         id: power
         m: dock.m

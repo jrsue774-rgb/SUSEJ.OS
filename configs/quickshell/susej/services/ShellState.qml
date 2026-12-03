@@ -33,6 +33,20 @@ Singleton {
         function close(): void { st.close(); }
     }
 
+    // un handler por panel:  qs ipc -p <carpeta> call quick toggle   (también open / close)
+    component PanelIpc: IpcHandler {
+        required property string name
+        target: name
+        function toggle(): void { st.toggle(name); }
+        function open(): void { st.panel = name; }
+        function close(): void { if (st.panel === name) st.close(); }
+    }
+    PanelIpc { name: "quick" }          // Super+A
+    PanelIpc { name: "wallpaper" }      // Super+W
+    PanelIpc { name: "notifs" }         // Super+N
+    PanelIpc { name: "sysmon" }         // Super+M
+    PanelIpc { name: "power" }          // Super+X
+
     // Super+Tab: abre la vista de ventanas; si ya está abierta, pasa a la siguiente
     signal nextWindow()
     IpcHandler { target: "windows"; function next(): void { if (st.panel === "windows") st.nextWindow(); else st.panel = "windows"; } }

@@ -85,6 +85,14 @@ if not vm then
     hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 end
 
+-- paneles de la shell: el mismo atajo abre y cierra; Esc cierra; solo uno abierto a la vez
+local function toggle(name) return hl.dsp.exec_cmd("qs ipc -p " .. shelldir .. " call " .. name .. " toggle") end
+hl.bind(mod .. " + A",         toggle("quick"))       -- controles rápidos
+hl.bind(mod .. " + W",         toggle("wallpaper"))   -- carrusel de fondos
+hl.bind(mod .. " + N",         toggle("notifs"))      -- centro de notificaciones
+hl.bind(mod .. " + M",         toggle("sysmon"))      -- monitor del sistema
+hl.bind(mod .. " + X",         toggle("power"))       -- menú de energía
+
 -- apps
 hl.bind(mod .. " + Return",    hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + D",         hl.dsp.exec_cmd(launcher))

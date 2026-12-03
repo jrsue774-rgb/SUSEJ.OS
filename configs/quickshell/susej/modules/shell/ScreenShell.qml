@@ -58,6 +58,8 @@ Scope {
     PanelWindow {
         screen: sc.modelData
         WlrLayershell.namespace: "susej-dock"
+        // teclado solo con el menú de energía o de app abierto (Esc, flechas); al cerrarlo se suelta
+        WlrLayershell.keyboardFocus: dock.popupOpen && sc.focusedScreen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         anchors { bottom: true; left: true; right: true }
         implicitHeight: dock.implicitHeight + met.margin
         exclusiveZone: met.dockH + met.margin
@@ -66,6 +68,7 @@ Scope {
         Dock {
             id: dock
             m: met
+            focus: true
             anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: met.margin }
         }
     }
@@ -74,6 +77,7 @@ Scope {
         screen: sc.modelData
         visible: met.railVisible
         WlrLayershell.namespace: "susej-rail"
+        WlrLayershell.keyboardFocus: rail.powerOpen && sc.focusedScreen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         anchors { left: true }
         margins.left: met.margin
         implicitWidth: rail.implicitWidth
@@ -81,16 +85,17 @@ Scope {
         exclusiveZone: met.railW + met.margin
         color: "transparent"
         mask: Region { item: rail.powerOpen ? rail : rail.body }
-        SideDock { id: rail; m: met }
+        SideDock { id: rail; m: met; focus: true }
     }
 
-    // monitor desplegable en pantallas compactas (capa superior, bajo la barra)
+    // monitor desplegable, sobre las ventanas (Super+M; en compacto también desde la barra)
     LazyLoader {
-      active: met.compact && ShellState.sysmonOpen
+      active: ShellState.sysmonOpen && sc.focusedScreen
       PanelWindow {
         screen: sc.modelData
         WlrLayershell.namespace: "susej-sysmon"
         WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
         anchors { top: true; right: true }
         margins { top: met.gap; right: met.margin }
         exclusiveZone: 0
@@ -101,6 +106,8 @@ Scope {
             id: pop
             m: met
             closable: true
+            focus: true
+            Keys.onEscapePressed: ShellState.close()
             width: Math.min(implicitWidth, sc.modelData.width - 2 * met.margin)
             maxHeight: sc.modelData.height - 2 * met.barH - met.dockH - 4 * met.margin
             onCloseRequested: ShellState.close()
@@ -194,7 +201,7 @@ Scope {
 
     // centro de notificaciones (campana de la barra)
     LazyLoader {
-      active: ShellState.notifsOpen
+      active: ShellState.notifsOpen && sc.focusedScreen
       PanelWindow {
         screen: sc.modelData
         WlrLayershell.namespace: "susej-notifcenter"

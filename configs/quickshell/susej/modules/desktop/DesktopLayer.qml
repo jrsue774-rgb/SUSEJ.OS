@@ -31,7 +31,7 @@ Item {
     // Loader: el panel solo existe (y consulta datos) cuando se muestra
     Loader {
         id: sysmon
-        active: d.sideWidgets
+        active: d.sideWidgets && !ShellState.sysmonOpen      // abierto como flotante, no se repite aquí
         anchors { right: parent.right; rightMargin: m.margin; top: parent.top; topMargin: d.reserveTop + m.gap }
         sourceComponent: SysMonPanel {
             m: d.m

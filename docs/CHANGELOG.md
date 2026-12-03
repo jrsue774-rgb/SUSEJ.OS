@@ -281,3 +281,9 @@
 - `hyprland.lua`: `XCURSOR_THEME=Adwaita` explícito (está en la ISO, 63 cursores, y era ya el tema por defecto), `enable_hyprcursor = false` (no hay temas hyprcursor). En VM: `no_hardware_cursors = 1` (ya estaba), `no_warps` y `hide_on_touch = false` (por defecto oculta el puntero si VirtualBox simula una tableta multitáctil). Nunca se oculta por inactividad ni al escribir.
 - `WLR_NO_HARDWARE_CURSORS` (en `.zprofile`) no tiene efecto: Hyprland 0.57 no la lee. Se deja como estaba.
 - Capas de la shell: el lanzador y los paneles a pantalla completa toman todo el ratón y el teclado a propósito mientras están abiertos y desaparecen al cerrarse; con dos pantallas podían abrirse en la que no se ve. Ninguna capa oculta el cursor.
+
+## 2026-12-03 — Atajos para los paneles (sin ISO nueva)
+- Super+A controles rápidos, Super+W carrusel de fondos, Super+N notificaciones, Super+M monitor del sistema, Super+X menú de energía. Las cinco combinaciones estaban libres. El mismo atajo abre y cierra, Esc cierra y solo hay un panel abierto a la vez.
+- `ShellState.qml`: un handler IPC por panel (`quick`, `wallpaper`, `notifs`, `sysmon`, `power`) con `toggle`, `open` y `close`.
+- El monitor se abre flotante, sobre las ventanas, en todas las pantallas (antes solo en compacto). El menú de energía se maneja con ↑ ↓ y Enter; al abrirlo no hay nada elegido. Dock y dock lateral solo toman el teclado con el menú abierto.
+- Probado en la vista previa: los 5 por IPC, también con dos pantallas simuladas, y el teclado del menú. Esc y los atajos en Hyprland real, pendientes de la VM. Capturas `monitor-flotante-*`.

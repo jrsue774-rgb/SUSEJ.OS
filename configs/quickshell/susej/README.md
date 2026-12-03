@@ -93,3 +93,8 @@ pantalla); siempre se ajusta al área libre. Japonés y chino necesitan una fuen
 
 Vista previa: no escribe estado en `$HOME` salvo `SUSEJ_PREVIEW_WRITE=1`. Demos:
 `SUSEJ_DEMO=calendar`, `SUSEJ_DEMO_SETWP=/ruta/imagen` (cambia el fondo a los 2 s).
+
+## IPC de paneles
+`quick`, `wallpaper`, `notifs`, `sysmon`, `power` y `launcher` tienen `toggle`, `open` y `close`:
+`qs ipc -p <carpeta> call quick toggle`. El resto: `call panel toggle <nombre>`. Registro de energía:
+`/tmp/susej-power.log` (`scripts/susej-power`).

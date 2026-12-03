@@ -44,9 +44,9 @@ Item {
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: met.margin }
     }
 
-    // monitor desplegable (solo pantallas compactas)
+    // monitor desplegable
     Loader {
-        active: met.compact && ShellState.sysmonOpen
+        active: ShellState.sysmonOpen
         anchors { right: parent.right; rightMargin: met.margin; top: bar.bottom; topMargin: met.gap }
         sourceComponent: SysMonPanel {
             m: met

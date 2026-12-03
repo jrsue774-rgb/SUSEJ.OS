@@ -72,6 +72,8 @@ Item {
         }
     }
 
+    Keys.onPressed: function (e) { if (rail.powerOpen) e.accepted = power.key(e.key); }
+
     PowerMenu {
         id: power
         m: rail.m
