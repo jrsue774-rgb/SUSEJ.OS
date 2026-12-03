@@ -42,6 +42,7 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 | susej-shell etapa 4 | Notificaciones (avisos, centro con historial, «No molestar») | `cbc89fd` |
 | susej-shell etapa 5 | Lanzador de apps propio (sustituye a wofi) | `21fb6d3` |
 | susej-shell etapa 6 | Controles rápidos (volumen, brillo, Wi-Fi, Bluetooth, batería) | ver CHANGELOG |
+| Carrusel y herramientas | Carrusel a pantalla completa, temas, multimedia, captura, portapapeles, ventanas, modo noche, clima, programas, instalar, bloqueo | ver CHANGELOG |
 | Mejoras visuales | Colores dinámicos (Matugen), calendario, idioma y estilo del reloj, carrusel de fondos | ver CHANGELOG |
 
 ### Etapas pendientes
@@ -75,7 +76,7 @@ Las ISOs anteriores (`-shell` … `-shell5`, `-hyprland`, base y las del 30-nov)
 susej/
 ├── AGENTS.md                reglas y estado del proyecto
 ├── archiso/                 perfil de Archiso (copia de releng)
-│   ├── packages.x86_64      paquetes de la ISO (173)
+│   ├── packages.x86_64      paquetes de la ISO (177)
 │   ├── profiledef.sh        nombre (susej) y versión de la ISO
 │   ├── efiboot/, syslinux/, grub/   entradas de arranque (incl. «SUSEJ VirtualBox (noapic)»)
 │   └── airootfs/root/       .zprofile (Hyprland en tty1) y .config/hypr/hyprland.lua
@@ -226,23 +227,41 @@ brillo, Wi-Fi y normalmente Bluetooth). Solo consulta con el panel abierto.
 ![Controles rápidos con datos reales de la VM](capturas/etapa6-1366x768.png)
 ![Controles rápidos con herramientas simuladas (datos de prueba)](capturas/etapa6-800x600-simulado.png)
 
-### Selector de fondos — `modules/desktop/WallpaperPicker.qml` + `services/Wallpapers.qml`
-Botón de imagen de la barra o clic derecho en el escritorio. **Carrusel**: el fondo
-seleccionado grande en el centro, los vecinos más pequeños; arrastrar, rueda, ←/→ o clic en
-un vecino para moverse; clic en el central o Enter para aplicar (con fundido). Con el selector
-abierto la lista se actualiza sola cada 4 s. Muestra los fondos incluidos
-(`assets/wallpapers/`, `/usr/share/backgrounds/susej`) y los **fondos propios** del usuario:
-imágenes png, jpg, jpeg y webp (también en mayúsculas) de `~/Pictures/Wallpapers` (y
-`~/Imágenes/Fondos`). Si la carpeta no existe o está vacía no hay error. Esas imágenes
-quedan en la carpeta del usuario: nunca se copian a la ISO ni al repositorio. Clic aplica
-y guarda la elección (`~/.config/susej/wallpaper`). `Wallpaper.qml` dibuja el fondo.
+### Carrusel de fondos — `modules/desktop/WallpaperPicker.qml`
+Botón de imagen de la barra o clic derecho en el escritorio. A pantalla completa, con el
+escritorio oscurecido: franja circular de 5/7/9 paralelogramos (compacto/mediano/grande)
+inclinados 13°, el seleccionado más grande en el centro. Rueda o ←/→, clic para centrar, Enter
+o clic en el central aplica y cierra, Esc cierra. Puntos para filtrar por color dominante
+(`services/WallColors.qml`). Muestra los fondos incluidos y los de `~/Pictures/Wallpapers` (png,
+jpg, webp), que nunca se copian a la ISO ni al repositorio. Solo se cargan las miniaturas visibles.
 
-![Carrusel de fondos](capturas/carrusel-1366x768.png)
+![Carrusel de fondos](capturas/carrusel2-1366x768.png)
 
-![Selector de fondos](capturas/ajustes-1024x768-wallpaper.png)
+### Herramientas — `modules/tools/`
+Se abren desde la rejilla de controles rápidos (`modules/quick/ToolsGrid.qml`) o con su atajo, en
+una ventana modal común (`modules/shell/Modal.qml`, `Overlays.qml`). Cerradas, no existen.
+
+| Función | Archivos | Notas |
+|---|---|---|
+| Temas | `ThemesPanel.qml`, `theme/Themes.qml` | SUSEJ, Aurora, Cumbre y Brasa (colores + fondo). Conviven con Matugen. |
+| Multimedia | `MediaPanel.qml`, `services/Cava.qml` | MPRIS y espectro; `cava` solo con música y el panel abierto. |
+| Captura y grabación | `CapturePanel.qml`, `services/Capture.qml`, `scripts/susej-capture` | grim, slurp, wf-recorder. Tiempo de grabación en la barra. |
+| Portapapeles | `ClipboardPanel.qml`, `services/Clip.qml` | cliphist, 50 entradas, búsqueda, borrar todo. Necesita dos vigilantes `wl-paste`. |
+| Ventanas | `WindowsPanel.qml` | Miniaturas con `ScreencopyView`; icono si no es posible. |
+| Clima | `WeatherPanel.qml`, `services/Weather.qml` | Open-Meteo, Cochabamba por defecto, cada 30 min; indicador bajo el reloj. |
+| Programas | `WelcomePanel.qml`, `services/Live.qml`, `scripts/susej-install-apps` | Repositorios oficiales con pacman; se abre sola la primera vez. |
+| Instalar | `InstallPanel.qml`, `scripts/susej-install-system` | Solo en la sesión live. Abre archinstall: **instala Arch, aún no copia el escritorio SUSEJ**. |
+| Bloqueo | `scripts/susej-lock`, `assets/hyprlock.conf` | En la sesión live, Enter con el campo vacío. Automático: desactivado por defecto. |
+| Modo noche | `services/Night.qml` | hyprsunset; sección en controles rápidos. |
+
+| | |
+|---|---|
+| ![Temas](capturas/temas-1366x768.png) | ![Multimedia](capturas/multimedia-1366x768.png) |
+| ![Portapapeles](capturas/portapapeles-1366x768.png) | ![Ventanas (de muestra)](capturas/ventanas-1366x768.png) |
+| ![Clima](capturas/clima-1366x768.png) | ![Programas](capturas/bienvenida-1366x768.png) |
 
 > Solo un panel flotante abierto a la vez (`ShellState.panel`: monitor desplegable, energía,
-> fondos, menú de app, notificaciones, lanzador, controles rápidos, calendario). Clic izquierdo en el escritorio cierra el abierto.
+> fondos, menú de app, notificaciones, lanzador, controles rápidos, calendario, herramientas). Clic izquierdo en el escritorio cierra el abierto.
 
 ---
 
@@ -299,15 +318,18 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + Shift + E | Salir de Hyprland |
 | Super + 1…9 | Ir al escritorio 1…9 |
 | Super + Shift + 1…9 | Mover ventana al escritorio 1…9 |
-| Impr (Print) | Captura de pantalla completa (grim) |
-| Super + Shift + S | Captura de una zona (slurp + grim) |
+| Super + V | Historial del portapapeles |
+| Super + Tab | Vista general de ventanas (repetir: siguiente) |
+| Impr (Print) | Captura de pantalla completa |
+| Super + Shift + S | Captura de una zona |
+| Super + Shift + G | Grabar la pantalla / detener |
 | Subir / bajar volumen (XF86AudioRaise/LowerVolume) | wpctl ±5 % (se repite al mantener; funciona bloqueado) |
 | Silenciar (XF86AudioMute) | wpctl silenciar/activar salida |
 | Silenciar micrófono (XF86AudioMicMute) | wpctl silenciar/activar entrada |
 | Brillo + / − (XF86MonBrightnessUp/Down) | brightnessctl ±5 % (sin bajar de 1 %; se repite al mantener) |
 | 3 dedos horizontal (touchpad) | Cambiar de escritorio |
 
-Las capturas se guardan en `~/Pictures/Capturas/susej-AAAAMMDD-HHMMSS.png`, se copian al
+Los vídeos van a `~/Videos`. Las capturas se guardan en `~/Pictures/Screenshots/susej-AAAAMMDD-HHMMSS.png`, se copian al
 portapapeles (`wl-copy`) y avisan con una notificación de SUSEJ. Si se cancela la selección
 de zona, no se guarda nada.
 
@@ -348,7 +370,7 @@ Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprl
 activado), `firefox-i18n-es-es`. Herramientas de terminal: `git`, `nano`, `neovim`, `btop`,
 `fastfetch`, `curl`, `wget`, `unzip`, `zip`, `7zip` (sustituye a `p7zip`), `tree`, `fzf`, `ripgrep`,
 `bat`, `tmux`, y de la lista base de releng `openssh`, `rsync`, `man-db`, `man-pages`.
-`matugen` (colores dinámicos) y `wqy-zenhei` (fuente para el reloj en japonés y chino). `wofi` se quitó en la etapa 5.
+`cava`, `wf-recorder`, `cliphist` y `hyprsunset` (herramientas de la shell), `matugen` (colores dinámicos) y `wqy-zenhei` (fuente para el reloj en japonés y chino). `wofi` se quitó en la etapa 5.
 
 ### Código y recursos de terceros (`configs/quickshell/susej/THIRD-PARTY.md`)
 
@@ -438,16 +460,16 @@ el dock y Super+D solo se han probado fuera de Hyprland real.
 | Requisito | Estado |
 |---|---|
 | Calendario | Hecho (`modules/calendar/`) |
-| Visualizador de audio con cava | Pendiente (cava instalado en el PC; no en la ISO ni en la shell) |
+| Visualizador de audio con cava | Hecho (panel multimedia) |
 | Colores dinámicos con Matugen (interruptor auto/fijo) | Hecho (`theme/Matugen.qml`); probar en la VM |
 | Gestos del touchpad | Parcial: 3 dedos horizontal cambia de escritorio |
-| Pantalla de bloqueo con estilo SUSEJ | Pendiente: `hyprlock` en la ISO sin configuración propia |
-| Bloqueo/apagado automático (hypridle) | Pendiente (hypridle no está en la ISO) |
+| Pantalla de bloqueo con estilo SUSEJ | Hecho; probar en la VM |
+| Bloqueo/apagado automático (hypridle) | Bloqueo automático hecho (sin hypridle); apagar la pantalla, pendiente |
 | OSD de volumen/brillo | Pendiente |
-| Fondos con `awww` y selector Coverflow | Parcial: carrusel propio con fundido; sin awww ni cambio automático |
+| Fondos con `awww` y selector Coverflow | Hecho con carrusel propio, sin awww; cambio automático pendiente |
 | Brillo con `brightnessctl` | Hecho en controles rápidos (paquete en la ISO desde la etapa 6) |
 | Multimedia con `playerctl` | Pendiente (la shell usa MPRIS directamente) |
-| Vista previa de ventanas en el dock | Pendiente |
+| Vista previa de ventanas en el dock | Vista general hecha (Super+Tab); en el dock, pendiente |
 | Configuración de usuario en JSON editable | Parcial: `~/.config/susej/settings.json` (colores, reloj); huecos del dock aún fijos |
 | Multi-monitor: paneles solo en la pantalla con foco | Pendiente (hecho solo en el lanzador) |
 | Instalador / ISO definitiva | Pendiente |

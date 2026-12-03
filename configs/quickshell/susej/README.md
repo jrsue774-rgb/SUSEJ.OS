@@ -14,6 +14,7 @@ modules/bar/         barra superior
 modules/desktop/     fondo + reloj grande + selector de fondos
 modules/launcher/    lanzador de apps
 modules/calendar/    calendario mensual
+modules/tools/       herramientas (temas, multimedia, captura, portapapeles, ventanas, clima…)
 modules/quick/       controles rápidos (volumen, brillo, Wi-Fi, Bluetooth, batería)
 modules/notif/       avisos emergentes, tarjeta y centro de notificaciones
 modules/dock/        dock inferior, dock lateral, menú de energía, menú de app
@@ -33,11 +34,17 @@ Barra, dock y dock lateral tienen tamaños base propios por clase (`Metrics.c(co
 - Vista previa en cualquier escritorio: `scripts/susej-preview.sh [auto|1366x768] [captura.png]`
 
 ## Fondos (carrusel)
-Botón de imagen en la barra o clic derecho en el escritorio. Carrusel con el fondo
-seleccionado grande en el centro: arrastrar, rueda, ←/→ o clic en un vecino; clic en el
-central o Enter aplica. Lista `assets/wallpapers/`, `/usr/share/backgrounds/susej`,
-`~/Pictures/Wallpapers` y `~/Imágenes/Fondos`; con el selector abierto se actualiza cada
-4 s. La elección se guarda en `~/.config/susej/wallpaper`. Cambio con fundido.
+A pantalla completa, desde la barra o con clic derecho en el escritorio. Rueda, ←/→, clic para
+centrar; Enter o clic en el central aplica; filtro por color dominante. Lista `assets/wallpapers/`,
+`/usr/share/backgrounds/susej`, `~/Pictures/Wallpapers` y `~/Imágenes/Fondos`.
+
+## Herramientas (`modules/tools/`)
+`themes`, `media`, `capture`, `clipboard` (Super+V), `windows` (Super+Tab), `weather`, `welcome`,
+`install`. Abrir desde fuera: `qs ipc -p <carpeta> call panel toggle <nombre>`.
+Para añadir una: componente en `Overlays.qml`, nombre en `ShellState.overlays` y ficha en
+`ToolsGrid.qml`. Vista previa: `SUSEJ_DEMO=<nombre>` y `SUSEJ_DEMO_STEPS="función:valor,…"`;
+además `SUSEJ_DEMO_WINDOWS=n`, `SUSEJ_DEMO_LIVE=1`, `SUSEJ_DEMO=night`.
+Los scripts de `scripts/` necesitan permiso de ejecución (`profiledef.sh`).
 
 ## Dock
 Clic = enfocar o abrir. Clic derecho en una app = «Nueva ventana» / «Cerrar».
