@@ -4,8 +4,8 @@ import qs.theme
 import qs.services
 import qs.widgets
 
-// Reloj grande central: hora, día, fecha y lema. Se escala para caber en el
-// área libre que le asigna el escritorio (nunca se superpone con paneles).
+// Reloj grande: hora, día, fecha, lema y clima. Se puede arrastrar o colocar en 9 posiciones
+// (Controles rápidos › Apariencia); siempre queda completo en el área libre.
 Item {
     id: bc
     required property var m
@@ -32,20 +32,95 @@ Item {
         NumberAnimation { target: body; property: "opacity"; to: 1; duration: 220; easing.type: Easing.OutCubic }
     }
 
-    // escala de ajuste al hueco disponible
-    readonly property real fit: Math.min(1, width / Math.max(1, col.implicitWidth), height / Math.max(1, col.implicitHeight))
+    // ------------------------------------------------ tamaño y posición
+    // Este elemento cubre la pantalla; `free*` es lo que ocupan barra, docks, monitor y panel
+    // abierto. El centro se guarda como fracción de la pantalla y se ajusta para que el reloj
+    // quede siempre completo dentro del área libre.
+    property real freeL: 0
+    property real freeT: 0
+    property real freeR: 0
+    property real freeB: 0
+    property real maxH: height
+    property bool ready: false
+    Timer { interval: 600; running: true; onTriggered: bc.ready = true }     // sin animar al arrancar
 
-    // clic en el reloj → calendario
+    property real fit: Math.min(1, (width - freeL - freeR) / Math.max(1, col.implicitWidth), Math.min(maxH, height - freeT - freeB) / Math.max(1, col.implicitHeight))
+    Behavior on fit { enabled: bc.ready; NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+    function clampX(x) { var h = col.implicitWidth * fit / 2; return Math.max(freeL + h, Math.min(width - freeR - h, x)); }
+    function clampY(y) { var h = col.implicitHeight * fit / 2; return Math.max(freeT + h, Math.min(height - freeB - h, y)); }
+
+    property bool dragging: false
+    property bool glide: true
+    property real dragX: 0
+    property real dragY: 0
+    property real cx: dragging ? dragX : clampX(Settings.clockPos.x * width)
+    property real cy: dragging ? dragY : clampY(Settings.clockPos.y * height)
+    Behavior on cx { enabled: bc.ready && bc.glide; NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+    Behavior on cy { enabled: bc.ready && bc.glide; NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+
+    // pulsar y mover = arrastrar; pulsar sin mover (menos de 7 px) = abrir el calendario
+    property point _press
+    property point _off
+    function dragBegin(px, py) { _press = Qt.point(px, py); _off = Qt.point(cx - px, cy - py); }
+    function dragMove(px, py) {
+        if (!dragging) {
+            if (Math.hypot(px - _press.x, py - _press.y) < 7) return;
+            glide = false; dragX = cx; dragY = cy; dragging = true;
+        }
+        dragX = Math.max(0, Math.min(width, px + _off.x));
+        dragY = Math.max(0, Math.min(height, py + _off.y));
+    }
+    function dragEnd(canceled) {
+        if (!dragging) { if (!canceled) ShellState.toggle("calendar"); return; }
+        Settings.setClockPos(clampX(dragX) / width, clampY(dragY) / height);
+        glide = true; dragging = false;                     // se desliza hasta el sitio ajustado
+    }
+
     MouseArea {
-        anchors.centerIn: col
+        id: grip
         width: col.width * bc.fit; height: col.height * bc.fit
-        cursorShape: Qt.PointingHandCursor
-        onClicked: ShellState.toggle("calendar")
+        x: bc.cx - width / 2; y: bc.cy - height / 2
+        preventStealing: true
+        cursorShape: bc.dragging ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+        onPressed: function (e) { var p = mapToItem(bc, e.x, e.y); bc.dragBegin(p.x, p.y); }
+        onPositionChanged: function (e) { if (pressed) { var p = mapToItem(bc, e.x, e.y); bc.dragMove(p.x, p.y); } }
+        onReleased: bc.dragEnd(false)
+        onCanceled: bc.dragEnd(true)
+    }
+    Rectangle {   // marco mientras se arrastra
+        anchors { fill: grip; margins: -10 }
+        radius: m.radius
+        color: Theme.accentFaint
+        border.width: 1; border.color: Theme.strokeHi
+        opacity: bc.dragging ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 150 } }
+    }
+    // vista previa: SUSEJ_DEMO_DRAG="x,y" pulsa el reloj, lo arrastra a ese punto y lo suelta
+    // ("click" = pulsar sin mover); SUSEJ_DEMO_HOLD=1 lo deja sin soltar
+    Timer {
+        readonly property string spec: Config.isPreview ? (Quickshell.env("SUSEJ_DEMO_DRAG") || "") : ""
+        running: spec !== ""; interval: 1500
+        onTriggered: {
+            var x = bc.cx, y = bc.cy, t = spec.split(",").map(Number);
+            bc.dragBegin(x, y);
+            if (spec === "click") bc.dragMove(x + 3, y + 2);
+            else for (var i = 1; i <= 10; i++) bc.dragMove(x + (t[0] - x) * i / 10, y + (t[1] - y) * i / 10);
+            if (Quickshell.env("SUSEJ_DEMO_HOLD") !== "1") bc.dragEnd(false);
+        }
+    }
+    Timer {   // informe de la prueba: límites reales del reloj frente al área libre
+        running: Config.isPreview && Quickshell.env("SUSEJ_DEMO_POSLOG") === "1"; interval: 2800
+        onTriggered: {
+            var l = bc.cx - col.width * bc.fit / 2, r = bc.cx + col.width * bc.fit / 2, t = bc.cy - col.height * bc.fit / 2, b = bc.cy + col.height * bc.fit / 2;
+            var ok = l >= bc.freeL - 0.6 && r <= bc.width - bc.freeR + 0.6 && t >= bc.freeT - 0.6 && b <= bc.height - bc.freeB + 0.6;
+            console.log("SUSEJ reloj", bc.width + "x" + bc.height, "pos", JSON.stringify(Settings.clockPos), "caja", [l, t, r, b].map(Math.round).join(","),
+                        "libre", [bc.freeL, bc.freeT, bc.width - bc.freeR, bc.height - bc.freeB].map(Math.round).join(","), "escala", bc.fit.toFixed(2), ok ? "DENTRO" : "FUERA", "panel:", ShellState.panel);
+        }
     }
 
     Column {
         id: col
-        anchors.centerIn: parent
+        x: bc.cx - width / 2; y: bc.cy - height / 2
         scale: bc.fit
         spacing: Math.round(bc.sz * 0.06)
 

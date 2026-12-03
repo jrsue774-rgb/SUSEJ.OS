@@ -161,7 +161,14 @@ Hora, día de la semana, fecha y lema sobre el fondo; se coloca en el hueco libr
 barra, docks y monitor (`DesktopLayer.qml`). Se actualiza por minuto. Cuatro estilos: «Fino»,
 «Negrita» (horas gruesas, minutos en color de acento), «Cyber» (futurista, `ClockCyber.qml`, fuente
 Orbitron) y «Pincel» (tinta japonesa, `ClockPincel.qml`, fuente Kaushan Script). Día y fecha en español (por defecto),
-inglés, japonés o chino. Clic → calendario.
+inglés, japonés o chino. Clic → calendario. **Se puede mover**: arrastrándolo o con las 9
+posiciones de Controles rápidos › Apariencia (centro por defecto, con «Restablecer posición»). Se
+guarda como fracción de la pantalla y siempre se ajusta al área libre; si un panel abierto lo
+taparía, se aparta.
+
+| Arrastrado a una esquina | Con un panel abierto |
+|---|---|
+| ![](capturas/reloj-arrastrado-800x600.png) | ![](capturas/reloj-panel-abierto-800x600.png) |
 
 | Cyber | Pincel |
 |---|---|

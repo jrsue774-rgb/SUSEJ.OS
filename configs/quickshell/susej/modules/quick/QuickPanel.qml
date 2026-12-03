@@ -288,6 +288,23 @@ Glass {
                         delegate: Chip { required property var modelData; m: qp.m; label: modelData.label; selected: Settings.clockStyle === modelData.id; onClicked: Settings.setClockStyle(modelData.id) }
                     }
                 }
+                Txt { text: "Posición del reloj"; font.pixelSize: m.barFsSm; color: Theme.textMute }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 12
+                    ClockPosPicker { id: posPick; pos: Settings.clockPos; onChosen: function (px, py) { Settings.setClockPos(px, py); } }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 6
+                        Txt { Layout.fillWidth: true; text: posPick.nameOf(Settings.clockPos); font.pixelSize: m.barFs; font.weight: Font.DemiBold }
+                        Txt { Layout.fillWidth: true; wrapMode: Text.Wrap; text: "También puedes arrastrar el reloj"; font.pixelSize: m.barFsSm; color: Theme.textDim }
+                        Btn {
+                            text: "Restablecer posición"; fs: m.barFsSm
+                            enabled: Settings.clockPos.x !== 0.5 || Settings.clockPos.y !== 0.5
+                            onClicked: Settings.setClockPos(0.5, 0.5)
+                        }
+                    }
+                }
             }
 
             // ---------------------------------------- bloqueo automático

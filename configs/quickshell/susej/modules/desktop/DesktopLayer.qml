@@ -40,12 +40,18 @@ Item {
         }
     }
 
+    // espacio que ocupa el panel abierto (arriba a la derecha o sobre el dock): el reloj se aparta
+    readonly property int panelW: ["quick", "notifs", "calendar", "sysmon"].indexOf(ShellState.panel) >= 0
+        ? Math.min(width * 0.6, (m.compact ? 330 : m.c(0, 360, 390)) + 2 * m.margin) : 0
+    readonly property int panelH: ShellState.powerOpen && !m.railVisible ? 4 * Math.max(28, m.c(28, 32, 36)) + 40 : 0
+
     BigClock {
         m: d.m
-        x: d.reserveLeft + m.gap
-        width: parent.width - d.reserveLeft - d.reserveRight - 2 * m.gap
-        y: d.reserveTop + m.gap
-        // en compacto el reloj ocupa la parte alta del hueco; en grande, ~55 %
-        height: Math.max(60, (parent.height - d.reserveTop - d.reserveBottom) * (m.compact ? 0.55 : 0.62))
+        anchors.fill: parent
+        freeL: d.reserveLeft + m.gap
+        freeR: Math.max(d.reserveRight, d.panelW) + m.gap
+        freeT: d.reserveTop + m.gap
+        freeB: d.reserveBottom + d.panelH + m.gap
+        maxH: Math.max(60, (d.height - d.reserveTop - d.reserveBottom) * (m.compact ? 0.55 : 0.62))
     }
 }

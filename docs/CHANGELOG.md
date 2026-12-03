@@ -238,3 +238,10 @@
 - Fuentes OFL 1.1 incluidas sin modificar en `assets/fonts/` con su licencia (Google Fonts). Permanent Marker y Rock Salt descartadas: son Apache 2.0. Japonés y chino usan la fuente de respaldo `wqy-zenhei` de la ISO.
 - Selector en Controles rápidos › Apariencia; cambio con fundido de 150+220 ms y elección guardada. Sin animaciones en reposo: en modo VM, CPU 0,8 % (Fino), 1,2 % (Cyber) y 1,4 % (Pincel) a 800×600.
 - Capturas `reloj-cyber-*`, `reloj-pincel-*`, `reloj-japones-chino`, `reloj-ajustes-1920x1080`.
+
+## 2026-12-02 — Reloj movible (sin ISO nueva)
+- `BigClock.qml`: se arrastra con el ratón (con marco visible) y al soltarlo se ajusta para quedar completo en el área libre, sin tapar barra, docks ni monitor. Menos de 7 px de movimiento cuenta como clic y abre el calendario.
+- Controles rápidos › Apariencia › «Posición del reloj»: 9 posiciones (`widgets/ClockPosPicker.qml`), nombre de la actual y «Restablecer posición». Por defecto, centro de la pantalla (antes, parte alta del hueco libre).
+- Guardado en `settings.json` como fracción de la pantalla (`clockPos`), así que se adapta a otra resolución. Un valor no válido vuelve al centro.
+- Con un panel abierto (controles, notificaciones, calendario, monitor desplegable o energía) el reloj se aparta y, si hace falta, se reduce; al cerrarlo vuelve a su sitio.
+- Probado con los 4 estilos: 9 posiciones a 800×600, esquinas en las otras resoluciones, arrastre fuera de la pantalla, misma posición en 3 resoluciones, clic sin mover y paneles abiertos: siempre dentro del área libre. El arrastre se probó llamando a las mismas funciones que usa el ratón (`SUSEJ_DEMO_DRAG`). Capturas `reloj-centro-*`, `reloj-arrastrado-*`, `reloj-arrastrando-*`, `reloj-panel-abierto-*`, `reloj-selector-posicion`.

@@ -16,6 +16,7 @@ Singleton {
     property string theme: "susej"         // theme/Themes.qml
     property string clockLang: "es"
     property var place: ({ name: "Cochabamba", lat: -17.3895, lon: -66.1568 })   // ciudad del clima
+    property var clockPos: ({ x: 0.5, y: 0.5 })   // centro del reloj, en fracción de la pantalla
     property string clockStyle: "fino"
     property int autoLock: 0               // minutos sin uso para bloquear; 0 = nunca
     property bool welcomed: false          // la app de bienvenida ya se mostró
@@ -40,13 +41,14 @@ Singleton {
 
     function save() {
         if (!root.loaded || !Config.canWrite) return;   // no pisar el archivo antes de leerlo
-        var t = JSON.stringify({ dynamicColors: root.dynamicColors, theme: root.theme, autoLock: root.autoLock, welcomed: root.welcomed, place: root.place, clockLang: root.clockLang, clockStyle: root.clockStyle }, null, 2);
+        var t = JSON.stringify({ dynamicColors: root.dynamicColors, theme: root.theme, clockPos: root.clockPos, autoLock: root.autoLock, welcomed: root.welcomed, place: root.place, clockLang: root.clockLang, clockStyle: root.clockStyle }, null, 2);
         Quickshell.execDetached(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf "%s\\n" "$2" > "$1"', "sh", root.file, t]);
     }
     function setDynamic(v) { root.dynamicColors = v; root.save(); }
     function setPlace(p) { root.place = { name: p.name, lat: p.lat, lon: p.lon }; root.save(); }
     function setWelcomed() { if (!root.welcomed) { root.welcomed = true; root.save(); } }
     function setAutoLock(v) { root.autoLock = v; root.save(); }
+    function setClockPos(x, y) { root.clockPos = { x: Math.round(x * 1e4) / 1e4, y: Math.round(y * 1e4) / 1e4 }; root.save(); }
     function setTheme(v) { root.theme = v; root.dynamicColors = false; root.save(); }
     function setClockLang(v) { root.clockLang = v; root.save(); }
     function setClockStyle(v) { root.clockStyle = v; root.save(); }
@@ -62,6 +64,8 @@ Singleton {
                 if (o.place && typeof o.place.name === "string" && typeof o.place.lat === "number" && typeof o.place.lon === "number") root.place = o.place;
                 root.welcomed = o.welcomed === true;
                 if ([0, 5, 10, 30].indexOf(o.autoLock) >= 0) root.autoLock = o.autoLock;
+                var cp = o.clockPos;
+                if (cp && cp.x >= 0 && cp.x <= 1 && cp.y >= 0 && cp.y <= 1) root.clockPos = { x: cp.x, y: cp.y };
                 if (["es", "en", "ja", "zh"].indexOf(o.clockLang) >= 0) root.clockLang = o.clockLang;
                 if (root.styles.some(function (x) { return x.id === o.clockStyle; })) root.clockStyle = o.clockStyle;
             } catch (e) {}
