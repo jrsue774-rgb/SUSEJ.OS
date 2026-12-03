@@ -40,8 +40,8 @@ ISO Hyprland (2026-12-01): `out/susej-2026.12.01-hyprland-x86_64.iso` (copia en 
 
 ### Encargo grande del 2026-12-02: código completo
 Puntos 0-4 hechos, un commit por función (audio, carrusel, temas, multimedia, captura,
-portapapeles, ventanas, modo noche, clima, programas, instalar, bloqueo). ISO: `-shell12` (con relojes Cyber/Pincel y reloj movible), en Windows. Después, en el perfil y
-sin ISO: reloj «Geométrico» en lugar de Cyber y Pincel.
+portapapeles, ventanas, modo noche, clima, programas, instalar, bloqueo). ISO: `-shell12` (con relojes Cyber/Pincel y reloj movible), en Windows. La más reciente es
+`susej-2026.12.03-shell0.1` (posterior a `-shell12`): reloj «Geométrico» en lugar de Cyber y Pincel.
 Solo comprobable en Hyprland/VM: audio, hyprlock, miniaturas de ventanas, captura y grabación
 reales, hyprsunset, cliphist, instalación de programas. Pendiente: copiar el escritorio SUSEJ al
 disco al instalar.

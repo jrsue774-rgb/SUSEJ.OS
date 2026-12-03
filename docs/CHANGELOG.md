@@ -261,3 +261,7 @@
 - **Retirados** `ClockCyber.qml`, `ClockPincel.qml`, Orbitron y Kaushan Script (siguen en el historial, commit `8664e03`; sus capturas se conservan). Si estaban guardados, el reloj pasa a «Fino». El rojo de `accent2` en el tema SUSEJ se mantiene.
 - Se conservan Fino, Negrita, la posición movible y el clic que abre el calendario. El reloj se coloca en píxeles enteros para que el texto salga nítido.
 - Probado a 800×600, 1024×600, 1366×768 y 1920×1080, con los 7 días en español, WEDNESDAY en esquinas, arrastre, panel abierto y clic: siempre dentro del área libre. CPU en reposo en modo VM: 0,8 % (Fino: 0,9 %). `SUSEJ_DEMO_DATE` fija la fecha en la vista previa. Capturas `reloj-geometrico-*`.
+
+## 2026-12-03 — ISO de prueba -shell0.1 (reloj Geométrico)
+- Nombre elegido por el usuario; es **posterior** a `-shell12`. Igual que esa, con el reloj «Geométrico» en lugar de Cyber y Pincel.
+- `out/susej-2026.12.03-shell0.1-x86_64.iso` (2 113 830 912 bytes), en `susej_compartido` con el mismo sha256 `44c592caef81d78fe8c0888e928295364f492ddb76363930f3b19faa708f9afb`. `airootfs.sfs` coincide con su sha512; shell idéntica a `configs/`. Copia por trozos de 64 MB sin reintentos. **Pendiente: prueba en VM.**

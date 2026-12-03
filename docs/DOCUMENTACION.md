@@ -55,6 +55,7 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 
 | ISO | Contenido | Estado |
 |---|---|---|
+| `out/susej-2026.12.03-shell0.1-x86_64.iso` (2,1 GB, sha256 `44c592ca…9afb`) | **La más reciente** (posterior a `-shell12`): reloj Geométrico en lugar de Cyber y Pincel | En `out/` y en Windows. **Pendiente: prueba en VM.** |
 | `out/susej-2026.12.02-shell12-x86_64.iso` (2,1 GB, sha256 `f2d6c18f…5ace`) | `-shell11` + relojes Cyber y Pincel y reloj movible | En `out/` y en Windows. **Pendiente: prueba en VM.** |
 | `out/susej-2026.12.02-shell11-x86_64.iso` (2,1 GB, sha256 `3f32981b…66f3`) | Audio de root corregido, carrusel a pantalla completa y herramientas | En `out/`. Solo en `out/`; sustituida por `-shell12`. |
 
