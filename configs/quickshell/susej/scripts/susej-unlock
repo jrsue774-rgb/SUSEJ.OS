@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# SUSEJ — desbloquea la pantalla sin pedir nada, SOLO si el usuario no tiene contraseña
+# (sesión live). Con contraseña se niega. Registro: /tmp/susej-power.log
+log=${SUSEJ_POWER_LOG:-/tmp/susej-power.log}
+say() { printf '%s  desbloquear: %s\n' "$(date '+%F %T')" "$*" >> "$log"; }
+[ "$(passwd -S 2>/dev/null | cut -d' ' -f2)" = NP ] || { say "rechazado, el usuario tiene contraseña"; exit 1; }
+pkill -USR1 -u "$(id -u)" -x hyprlock; code=$?
+say "señal enviada a hyprlock → código $code"; exit $code

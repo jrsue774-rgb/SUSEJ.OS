@@ -106,6 +106,8 @@ hl.bind(mod .. " + F",         hl.dsp.window.fullscreen({ state = 2 }))
 hl.bind(mod .. " + T",         hl.dsp.window.float({ action = "toggle" }))
 -- sesión
 hl.bind(mod .. " + L",         hl.dsp.exec_cmd(shelldir .. "/scripts/susej-lock"))
+-- desbloquear sin contraseña: solo actúa si el usuario no tiene (sesión live); funciona con la pantalla bloqueada
+hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd(shelldir .. "/scripts/susej-unlock"), { locked = true })
 hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("pkill -x qs; " .. shell))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 -- escritorios

@@ -263,7 +263,7 @@ una ventana modal común (`modules/shell/Modal.qml`, `Overlays.qml`). Cerradas, 
 | Clima | `WeatherPanel.qml`, `services/Weather.qml` | Open-Meteo, Cochabamba por defecto, cada 30 min; indicador bajo el reloj. |
 | Programas | `WelcomePanel.qml`, `services/Live.qml`, `scripts/susej-install-apps` | Repositorios oficiales con pacman; se abre sola la primera vez. |
 | Instalar | `InstallPanel.qml`, `scripts/susej-install-system` | Solo en la sesión live. Abre archinstall: **instala Arch, aún no copia el escritorio SUSEJ**. |
-| Bloqueo | `scripts/susej-lock`, `assets/hyprlock.conf` | En la sesión live, Enter con el campo vacío. Automático: desactivado por defecto. |
+| Bloqueo | `scripts/susej-lock`, `assets/hyprlock.conf` | En la sesión live, botón «Desbloquear» o Super+Shift+L (`scripts/susej-unlock`); con contraseña, solo la contraseña. Automático: desactivado por defecto. |
 | Modo noche | `services/Night.qml` | hyprsunset; sección en controles rápidos. |
 
 | | |
@@ -326,6 +326,7 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + F | Pantalla completa |
 | Super + T | Alternar ventana flotante |
 | Super + L | Bloquear (hyprlock) |
+| Super + Shift + L | Desbloquear, solo si el usuario no tiene contraseña (sesión live) |
 | Super + Shift + R | Reiniciar susej-shell |
 | Super + Shift + E | Salir de Hyprland |
 | Super + 1…9 | Ir al escritorio 1…9 |
