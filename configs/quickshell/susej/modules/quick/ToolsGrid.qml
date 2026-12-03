@@ -10,6 +10,7 @@ GridLayout {
     required property var m
     readonly property var tiles: [
         { id: "themes", icon: "palette", label: "Temas" },
+        { id: "media", icon: "music", label: "Multimedia" },
         { id: "lock", icon: "lock", label: "Bloquear" }
     ]
     columns: 4

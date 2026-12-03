@@ -191,3 +191,7 @@
 ## 2026-12-02 — Selector de temas
 - `theme/Themes.qml`: SUSEJ, Aurora, Cumbre y Brasa (colores + fondo propio CC0). `modules/tools/ThemesPanel.qml`; elegir uno apaga los colores dinámicos, y el interruptor de Matugen los recupera. Guardado en `settings.json` (`theme`). Transición de colores existente.
 - Controles rápidos › rejilla de herramientas (`modules/quick/ToolsGrid.qml`). Capturas `temas-*`.
+
+## 2026-12-02 — Panel multimedia
+- `modules/tools/MediaPanel.qml`: carátula, título, artista, progreso con salto, anterior/pausa/siguiente (MPRIS) y espectro de 32 barras (`services/Cava.qml`, `assets/cava.conf`). Se abre desde el mini reproductor de la barra o Herramientas. `cava` solo vive con música sonando y el panel abierto (comprobado: 0 procesos al cerrar). Paquete añadido: `cava`.
+- Probado con un reproductor MPRIS de prueba en un bus D-Bus privado. Capturas `multimedia-*`.

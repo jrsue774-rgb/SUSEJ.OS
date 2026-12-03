@@ -23,7 +23,7 @@ Item {
         id: ld
         anchors.fill: parent
         focus: true
-        sourceComponent: ({ wallpaper: wallpaper, themes: themes })[ShellState.panel] || null
+        sourceComponent: ({ wallpaper: wallpaper, themes: themes, media: media })[ShellState.panel] || null
         onLoaded: { item.forceActiveFocus(); intro.restart(); }
         NumberAnimation { id: intro; target: ld; property: "opacity"; from: 0; to: 1; duration: 200; easing.type: Easing.OutCubic }
     }
@@ -42,6 +42,7 @@ Item {
         }
     }
 
+    Component { id: media; MediaPanel { m: ov.m } }
     Component { id: themes; ThemesPanel { m: ov.m } }
     Component { id: wallpaper; WallpaperPicker { m: ov.m } }
 }

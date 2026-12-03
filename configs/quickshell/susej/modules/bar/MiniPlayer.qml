@@ -15,6 +15,9 @@ Item {
     implicitWidth: row.implicitWidth + 2 * pad
     readonly property int pad: m.c(6, 8, 10)
 
+    // clic en la carátula o el título → panel multimedia
+    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.toggle("media") }
+
     RowLayout {
         id: row
         anchors.centerIn: parent

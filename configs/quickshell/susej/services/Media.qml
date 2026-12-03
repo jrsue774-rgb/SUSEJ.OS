@@ -22,6 +22,10 @@ Singleton {
     readonly property string artist: active ? (player.trackArtist || player.identity || "") : ""
     readonly property string art: active ? (player.trackArtUrl || "") : ""
 
+    readonly property real length: active && player.lengthSupported ? player.length : 0
+    readonly property real position: active && player.positionSupported ? player.position : 0
+
+    function seek(s)  { if (active && player.canSeek) player.position = s; }
     function toggle() { if (active && player.canTogglePlaying) player.togglePlaying(); }
     function next()   { if (active && player.canGoNext) player.next(); }
     function prev()   { if (active && player.canGoPrevious) player.previous(); }
