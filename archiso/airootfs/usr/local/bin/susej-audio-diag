@@ -11,6 +11,9 @@ ls -ld "${XDG_RUNTIME_DIR:-/run/user/0}" 2>&1; loginctl list-sessions --no-legen
 loginctl show-session "$(loginctl list-sessions --no-legend 2>/dev/null | awk 'NR==1{print $1}')" -p Active -p Seat -p Type -p State 2>&1
 sec "systemd --user"; systemctl --user is-system-running 2>&1
 systemctl --user --no-pager status pipewire.socket pipewire.service wireplumber.service pipewire-pulse.service 2>&1 | grep -E "●|Active:|Loaded:"
+sec "Condiciones de las unidades (¿saltadas por ser root?)"
+systemctl --user show pipewire.service pipewire-pulse.service -p Id -p ConditionResult -p DropInPaths 2>&1
+sec "pactl info"; pactl info 2>&1 | head -15
 sec "Procesos"; pgrep -a -x pipewire; pgrep -a -x wireplumber; pgrep -a -x pipewire-pulse
 sec "wpctl status"; wpctl status 2>&1 | head -40
 sec "Registro de arranque del audio (/tmp/susej-audio.log)"; tail -20 /tmp/susej-audio.log 2>&1

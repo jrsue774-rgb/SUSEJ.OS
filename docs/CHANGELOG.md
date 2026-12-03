@@ -175,3 +175,8 @@
 ## 2026-12-02 — ISO de prueba -shell10 (audio en la sesión live + tipografía)
 - Versión `-shell10`. Shell idéntica a `configs/` (con la tipografía nueva: `tnum` en `Txt.qml`); `default.target.wants` de usuario con `pipewire`, `pipewire-pulse` y `wireplumber` dentro del sistema construido.
 - `out/susej-2026.12.02-shell10-x86_64.iso` (2 113 830 912 bytes). Copiada a `susej_compartido` con `dd` sin sobrescribir; sha256 `f02e7108a0a1ce6467e9eea525fc24013b6e9d495def535de4d70941db97f98c` igual en origen y copia. **Pendiente: prueba en VM.**
+
+## 2026-12-02 — Audio: causa real encontrada (sin ISO nueva)
+- **Causa**: `pipewire.service/.socket` y `pipewire-pulse.service/.socket` de Arch llevan `ConditionUser=!root` (comprobado en el sistema construido de `-shell10`) y la sesión live es de root: systemd las salta siempre. Los paquetes están todos. **Los arreglos de `-shell9` y `-shell10` no podían funcionar**: `systemctl --user start` devuelve éxito aunque la condición salte la unidad, y el arranque a mano solo se usaba sin `systemd --user`.
+- Arreglo: `airootfs/etc/systemd/user/<unidad>.d/susej-root.conf` (`ConditionUser=` vacío anula la condición) y `/usr/local/bin/susej-audio-start`, lanzado desde `.zprofile`: arranca los servicios, comprueba que los procesos existan y, si no, los lanza a mano. Registro en `/tmp/susej-audio.log`. `susej-audio-diag` muestra además `ConditionResult` y `pactl info`.
+- Probado con herramientas simuladas (unidades saltadas, arranque normal, sin `systemd --user`). **Pendiente: prueba en la VM**, incluidas las teclas de volumen y el deslizador.

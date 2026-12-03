@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# SUSEJ — arranca PipeWire, WirePlumber y pipewire-pulse en la sesión live (root).
+# 1) con systemd --user;  2) si algún proceso no aparece, a mano.
+# «systemctl start» devuelve éxito aunque una condición salte la unidad: por eso se
+# comprueban los procesos, no el código de salida. Registro: /tmp/susej-audio.log
+log=${SUSEJ_AUDIO_LOG:-/tmp/susej-audio.log}
+exec >>"$log" 2>&1
+alive() { pgrep -u "$(id -u)" -x "$1" >/dev/null; }
+wait_for() { local i; for ((i = 0; i < 20; i++)); do alive "$1" && return 0; sleep 0.1; done; return 1; }
+
+echo "== $(date '+%F %T') XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR"
+if systemctl --user show-environment >/dev/null; then
+    systemctl --user start pipewire.socket pipewire-pulse.socket pipewire.service wireplumber.service pipewire-pulse.service
+else
+    echo "sin systemd --user"
+fi
+for p in pipewire wireplumber pipewire-pulse; do
+    if wait_for "$p"; then echo "$p: en marcha"; continue; fi
+    echo "$p: no arrancó con systemd, se lanza a mano"
+    setsid -f "$p" </dev/null
+    wait_for "$p" && echo "$p: en marcha (a mano)" || echo "$p: ERROR, no arranca"
+done

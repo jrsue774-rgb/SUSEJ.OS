@@ -23,4 +23,5 @@ file_permissions=(
   ["/usr/local/bin/Installation_guide"]="0:0:755"
   ["/usr/local/bin/livecd-sound"]="0:0:755"
   ["/usr/local/bin/susej-audio-diag"]="0:0:755"
+  ["/usr/local/bin/susej-audio-start"]="0:0:755"
 )

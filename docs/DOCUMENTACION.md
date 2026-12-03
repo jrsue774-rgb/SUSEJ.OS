@@ -325,10 +325,11 @@ Idioma, teclado y hora de la ISO:
   Los relojes de la shell usan `SystemClock` + hora local del sistema (comprobado: con
   otra `TZ` la vista previa muestra esa hora).
 
-Audio de la ISO: PipeWire, pipewire-pulse y WirePlumber como servicios de usuario activados en
-`airootfs/etc/systemd/user/` (arrancan con la sesión live); además el `.zprofile` los arranca
-explícitamente, se carga `snd_hda_intel` y se quita el silencio a ALSA. Diagnóstico:
-`susej-audio-diag`.
+Audio de la ISO: las unidades de PipeWire de Arch llevan `ConditionUser=!root` y la sesión live
+es de root, así que systemd las saltaba. `airootfs/etc/systemd/user/*.d/susej-root.conf` anula la
+condición y `susej-audio-start` (desde `.zprofile`) comprueba los procesos y los lanza a mano si
+faltan (registro: `/tmp/susej-audio.log`). También se carga `snd_hda_intel` y se quita el silencio
+a ALSA. Diagnóstico: `susej-audio-diag`. **Pendiente de probar en la VM** (no incluido en `-shell10`).
 
 Arranque de la ISO: login automático de root en tty1; `~/.zprofile` lanza Hyprland
 (`susej.nogui` en la línea del kernel lo evita). En VM (`systemd-detect-virt`) se exporta

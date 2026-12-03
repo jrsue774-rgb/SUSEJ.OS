@@ -38,6 +38,17 @@ distro/
 ## Fase actual
 ISO Hyprland (2026-12-01): `out/susej-2026.12.01-hyprland-x86_64.iso` (copia en Windows). **Pendiente: prueba en VM.** susej-shell en `configs/quickshell/susej/`: etapas 1-3 (barra, reloj, docks, System Monitor) hechas; ISO `-shell` probada en VM (OK). ISO `-shell2` probada (tamaños aún grandes, Firefox desbordaba). Tamaños por breakpoint + arreglo de ventanas + etapa 4 (notificaciones) hechos → ISO `susej-2026.12.01-shell3-x86_64.iso`; **pendiente prueba en VM**. Etapa 5 (lanzador propio, wofi quitado) hecha y probada en vista previa; sin ISO nueva hasta que el usuario lo pida. Etapa 6 (controles rápidos) hecha en vista previa. ISO de prueba `susej-2026.12.02-shell10-x86_64.iso` (tipografía + servicios de audio en la sesión live + arreglo de audio + etapas 1-6 + español, La Paz, herramientas, atajos, fondos propios, zip, logo fastfetch, Matugen, calendario, reloj, carrusel) en Windows; **pendiente prueba en VM**. Siguiente: revisión con el documento original (cuando el usuario lo pase). Pruebas: `scripts/susej-preview.sh` en KDE; Hyprland real con `configs/hypr/dev-tty.lua` desde TTY.
 
+### Encargo grande del 2026-12-02 (hasta dónde se llegó)
+- Punto 0 (español, La Paz, herramientas, atajos, fondos propios): ya estaba hecho.
+- Punto 1 (audio): causa real `ConditionUser=!root`; arreglado en el perfil, pendiente de VM.
+- Punto 2 (tipografía Inter): ya estaba hecho.
+- Punto 3 (carrusel a pantalla completa): **parado**, falta `docs/referencias/carrusel.jpg`.
+- Punto 4: hecho solo el calendario. Pendiente: bloqueo, multimedia+cava, temas, captura/grabación
+  (las capturas van hoy a ~/Pictures/Capturas; se pide ~/Pictures/Screenshots), cliphist, vista de
+  ventanas, modo noche, clima, bienvenida, instalar. Paquetes verificados con `pacman -Si`: cava,
+  wf-recorder, cliphist, hyprsunset, wlsunset (aún no añadidos); hyprlock y archinstall ya están.
+- ISO final: nombre por confirmar (se pidió `-shell5`, pero la última es `-shell10`).
+
 ## Hecho
 - Fase 1 completada (2026-11-21): auditoría de solo lectura. ISO Wayland verificada
   (`susej-2026.11.19-x86_64.iso`). Panic anterior identificado:
