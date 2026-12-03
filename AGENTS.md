@@ -40,7 +40,7 @@ ISO Hyprland (2026-12-01): `out/susej-2026.12.01-hyprland-x86_64.iso` (copia en 
 
 ### Encargo grande del 2026-12-02: código completo
 Puntos 0-4 hechos, un commit por función (audio, carrusel, temas, multimedia, captura,
-portapapeles, ventanas, modo noche, clima, programas, instalar, bloqueo). ISO: `-shell11`.
+portapapeles, ventanas, modo noche, clima, programas, instalar, bloqueo). ISO: `-shell12` (añade relojes Cyber/Pincel y reloj movible), en Windows.
 Solo comprobable en Hyprland/VM: audio, hyprlock, miniaturas de ventanas, captura y grabación
 reales, hyprsunset, cliphist, instalación de programas. Pendiente: copiar el escritorio SUSEJ al
 disco al instalar.

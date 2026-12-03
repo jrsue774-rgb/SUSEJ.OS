@@ -245,3 +245,8 @@
 - Guardado en `settings.json` como fracción de la pantalla (`clockPos`), así que se adapta a otra resolución. Un valor no válido vuelve al centro.
 - Con un panel abierto (controles, notificaciones, calendario, monitor desplegable o energía) el reloj se aparta y, si hace falta, se reduce; al cerrarlo vuelve a su sitio.
 - Probado con los 4 estilos: 9 posiciones a 800×600, esquinas en las otras resoluciones, arrastre fuera de la pantalla, misma posición en 3 resoluciones, clic sin mover y paneles abiertos: siempre dentro del área libre. El arrastre se probó llamando a las mismas funciones que usa el ratón (`SUSEJ_DEMO_DRAG`). Capturas `reloj-centro-*`, `reloj-arrastrado-*`, `reloj-arrastrando-*`, `reloj-panel-abierto-*`, `reloj-selector-posicion`.
+
+## 2026-12-02 — ISO de prueba -shell12 (relojes Cyber y Pincel, reloj movible)
+- Todo lo de `-shell11` más los dos estilos de reloj y el reloj movible. Dentro del sistema construido: shell idéntica a `configs/`, fuentes OFL, scripts con permiso de ejecución, `.zprofile` y `hyprland.lua` al día. `airootfs.sfs` coincide con su sha512.
+- `out/susej-2026.12.02-shell12-x86_64.iso` (2 113 830 912 bytes), en `susej_compartido` con el mismo sha256 `f2d6c18f7f033e42019a7639609c59e87662b26f01741fa11ed7d56131385ace`. **Pendiente: prueba en VM.**
+- La copia con `dd` se cortó a los 63 MB por un fallo de `vboxsf` (aviso del kernel en `iov_iter_revert`). Se completó por trozos de 64 MB con `fsync` y reintentos (2). `-shell11` no se copió a Windows.

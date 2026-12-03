@@ -55,7 +55,8 @@ Tagline y lema que muestra la shell (`theme/Config.qml`): «Linux for a greater 
 
 | ISO | Contenido | Estado |
 |---|---|---|
-| `out/susej-2026.12.02-shell11-x86_64.iso` (2,1 GB, sha256 `3f32981b…66f3`) | Audio de root corregido, carrusel a pantalla completa y herramientas | En `out/`. **Pendiente: copia a Windows y prueba en VM.** |
+| `out/susej-2026.12.02-shell12-x86_64.iso` (2,1 GB, sha256 `f2d6c18f…5ace`) | `-shell11` + relojes Cyber y Pincel y reloj movible | En `out/` y en Windows. **Pendiente: prueba en VM.** |
+| `out/susej-2026.12.02-shell11-x86_64.iso` (2,1 GB, sha256 `3f32981b…66f3`) | Audio de root corregido, carrusel a pantalla completa y herramientas | En `out/`. Solo en `out/`; sustituida por `-shell12`. |
 | `out/susej-2026.12.02-shell10-x86_64.iso` (2,1 GB, sha256 `f02e7108…f98c`) | `-shell9` + servicios de audio activados en la sesión live, motivo claro en Volumen, tipografía Inter Medium con cifras tabulares | En `out/` y en Windows. **Pendiente: prueba en VM.** |
 | `susej-2026.12.01-shell9-x86_64.iso` (2,1 GB, sha256 `e9eda6c6…56e0`) | `-shell8` + arreglo de audio (snd_hda_intel, unmute, PipeWire en la sesión de root, `susej-audio-diag`) | En `out/` y en Windows. **Pendiente: prueba en VM.** |
 | `susej-2026.12.01-shell8-x86_64.iso` (2,1 GB, sha256 `173040ce…0b05`) | `-shell7` + colores dinámicos (Matugen), calendario, idioma y estilo del reloj, carrusel de fondos, fuente `wqy-zenhei` | En `out/` y en Windows. **Pendiente: prueba en VM.** |
@@ -456,7 +457,7 @@ EFI, VMSVGA con 3D, 128 MB de vídeo, ≥ 4 GB RAM, ≥ 2 CPU. Arrancar con
 | Barra y docks demasiado grandes en la VM | Mediano/grande usaban los tamaños grandes | Tamaños base por breakpoint (`1d2de01`). **Pendiente de probar en VM.** |
 | Menú de energía encima del monitor | Paneles independientes | Un solo panel abierto a la vez (`ShellState.panel`). |
 | El dock se quedaba sin apps | Las entradas .desktop cargaban después del cálculo | `Apps.resolve` depende de `DesktopEntries` (`21fb6d3`). |
-| `cp` a la carpeta compartida falla («enlace cruzado entre dispositivos») | vboxsf no admite bien `copy_file_range` | Copiar con `dd` y verificar con `sha256sum`. |
+| `cp` a la carpeta compartida falla («enlace cruzado entre dispositivos») | vboxsf no admite bien `copy_file_range` | Copiar con `dd` y verificar con `sha256sum`. Si `dd` también se corta, copiar por trozos de 64 MB con `conv=notrunc,fsync` y reintentos. |
 | Escritorio gráfico no iniciaba en la ISO | Faltaba el arranque de Hyprland | `.zprofile` en tty1 (sin `exec`: si falla, queda la terminal). |
 
 Pendientes conocidos: con varias pantallas, la campana, los fondos y el monitor desplegable
