@@ -17,7 +17,7 @@ GridLayout {
         { id: "weather", icon: "partly", label: "Clima" },
         { id: "welcome", icon: "package", label: "Programas" },
         { id: "lock", icon: "lock", label: "Bloquear" }
-    ]
+    ].concat(Live.live ? [{ id: "install", icon: "disk", label: "Instalar" }] : [])
     columns: 4
     columnSpacing: 8; rowSpacing: 8
     function run(id) {

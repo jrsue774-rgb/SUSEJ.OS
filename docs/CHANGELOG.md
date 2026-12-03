@@ -219,3 +219,6 @@
 - `modules/tools/WelcomePanel.qml`, `services/Live.qml`, `scripts/susej-install-apps`: 24 programas de los repositorios oficiales (comprobados con `pacman -Si`), marca los ya instalados e instala con pacman en una terminal a la vista. Comprueba Internet. En la sesión live usa `-Sy` y avisa de que se pierde al apagar; en un sistema instalado, `-Syu`. Se abre sola la primera vez (en la sesión live, en cada arranque).
 - `profiledef.sh`: `cow_spacesize=2G` (antes 256 MB) para que quepan programas en la sesión live.
 - No se ha ejecutado ninguna instalación real. Capturas `bienvenida*`.
+
+## 2026-12-02 — Acceso «Instalar SUSEJ»
+- `modules/tools/InstallPanel.qml` y `scripts/susej-install-system`: solo en la sesión live; aviso de borrado de disco, casilla obligatoria y palabra INSTALAR en la terminal antes de abrir `archinstall`. **Instala Arch Linux: el escritorio SUSEJ todavía no se copia al disco** (dicho en pantalla). No se ha probado ninguna instalación. Capturas `instalar-*`.

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# SUSEJ — abre archinstall, solo en la sesión live. No elige ni toca ningún disco por su cuenta.
+set -u
+fin() { printf '\n%s\nPulsa Enter para cerrar.' "$1"; read -r _; exit "${2:-0}"; }
+[ -d /run/archiso ] || fin "Esto solo funciona en la sesión live de SUSEJ." 1
+command -v archinstall >/dev/null || fin "No disponible: falta archinstall." 3
+curl -fsS -m 10 -o /dev/null https://archlinux.org/ || fin "Sin conexión a Internet: archinstall la necesita." 2
+printf '\e[1;31m ATENCIÓN\e[0m  archinstall puede BORRAR el disco que elijas.\n Escribe \e[1mINSTALAR\e[0m para continuar, o cualquier otra cosa para salir: '
+read -r r; [ "$r" = INSTALAR ] || fin "Cancelado: no se ha cambiado nada."
+archinstall; fin "archinstall ha terminado (código $?)."
