@@ -421,7 +421,7 @@ Todos figuran en `configs/quickshell/susej/THIRD-PARTY.md` (actualizado el 2026-
 
 ### Construir la ISO
 ```
-pkexec /home/carmen/Projects/susej/scripts/build.sh
+pkexec "$PWD/scripts/build.sh"      # desde la carpeta del proyecto
 ```
 1. Copia `configs/quickshell/susej` a `archiso/airootfs/root/.config/quickshell/susej`.
 2. Borra `work/` (temporales de mkarchiso).

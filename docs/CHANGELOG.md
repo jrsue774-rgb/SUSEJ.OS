@@ -287,3 +287,6 @@
 - `ShellState.qml`: un handler IPC por panel (`quick`, `wallpaper`, `notifs`, `sysmon`, `power`) con `toggle`, `open` y `close`.
 - El monitor se abre flotante, sobre las ventanas, en todas las pantallas (antes solo en compacto). El menú de energía se maneja con ↑ ↓ y Enter; al abrirlo no hay nada elegido. Dock y dock lateral solo toman el teclado con el menú abierto.
 - Probado en la vista previa: los 5 por IPC, también con dos pantallas simuladas, y el teclado del menú. Esc y los atajos en Hyprland real, pendientes de la VM. Capturas `monitor-flotante-*`.
+
+## 2026-12-03 — Preparación para GitHub (sin subir nada)
+- `README.md` en la raíz; ruta personal quitada de la documentación; etiqueta local `v0-anterior` en el último commit ya subido (`cced1d7`). `main` continúa esa historia: el push no necesita forzarse. Sin ISOs ni secretos en el repositorio. **Falta elegir licencia.**
