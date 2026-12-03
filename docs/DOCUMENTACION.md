@@ -158,9 +158,14 @@ assets/          logo y fondos incluidos
 
 ### Reloj grande — `modules/desktop/BigClock.qml`
 Hora, día de la semana, fecha y lema sobre el fondo; se coloca en el hueco libre que dejan
-barra, docks y monitor (`DesktopLayer.qml`). Se actualiza por minuto. Dos estilos: «Fino» y
-«Negrita» (horas gruesas, minutos en color de acento). Día y fecha en español (por defecto),
+barra, docks y monitor (`DesktopLayer.qml`). Se actualiza por minuto. Cuatro estilos: «Fino»,
+«Negrita» (horas gruesas, minutos en color de acento), «Cyber» (futurista, `ClockCyber.qml`, fuente
+Orbitron) y «Pincel» (tinta japonesa, `ClockPincel.qml`, fuente Kaushan Script). Día y fecha en español (por defecto),
 inglés, japonés o chino. Clic → calendario.
+
+| Cyber | Pincel |
+|---|---|
+| ![](capturas/reloj-cyber-1366x768.png) | ![](capturas/reloj-pincel-1366x768.png) |
 
 ![Reloj en negrita e inglés con calendario](capturas/reloj-negrita-ingles-1366x768.png)
 
@@ -382,6 +387,7 @@ activado), `firefox-i18n-es-es`. Herramientas de terminal: `git`, `nano`, `neovi
 | Prism Shell | Sin licencia | **Solo inspiración visual. No se copió código.** |
 | teashopmanager/quickshell («Hampus Quickshell») | Sin licencia | **Solo inspiración visual. No se copió código.** |
 | Inter | SIL OFL 1.1 | Tipografía. |
+| Orbitron, Kaushan Script | SIL OFL 1.1 | Relojes «Cyber» y «Pincel» (`assets/fonts/`, con su licencia). |
 | Symbols Nerd Font | MIT | Iconos. |
 | Papirus | GPL-3.0 (paquete de Arch) | Iconos de apps. |
 

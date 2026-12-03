@@ -231,3 +231,10 @@
 ## 2026-12-02 — ISO de prueba -shell11 (audio corregido, carrusel y herramientas)
 - `out/susej-2026.12.02-shell11-x86_64.iso` (2 113 830 912 bytes), sha256 `3f32981b99c8788a6a65804c21dbc02f63462ddf7d80b845ceb48e6f510466f3`. Dentro del sistema construido: shell idéntica a `configs/`, paquetes nuevos, `ConditionUser=` anulado en las 4 unidades de PipeWire y `cow_spacesize=2G` en el arranque.
 - **Pendiente: copiarla a `susej_compartido`** (polkit no autorizó la copia), comprobar los permisos de `/root` dentro del sistema construido y probarla en la VM.
+
+## 2026-12-02 — Estilos de reloj «Cyber» y «Pincel» (sin ISO nueva)
+- `modules/desktop/ClockCyber.qml`: Orbitron Black con cortes de plantilla, anillo HUD parcial, marcos de esquinas cortadas y rayas inclinadas. `modules/desktop/ClockPincel.qml`: Kaushan Script inclinada 3,5° con vetas de pincel seco, círculo ensō y trazos. Todo dibujado con QML propio (Shapes y Canvas), sin imágenes.
+- Colores de `Theme.accent`/`accent2` (siguen a Matugen y a los temas). **`accent2` del tema SUSEJ pasa de violeta `#8a3dff` a rojo `#ff2d55`**: cambia también el anillo de RAM, el degradado del disco, el espectro y «No molestar» en ese tema.
+- Fuentes OFL 1.1 incluidas sin modificar en `assets/fonts/` con su licencia (Google Fonts). Permanent Marker y Rock Salt descartadas: son Apache 2.0. Japonés y chino usan la fuente de respaldo `wqy-zenhei` de la ISO.
+- Selector en Controles rápidos › Apariencia; cambio con fundido de 150+220 ms y elección guardada. Sin animaciones en reposo: en modo VM, CPU 0,8 % (Fino), 1,2 % (Cyber) y 1,4 % (Pincel) a 800×600.
+- Capturas `reloj-cyber-*`, `reloj-pincel-*`, `reloj-japones-chino`, `reloj-ajustes-1920x1080`.

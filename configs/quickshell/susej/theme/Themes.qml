@@ -8,7 +8,7 @@ import Quickshell
 Singleton {
     readonly property var list: [
         { id: "susej", name: "SUSEJ", desc: "Azul eléctrico y rojo", wall: "susej-noche.png", colors: {
-            bg: "#05081a", glass: "#080d29", glassHi: "#1a296b", stroke: "#5c8fff", accent: "#2f7bff", accent2: "#8a3dff",
+            bg: "#05081a", glass: "#080d29", glassHi: "#1a296b", stroke: "#5c8fff", accent: "#2f7bff", accent2: "#ff2d55",
             text: "#eef2ff", textDim: "#a9b3d9", textMute: "#6d77a3" } },
         { id: "aurora", name: "Aurora", desc: "Turquesa sobre azul polar", wall: "susej-aurora.png", colors: {
             bg: "#03121a", glass: "#062029", glassHi: "#0f4a57", stroke: "#4fd6d0", accent: "#0e9aa0", accent2: "#3f7be0",

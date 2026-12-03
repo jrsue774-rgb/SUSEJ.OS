@@ -7,7 +7,7 @@ import Quickshell.Io
 // SUSEJ — ajustes del usuario guardados en ~/.config/susej/settings.json
 //   dynamicColors  true = colores del fondo (Matugen) · false = tema fijo SUSEJ
 //   clockLang      "es" (por defecto), "en", "ja", "zh" — idioma del día y la fecha
-//   clockStyle     "fino" (por defecto) o "negrita"
+//   clockStyle     "fino" (por defecto), "negrita", "cyber" o "pincel"
 Singleton {
     id: root
     readonly property string file: (Quickshell.env("HOME") || "") + "/.config/susej/settings.json"
@@ -29,7 +29,9 @@ Singleton {
     ]
     readonly property var styles: [
         { id: "fino", label: "Fino" },
-        { id: "negrita", label: "Negrita" }
+        { id: "negrita", label: "Negrita" },
+        { id: "cyber", label: "Cyber" },
+        { id: "pincel", label: "Pincel" }
     ]
     readonly property string clockLocale: {
         for (var i = 0; i < langs.length; i++) if (langs[i].id === clockLang) return langs[i].locale;
@@ -61,7 +63,7 @@ Singleton {
                 root.welcomed = o.welcomed === true;
                 if ([0, 5, 10, 30].indexOf(o.autoLock) >= 0) root.autoLock = o.autoLock;
                 if (["es", "en", "ja", "zh"].indexOf(o.clockLang) >= 0) root.clockLang = o.clockLang;
-                if (["fino", "negrita"].indexOf(o.clockStyle) >= 0) root.clockStyle = o.clockStyle;
+                if (root.styles.some(function (x) { return x.id === o.clockStyle; })) root.clockStyle = o.clockStyle;
             } catch (e) {}
             root.loaded = true;
         }

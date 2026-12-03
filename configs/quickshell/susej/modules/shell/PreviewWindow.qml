@@ -93,6 +93,12 @@ FloatingWindow {
             Quick.setBluetooth(false); Quick.setBluetooth(true);
         }
     }
+    // SUSEJ_DEMO_CLOCK=cyber → a los 2 s cambia el estilo del reloj (prueba de la transición)
+    Timer {
+        running: (Quickshell.env("SUSEJ_DEMO_CLOCK") || "") !== ""
+        interval: 2000
+        onTriggered: Settings.setClockStyle(Quickshell.env("SUSEJ_DEMO_CLOCK"))
+    }
     // SUSEJ_DEMO=night → controles rápidos con el modo noche encendido, cambio de temperatura y apagado a los 4 s
     Timer {
         property int n: 0
