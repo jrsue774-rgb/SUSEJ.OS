@@ -118,6 +118,25 @@ Glass {
                 }
             }
 
+            // ---------------------------------------- modo noche
+            QuickSection {
+                m: qp.m
+                Layout.fillWidth: true
+                icon: "moon"; iconColor: "#ffb36b"
+                title: "Modo noche"
+                available: Night.available
+                reason: "Falta hyprsunset o la sesión no es de Hyprland."
+                status: Night.error !== "" ? Night.error : Night.on ? "Encendido · " + Night.temp + " K" : "Apagado"
+                trailing: Toggle { checked: Night.on; onColor: "#e08a3c"; onToggled: Night.toggle() }
+                Slider {   // a la derecha, más cálido
+                    Layout.fillWidth: true
+                    visible: Night.on
+                    value: (6000 - Night.temp) / 3500
+                    fill: "#ffb36b"
+                    onMoved: function (v) { Night.setTemp(6000 - v * 3500); }
+                }
+            }
+
             // ---------------------------------------- Wi-Fi
             QuickSection {
                 id: wifiSec

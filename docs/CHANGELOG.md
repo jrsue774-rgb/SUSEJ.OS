@@ -206,3 +206,6 @@
 
 ## 2026-12-02 — Vista general de ventanas (Super+Tab)
 - `modules/tools/WindowsPanel.qml`: cuadrícula con miniatura (`ScreencopyView`; en VM una imagen fija), icono y título; Super+Tab/Tab/flechas, Enter, Supr o ✕. Si no hay miniatura se ve el icono. Solo captura con el panel abierto. En la vista previa se prueba con ventanas de muestra (`SUSEJ_DEMO_WINDOWS=n`); **las miniaturas reales solo pueden probarse en Hyprland**. Capturas `ventanas*`.
+
+## 2026-12-02 — Modo noche
+- `services/Night.qml` (hyprsunset) y sección en controles rápidos: interruptor y deslizador de 6000 a 2500 K. El proceso solo existe con el modo encendido. Paquete añadido: `hyprsunset`. Probado con herramientas simuladas; en VirtualBox la pantalla puede no admitir el cambio de color (el panel lo diría si hyprsunset se cierra). Capturas `noche-*`.

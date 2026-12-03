@@ -93,6 +93,13 @@ FloatingWindow {
             Quick.setBluetooth(false); Quick.setBluetooth(true);
         }
     }
+    // SUSEJ_DEMO=night → controles rápidos con el modo noche encendido, cambio de temperatura y apagado a los 4 s
+    Timer {
+        property int n: 0
+        running: (Quickshell.env("SUSEJ_DEMO") || "") === "night"
+        interval: 1200; repeat: n < 4
+        onTriggered: { n++; if (n === 1) ShellState.panel = "quick"; else if (n === 2) Night.toggle(); else if (n === 3) Night.setTemp(3500); else if (n === 5) Night.toggle(); }
+    }
     // SUSEJ_DEMO=power-sysmon → abre el monitor y luego energía (energía debe cerrar el monitor)
     Timer {
         running: (Quickshell.env("SUSEJ_DEMO") || "") === "power-sysmon"
