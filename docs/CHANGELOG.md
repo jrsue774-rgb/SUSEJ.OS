@@ -195,3 +195,7 @@
 ## 2026-12-02 — Panel multimedia
 - `modules/tools/MediaPanel.qml`: carátula, título, artista, progreso con salto, anterior/pausa/siguiente (MPRIS) y espectro de 32 barras (`services/Cava.qml`, `assets/cava.conf`). Se abre desde el mini reproductor de la barra o Herramientas. `cava` solo vive con música sonando y el panel abierto (comprobado: 0 procesos al cerrar). Paquete añadido: `cava`.
 - Probado con un reproductor MPRIS de prueba en un bus D-Bus privado. Capturas `multimedia-*`.
+
+## 2026-12-02 — Captura y grabación de pantalla
+- `scripts/susej-capture` (grim, slurp, wf-recorder), `services/Capture.qml` y `modules/tools/CapturePanel.qml`: región o pantalla, imagen o vídeo, con aviso. Imágenes ahora en `~/Pictures/Screenshots` (antes `~/Pictures/Capturas`) y vídeos en `~/Videos`, con sonido del sistema si hay salida. Indicador con tiempo en la barra (clic = detener). Atajos: Impr, Super+Shift+S y nuevo Super+Shift+G (grabar/detener).
+- Paquete añadido: `wf-recorder`. `profiledef.sh`: permisos de `scripts/`. Probado con herramientas simuladas; la captura real solo puede probarse en Hyprland. Capturas `captura-*`, `grabando-800x600`.

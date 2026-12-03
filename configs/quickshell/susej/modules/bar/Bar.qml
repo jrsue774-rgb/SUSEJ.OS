@@ -90,6 +90,23 @@ Item {
                 Clickable { id: statsMa; anchors.fill: parent; onClicked: bar.statsClicked() }
             }
 
+            // grabación en curso: tiempo y clic para detener
+            Rectangle {
+                visible: Capture.recording
+                Layout.preferredHeight: m.barH - (m.compact ? 6 : 10)
+                Layout.preferredWidth: recRow.implicitWidth + 16
+                radius: height / 2
+                color: recMa.containsMouse ? Theme.danger : Theme.dangerSoft
+                Behavior on color { ColorAnimation { duration: 150 } }
+                Row {
+                    id: recRow
+                    anchors.centerIn: parent
+                    spacing: 5
+                    Ico { anchors.verticalCenter: parent.verticalCenter; name: recMa.containsMouse ? "stop" : "record"; font.pixelSize: m.barIcon - 2; color: recMa.containsMouse ? "white" : Theme.danger }
+                    Txt { text: Math.floor(Capture.seconds / 60) + ":" + ("0" + Capture.seconds % 60).slice(-2); font.pixelSize: m.barFsSm; font.weight: Font.DemiBold }
+                }
+                Clickable { id: recMa; anchors.fill: parent; onClicked: Capture.stop() }
+            }
             // controles rápidos: un botón con ajustes + red + batería (abre el panel)
             Rectangle {
                 Layout.preferredHeight: m.barH - (m.compact ? 6 : 10)

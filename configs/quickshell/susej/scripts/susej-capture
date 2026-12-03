@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# SUSEJ — captura y grabación de pantalla (grim, slurp, wf-recorder).
+#   susej-capture region|full          imagen en ~/Pictures/Screenshots, portapapeles y aviso
+#   susej-capture rec-region|rec-full  vídeo en ~/Videos hasta recibir SIGINT (lo gestiona la shell)
+set -u
+say() { notify-send -a SUSEJ "$@"; }
+need() { command -v "$1" >/dev/null || { say -u critical "No disponible" "Falta el programa $1."; exit 3; }; }
+stamp=$(date +%Y%m%d-%H%M%S)
+case "${1:-}" in
+region|full)
+    need grim; dir="$HOME/Pictures/Screenshots"; mkdir -p "$dir"; f="$dir/susej-$stamp.png"
+    if [ "$1" = region ]; then need slurp; g=$(slurp) || exit 1; grim -g "$g" "$f"; else grim "$f"; fi \
+        || { say -u critical "No se pudo capturar la pantalla"; exit 2; }
+    wl-copy --type image/png < "$f"
+    say -i "$f" "Captura guardada" "$f (copiada al portapapeles)" ;;
+rec-region|rec-full)
+    need wf-recorder; dir="$HOME/Videos"; mkdir -p "$dir"; f="$dir/susej-$stamp.mp4"
+    args=(-f "$f" -x yuv420p)
+    if [ "$1" = rec-region ]; then need slurp; g=$(slurp) || exit 1; args+=(-g "$g"); fi
+    # sonido del sistema, si hay salida de audio
+    sink=$(pactl get-default-sink 2>/dev/null) && [ -n "$sink" ] && args+=("--audio=$sink.monitor")
+    echo "REC $f"
+    exec wf-recorder "${args[@]}" >/dev/null ;;
+*) echo "uso: susej-capture region|full|rec-region|rec-full" >&2; exit 64 ;;
+esac

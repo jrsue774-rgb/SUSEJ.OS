@@ -71,12 +71,11 @@ for i = 1, 9 do
     hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
--- capturas de pantalla (grim + slurp): se guardan en ~/Pictures/Capturas, se copian
--- al portapapeles y avisan con una notificación de SUSEJ
-local shotfile = 'mkdir -p "$HOME/Pictures/Capturas" && f="$HOME/Pictures/Capturas/susej-$(date +%Y%m%d-%H%M%S).png"'
-local shotdone = ' && wl-copy < "$f" && notify-send -a SUSEJ -i "$f" "Captura guardada" "$f"'
-hl.bind("Print",               hl.dsp.exec_cmd(shotfile .. ' && grim "$f"' .. shotdone))                  -- pantalla completa
-hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(shotfile .. ' && g="$(slurp)" && grim -g "$g" "$f"' .. shotdone))  -- zona
+-- capturas y grabación (scripts/susej-capture): ~/Pictures/Screenshots y ~/Videos, con aviso
+local capture = shelldir .. "/scripts/susej-capture "
+hl.bind("Print",               hl.dsp.exec_cmd(capture .. "full"))                                          -- pantalla completa
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(capture .. "region"))                                        -- zona
+hl.bind(mod .. " + SHIFT + G", hl.dsp.exec_cmd("qs ipc -p " .. shelldir .. " call capture record"))         -- grabar / detener
 
 -- volumen (wpctl) y brillo (brightnessctl): se repiten al mantener y funcionan con la pantalla bloqueada
 hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
