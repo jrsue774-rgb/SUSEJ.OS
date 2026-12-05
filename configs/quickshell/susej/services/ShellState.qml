@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.theme
 
 // SUSEJ — estado compartido de la interfaz.
 // Solo un panel flotante abierto a la vez, para que nunca se tapen entre sí:
@@ -46,6 +47,7 @@ Singleton {
     PanelIpc { name: "notifs" }         // Super+N
     PanelIpc { name: "sysmon" }         // Super+M
     PanelIpc { name: "power" }          // Super+X
+    IpcHandler { target: "sysmondesk"; function toggle(): void { Settings.toggleSysmon(); } }   // Super+Shift+M
 
     // Super+Tab: abre la vista de ventanas; si ya está abierta, pasa a la siguiente
     signal nextWindow()

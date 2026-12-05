@@ -12,7 +12,7 @@ local panel = "qs ipc -p " .. shelldir .. " call panel toggle "          -- otro
 -- Escala: en VM siempre 1. VirtualBox (VMSVGA) envía un EDID con tamaño físico
 -- falso y «auto» puede elegir una escala fraccionaria: las apps calculan mal su
 -- tamaño inicial y las ventanas salen más grandes que la pantalla visible.
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = vm and "1" or "auto" })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "1" })   -- escala fija: «auto» agrandaba todo en laptops 1080p y dejaba poco espacio
 
 -- VM: una sola pantalla. VirtualBox ofrece hasta 8 (Virtual-1…8); si aparece otra conectada que
 -- no se ve, el puntero se va a ella al cruzar el borde: la barra pasa al escritorio 2, el cursor
@@ -43,7 +43,7 @@ hl.env("GDK_BACKEND", "wayland,x11")
 hl.config({
     input   = { kb_layout = "us", follow_mouse = 1, touchpad = { natural_scroll = true, tap_to_click = true } },
     general = {
-        gaps_in = 5, gaps_out = 10, border_size = 2, layout = "dwindle",
+        gaps_in = 3, gaps_out = 4, border_size = 2, layout = "dwindle",
         col = { active_border = { colors = { "rgba(2f7bffff)", "rgba(8a3dffff)" }, angle = 45 },
                 inactive_border = "rgba(0b1430cc)" },
     },
@@ -91,6 +91,7 @@ hl.bind(mod .. " + A",         toggle("quick"))       -- controles rápidos
 hl.bind(mod .. " + W",         toggle("wallpaper"))   -- carrusel de fondos
 hl.bind(mod .. " + N",         toggle("notifs"))      -- centro de notificaciones
 hl.bind(mod .. " + M",         toggle("sysmon"))      -- monitor del sistema
+hl.bind(mod .. " + SHIFT + M", toggle("sysmondesk"))  -- mostrar / ocultar el monitor fijo del escritorio (se recuerda)
 hl.bind(mod .. " + X",         toggle("power"))       -- menú de energía
 
 -- apps

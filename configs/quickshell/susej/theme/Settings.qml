@@ -8,6 +8,7 @@ import Quickshell.Io
 //   dynamicColors  true = colores del fondo (Matugen) · false = tema fijo SUSEJ
 //   clockLang      "es" (por defecto), "en", "ja", "zh" — idioma del día y la fecha
 //   clockStyle     "fino" (por defecto), "negrita" o "geometrico"
+//   sysmonShown    monitor fijo del escritorio visible (pantallas medianas y grandes); Super+Shift+M
 //   clockAccent    reloj «Geométrico» en el color de acento (por defecto, el del texto)
 Singleton {
     id: root
@@ -21,6 +22,7 @@ Singleton {
     property bool clockAccent: false
     property string clockStyle: "fino"
     property int autoLock: 0               // minutos sin uso para bloquear; 0 = nunca
+    property bool sysmonShown: true
     property bool welcomed: false          // la app de bienvenida ya se mostró
     property bool loaded: false
 
@@ -42,7 +44,7 @@ Singleton {
 
     function save() {
         if (!root.loaded || !Config.canWrite) return;   // no pisar el archivo antes de leerlo
-        var t = JSON.stringify({ dynamicColors: root.dynamicColors, theme: root.theme, clockAccent: root.clockAccent, clockPos: root.clockPos, autoLock: root.autoLock, welcomed: root.welcomed, place: root.place, clockLang: root.clockLang, clockStyle: root.clockStyle }, null, 2);
+        var t = JSON.stringify({ dynamicColors: root.dynamicColors, theme: root.theme, clockAccent: root.clockAccent, clockPos: root.clockPos, autoLock: root.autoLock, welcomed: root.welcomed, place: root.place, clockLang: root.clockLang, clockStyle: root.clockStyle, sysmonShown: root.sysmonShown }, null, 2);
         Quickshell.execDetached(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf "%s\\n" "$2" > "$1"', "sh", root.file, t]);
     }
     function setDynamic(v) { root.dynamicColors = v; root.save(); }
@@ -53,6 +55,7 @@ Singleton {
     function setClockAccent(v) { root.clockAccent = v; root.save(); }
     function setTheme(v) { root.theme = v; root.dynamicColors = false; root.save(); }
     function setClockLang(v) { root.clockLang = v; root.save(); }
+    function toggleSysmon() { root.sysmonShown = !root.sysmonShown; root.save(); }
     function setClockStyle(v) { root.clockStyle = v; root.save(); }
 
     FileView {
@@ -67,6 +70,7 @@ Singleton {
                 root.welcomed = o.welcomed === true;
                 if ([0, 5, 10, 30].indexOf(o.autoLock) >= 0) root.autoLock = o.autoLock;
                 root.clockAccent = o.clockAccent === true;
+                root.sysmonShown = o.sysmonShown !== false;
                 var cp = o.clockPos;
                 if (cp && cp.x >= 0 && cp.x <= 1 && cp.y >= 0 && cp.y <= 1) root.clockPos = { x: cp.x, y: cp.y };
                 if (["es", "en", "ja", "zh"].indexOf(o.clockLang) >= 0) root.clockLang = o.clockLang;

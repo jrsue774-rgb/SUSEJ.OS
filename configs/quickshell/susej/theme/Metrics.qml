@@ -43,10 +43,10 @@ QtObject {
     // valor por clase: c(compacto, mediano, grande) → escalado con `cu`
     function c(vc, vm, vw) { return cpx(compact ? vc : medium ? vm : vw) }
 
-    readonly property int margin: compact ? 5 : medium ? 7 : cpx(10)   // separación con el borde
+    readonly property int margin: compact ? 4 : medium ? 5 : cpx(6)   // separación con el borde
 
     // barra superior
-    readonly property int barH:      Math.max(24, c(32, 38, 44))
+    readonly property int barH:      Math.max(24, c(30, 34, 38))
     readonly property int barFs:     Math.max(11, c(13.5, 14, 14.5))
     readonly property int barFsSm:   Math.max(10, c(12, 12, 12))
     readonly property int barFsLg:   Math.max(12, c(13.5, 15, 16))      // hora
@@ -58,8 +58,8 @@ QtObject {
     readonly property int logoSz:    Math.round(barH * 0.6)
 
     // dock inferior
-    readonly property int dockIcon: Math.max(22, c(28, 38, 46))
-    readonly property int dockPad:  c(5, 7, 8)
+    readonly property int dockIcon: Math.max(22, c(28, 34, 40))
+    readonly property int dockPad:  c(4, 6, 7)
     readonly property int dockH:    dockIcon + 2 * dockPad
     readonly property int tipRoom:  c(34, 34, 40)                       // espacio para etiqueta/zoom
 
@@ -69,7 +69,7 @@ QtObject {
     readonly property bool railVisible: wide || (medium && h >= 800)
     readonly property bool railLabels:  wide
     readonly property int railIcon: c(24, 28, 32)
-    readonly property int railW:    railLabels ? cpx(80) : railIcon + cpx(18)
+    readonly property int railW:    railLabels ? cpx(72) : railIcon + cpx(18)
 
     // reloj grande: se ajusta al hueco libre (ancho y alto)
     readonly property int clockSize: Math.round(Math.max(56, Math.min(w * 0.11, h * 0.17, 210)))

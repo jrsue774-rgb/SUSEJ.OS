@@ -309,3 +309,9 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 ## 2026-12-03 — ISO de prueba -shell0.3 (botón «Desbloquear»)
 - Lo de `-shell0.2` más el botón «Desbloquear» y Super+Shift+L. Sonido y franjas en la VM, sin resolver.
 - `out/susej-2026.12.03-shell0.3-x86_64.iso` (2 113 830 912 bytes), en `susej_compartido` con el mismo sha256 `74a6f5c1e1f45b5579fa150fd1a4c00ab3948be17a213e8cc4b30f55f9af4989`. `airootfs.sfs` coincide con su sha512. Copia por trozos con 2 reintentos. **Pendiente: prueba en VM.**
+
+## 2026-12-05 — Más espacio para las ventanas y monitor ocultable (ISO -shell0.4)
+- **Escala fija 1** (antes «auto» fuera de la VM): en laptops 1080p Hyprland podía elegir 1,25 o más, agrandarlo todo y dejar poco espacio. Sin confirmar en la laptop real (`hyprctl monitors`). En pantallas 4K todo se verá pequeño.
+- **Márgenes**: `gaps_in` 5→3, `gaps_out` 10→4; borde de la shell 10→6 px (grande), 7→5 (mediana), 5→4 (compacta); barra 44→38 px, iconos del dock 46→40, dock lateral 80→72 px. En 1920×1080 el hueco para ventanas pasa de unos 1810×934 a unos 1840×966.
+- **Monitor del sistema fijo**: **Super+Shift+M** lo muestra u oculta en pantallas medianas y grandes y se recuerda (`sysmonShown` en `~/.config/susej/settings.json`). Super+M sigue igual (monitor flotante). El reloj se aparta del monitor (comprobado en capturas).
+- Probado en vista previa: `docs/capturas/monitor-{1920x1080,1366x768}-{visible,oculto}.png`; IPC `sysmondesk toggle` alterna y guarda.

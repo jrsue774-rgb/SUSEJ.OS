@@ -336,6 +336,7 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + W | Carrusel de fondos |
 | Super + N | Centro de notificaciones |
 | Super + M | Monitor del sistema (flotante) |
+| Super + Shift + M | Mostrar u ocultar el monitor fijo del escritorio (se recuerda) |
 | Super + X | Menú de energía (↑ ↓ y Enter) |
 | Super + V | Historial del portapapeles |
 | Super + Tab | Vista general de ventanas (repetir: siguiente) |

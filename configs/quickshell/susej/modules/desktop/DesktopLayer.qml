@@ -12,8 +12,8 @@ Item {
     property int reserveTop: m.barH + m.margin
     property int reserveBottom: 0
     property int reserveLeft: 0
-    // monitor fijo a la derecha en pantallas medianas/grandes
-    readonly property bool sideWidgets: !m.compact
+    // monitor fijo a la derecha en pantallas medianas/grandes; Super+Shift+M lo oculta o muestra (se recuerda)
+    readonly property bool sideWidgets: !m.compact && Settings.sysmonShown
     property int reserveRight: sideWidgets && sysmon.item ? sysmon.item.width + 2 * m.margin : 0
 
     Wallpaper { anchors.fill: parent }
