@@ -46,7 +46,9 @@ Solo comprobable en Hyprland/VM: audio, hyprlock, miniaturas de ventanas, captur
 reales, hyprsunset, cliphist, instalación de programas. Pendiente: copiar el escritorio SUSEJ al
 disco al instalar.
 
-### 2026-12-03: la ISO más reciente es `-shell0.3` (`-shell0.2` + botón «Desbloquear»), en Windows
+### 2026-12-05: la ISO más reciente es `-shell0.5` (escala 1, márgenes menores, Super+Shift+M, lupa Super+=/-/0), en Windows. `-shell0.4` sobra (sin lupa); borrarla solo si el usuario lo autoriza.
+
+### 2026-12-03: antes, `-shell0.3` (`-shell0.2` + botón «Desbloquear»), en Windows
 Abierto en la VM: sonido, franjas y por qué Enter no desbloquea (`/tmp/susej-lock.log`).
 
 Incluido desde `-shell0.2`:

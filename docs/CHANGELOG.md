@@ -321,3 +321,7 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 - Usa `cursor.zoom_factor` con `hl.get_config`/`hl.config` desde el propio atajo (Lua); `zoom_detached_camera = false` y `zoom_rigid = false` para que la vista siga al cursor.
 - Comprobado en Hyprland 0.57.2 que el valor se lee y cambia (1 → 1,25 → 1,5625 → 1,25 → 1); `--verify-config` correcto en modo PC y VM. El zoom visible solo se puede ver en Hyprland real: pendiente de la VM o la laptop.
 - Kitty sin cambios: ya trae Ctrl + Shift + «+»/«-» para la letra.
+
+## 2026-12-05 — ISOs de prueba -shell0.4 y -shell0.5
+- `-shell0.4`: escala 1, márgenes menores, Super+Shift+M. Sin lupa (ya se construía cuando se pidió). sha256 `453f6fc10ff68de8acc83470404d97f940a3db96ce04b38ab26b59e48d5dfd61`.
+- **`-shell0.5`** (la buena: todo lo anterior + lupa): `out/susej-2026.12.05-shell0.5-x86_64.iso`, 2 115 796 992 bytes, sha256 `a8e34bfce0bfbb791ba21d2dee571eb6dfe4409103d0cfaac0700e32c3be6a73`, igual en `susej_compartido`; `airootfs.sfs` coincide con su sha512. **Pendiente: prueba en VM y laptop.**
