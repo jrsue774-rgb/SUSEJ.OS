@@ -58,7 +58,8 @@ hl.config({
     -- descoloca el puntero. hide_on_touch/tablet lo ocultan por defecto si VirtualBox usa una
     -- «tableta USB» o «multitáctil» como ratón.
     cursor  = { no_hardware_cursors = vm and 1 or 0, no_warps = vm, enable_hyprcursor = false,
-                inactive_timeout = 0, hide_on_key_press = false, hide_on_touch = not vm, hide_on_tablet = false },
+                inactive_timeout = 0, hide_on_key_press = false, hide_on_touch = not vm, hide_on_tablet = false,
+                zoom_rigid = false, zoom_detached_camera = false },   -- lupa: la vista sigue al cursor
     -- size_limits_tiled = false: una ventana en mosaico nunca crece más que su hueco
     -- aunque la app pida un tamaño mínimo mayor.
     misc    = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0,
@@ -112,6 +113,21 @@ hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd(shelldir .. "/scripts/susej-unloc
 hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("pkill -x qs; " .. shell))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 -- escritorios
+-- lupa (como la de Windows): acercar ×1,25 por pulsación hasta ×10, alejar, volver a normal
+local function zoom(step)
+    return function()
+        local z = tonumber(hl.get_config("cursor.zoom_factor")) or 1
+        z = step == 0 and 1 or math.max(1, math.min(10, z * step))
+        hl.config({ cursor = { zoom_factor = z } })
+    end
+end
+hl.bind(mod .. " + equal",         zoom(1.25), { repeating = true })       -- Super + =
+hl.bind(mod .. " + SHIFT + equal", zoom(1.25), { repeating = true })       -- Super + «+» (teclado US)
+hl.bind(mod .. " + KP_Add",        zoom(1.25), { repeating = true })       -- Super + «+» del teclado numérico
+hl.bind(mod .. " + minus",         zoom(1 / 1.25), { repeating = true })   -- Super + -
+hl.bind(mod .. " + KP_Subtract",   zoom(1 / 1.25), { repeating = true })
+hl.bind(mod .. " + 0",             zoom(0))                                -- Super + 0: tamaño normal
+
 for i = 1, 9 do
     hl.bind(mod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
     hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))

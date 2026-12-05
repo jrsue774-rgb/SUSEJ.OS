@@ -337,6 +337,10 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + N | Centro de notificaciones |
 | Super + M | Monitor del sistema (flotante) |
 | Super + Shift + M | Mostrar u ocultar el monitor fijo del escritorio (se recuerda) |
+| Super + = o Super + «+» | Lupa: acercar la pantalla (×1,25 por pulsación, hasta ×10; sigue al cursor) |
+| Super + - | Lupa: alejar |
+| Super + 0 | Lupa: tamaño normal |
+| Ctrl + Shift + «+» / «-» (en Kitty) | Letra más grande / más pequeña (Ctrl + Shift + Retroceso: normal) |
 | Super + X | Menú de energía (↑ ↓ y Enter) |
 | Super + V | Historial del portapapeles |
 | Super + Tab | Vista general de ventanas (repetir: siguiente) |

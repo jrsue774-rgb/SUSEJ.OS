@@ -315,3 +315,9 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 - **Márgenes**: `gaps_in` 5→3, `gaps_out` 10→4; borde de la shell 10→6 px (grande), 7→5 (mediana), 5→4 (compacta); barra 44→38 px, iconos del dock 46→40, dock lateral 80→72 px. En 1920×1080 el hueco para ventanas pasa de unos 1810×934 a unos 1840×966.
 - **Monitor del sistema fijo**: **Super+Shift+M** lo muestra u oculta en pantallas medianas y grandes y se recuerda (`sysmonShown` en `~/.config/susej/settings.json`). Super+M sigue igual (monitor flotante). El reloj se aparta del monitor (comprobado en capturas).
 - Probado en vista previa: `docs/capturas/monitor-{1920x1080,1366x768}-{visible,oculto}.png`; IPC `sysmondesk toggle` alterna y guarda.
+
+## 2026-12-05 — Lupa de pantalla (posterior a la ISO -shell0.4)
+- Super + = o Super + «+» (también «+» del teclado numérico) acerca ×1,25 por pulsación hasta ×10; Super + - aleja; Super + 0 vuelve a normal. Mantener pulsado repite. Teclas antes libres; ningún atajo cambiado.
+- Usa `cursor.zoom_factor` con `hl.get_config`/`hl.config` desde el propio atajo (Lua); `zoom_detached_camera = false` y `zoom_rigid = false` para que la vista siga al cursor.
+- Comprobado en Hyprland 0.57.2 que el valor se lee y cambia (1 → 1,25 → 1,5625 → 1,25 → 1); `--verify-config` correcto en modo PC y VM. El zoom visible solo se puede ver en Hyprland real: pendiente de la VM o la laptop.
+- Kitty sin cambios: ya trae Ctrl + Shift + «+»/«-» para la letra.
