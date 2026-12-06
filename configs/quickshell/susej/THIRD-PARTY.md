@@ -20,9 +20,13 @@
 | Archivo | Generado por |
 |---|---|
 | `assets/wallpapers/susej-noche.png` | `assets/wallpapers/generar-noche.py` (raíz del proyecto) |
-| `assets/wallpapers/susej-aurora.png` | `assets/wallpapers/generar-abstractos.py` (raíz del proyecto) |
-| `assets/wallpapers/susej-cumbre.png` | `assets/wallpapers/generar-abstractos.py` |
-| `assets/wallpapers/susej-medianoche.png` | `assets/wallpapers/generar-abstractos.py` |
+| `assets/wallpapers/susej-rojo.png` | `assets/wallpapers/generar-anime.py` (raíz del proyecto) |
+| `assets/wallpapers/susej-azul.png` | `assets/wallpapers/generar-anime.py` |
+| `assets/wallpapers/susej-verde.png` | `assets/wallpapers/generar-anime.py` |
+| `assets/wallpapers/susej-amarillo.png` | `assets/wallpapers/generar-anime.py` |
+| `assets/wallpapers/susej-violeta.png` | `assets/wallpapers/generar-anime.py` |
+| `assets/wallpapers/susej-naranja.png` | `assets/wallpapers/generar-anime.py` |
+| `assets/wallpapers/susej-rosa.png` | `assets/wallpapers/generar-anime.py` |
 | `assets/susej-logo.svg` | Dibujado a mano (SVG) |
 
 Los generadores solo usan la biblioteca estándar de Python; el SVG resultante se convierte a

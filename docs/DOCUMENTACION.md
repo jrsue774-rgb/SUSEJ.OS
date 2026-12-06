@@ -144,12 +144,22 @@ assets/          logo y fondos incluidos
 - `Workspaces.qml` (escritorios de Hyprland; en compacto solo 1-4 + el actual), `MiniPlayer.qml`
   (MPRIS), `StatChip.qml`, `BarClock.qml`. Logo: `assets/susej-logo.svg` (original, CC0).
 
-### Dock inferior y dock lateral — `modules/dock/`
-- `Dock.qml`: apps fijadas (de `Config.dockSlots`, la primera candidata instalada) + apps
+### Un solo dock — `modules/dock/`
+Nunca hay dos docks a la vez: el **lateral izquierdo** en toda pantalla con alto ≥ 700 px
+(`Metrics.railVisible`) y el **inferior** solo donde el lateral no cabe (800×600, 1024×600).
+Las ventanas no quedan tapadas: el dock visible reserva su espacio (`exclusiveZone`).
+
+![Dock lateral y monitor en 1920×1080](capturas/dock-1920x1080-monitor.png)
+![Menú «Cerrar» desde el dock lateral, 1366×768](capturas/dock-1366x768-menu.png)
+
+- `SideDock.qml`: Apps, Inicio, Archivos, Terminal, Navegador, Juegos, Editor, Música y Papelera
+  (`Config.railSlots`; los que no estén instalados no aparecen), apps abiertas no fijadas tras un
+  separador (las que no caben en alto se omiten) y Energía al final. Indicador de app abierta a la
+  izquierda; clic = enfocar o abrir; **clic derecho = «Nueva ventana» / «Cerrar»**. Con etiquetas en
+  grande, solo iconos en mediano y compacto alto.
+- `Dock.qml` (solo pantallas bajas): apps fijadas (de `Config.dockSlots`, la primera candidata instalada) + apps
   abiertas tras un separador, zoom al pasar el cursor, etiqueta, indicador de app abierta.
   Clic = enfocar o abrir; **clic derecho = menú** «Nueva ventana» / «Cerrar» (`AppMenu.qml`).
-- `SideDock.qml`: navegación (Apps, Inicio, Archivos, Terminal, Navegador, Juegos, Energía);
-  con etiquetas en grande, solo iconos en mediano, oculto en compacto y en 1366×768.
 - `PowerMenu.qml`: Bloquear, Cerrar sesión, Reiniciar, Apagar. `AppIcon.qml`: icono (Papirus-Dark).
 
 ![Menú de app del dock](capturas/ajustes-800x600-appmenu.png)
@@ -197,7 +207,9 @@ Apariencia para volver al tema fijo SUSEJ (azul eléctrico y rojo).
 ### Monitor del sistema — `modules/sysmon/`
 `SysMonPanel.qml` (+ `MetricRow.qml`, `InfoRow.qml`): CPU, RAM y GPU con anillo y gráfica,
 temperatura, disco, red ↓/↑ con historial y 5 procesos principales. Datos reales; lo que no
-se puede leer muestra «No disponible». Fijo a la derecha en mediano/grande; desplegable
+se puede leer muestra «No disponible». **Oculto por defecto**; se muestra u oculta (y se recuerda en
+`settings.json`, `sysmonShown`) con el botón de pulso de la barra, la **X** de su cabecera o **Super+Shift+M**.
+Fijo a la derecha en mediano/grande; desplegable
 desde la barra en compacto. Solo consulta GPU/procesos con el panel visible.
 
 ![Monitor desplegable en compacto](capturas/etapa3-monitor-desplegable-800x600.png)
@@ -298,11 +310,11 @@ Cómo funciona:
 | Elemento | Compacto | Mediano | Grande |
 |---|---|---|---|
 | Alto de barra (base → ej.) | 32 → 24 px (800×600), 29 px (1024×600) | 38 → 32 px (1366×768) | 44 px (1920×1080) |
-| Iconos del dock | 28 → 22–26 px | 38 → 32 px | 46 px |
-| Dock lateral | oculto (Energía pasa al dock) | solo iconos si alto ≥ 800; oculto en 1366×768 | con etiquetas |
+| Iconos del dock inferior | 28 → 22–26 px | — (dock lateral) | — (dock lateral) |
+| Dock (uno solo) | inferior si alto < 700; lateral solo iconos si alto ≥ 700 | lateral, solo iconos | lateral con etiquetas |
 | Barra derecha | un botón CPU que abre el monitor | CPU/RAM con etiqueta en línea | CPU/RAM/Temp con etiqueta encima |
 | Lema en la barra | no | no | sí |
-| Monitor del sistema | desplegable con scroll | fijo a la derecha | fijo a la derecha |
+| Monitor del sistema | desplegable con scroll | fijo a la derecha, oculto por defecto | fijo a la derecha, oculto por defecto |
 | Lanzador | celdas fijas de 104 px | `c()` | `c()` |
 | Controles rápidos | ancho ≤ 330 px, scroll | 360 px × `cu` | 390 px × `cu` |
 | Texto de barra/paneles (`barFs`) | 13,5 × `cu` (mín. 11) | 14 × `cu` | 14,5 × `cu` |
@@ -336,7 +348,7 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + W | Carrusel de fondos |
 | Super + N | Centro de notificaciones |
 | Super + M | Monitor del sistema (flotante) |
-| Super + Shift + M | Mostrar u ocultar el monitor fijo del escritorio (se recuerda) |
+| Super + Shift + M | Mostrar u ocultar el monitor fijo del escritorio (se recuerda; también botón de la barra y X del panel) |
 | Super + = o Super + «+» | Lupa: acercar la pantalla (×1,25 por pulsación, hasta ×10; sigue al cursor) |
 | Super + - | Lupa: alejar |
 | Super + 0 | Lupa: tamaño normal |
@@ -419,7 +431,12 @@ activado), `firefox-i18n-es-es`. Herramientas de terminal: `git`, `nano`, `neovi
 ### Fondos de pantalla
 Obras originales de SUSEJ, **CC0**, generadas por código del propio proyecto:
 - `susej-noche.png` — `assets/wallpapers/generar-noche.py`
-- `susej-aurora.png`, `susej-cumbre.png`, `susej-medianoche.png` — `assets/wallpapers/generar-abstractos.py`
+- `susej-rojo`, `-azul`, `-verde`, `-amarillo`, `-violeta`, `-naranja`, `-rosa` (.png) — ambiente anime, uno por color: `assets/wallpapers/generar-anime.py` (`python3 generar-anime.py carpeta/` y `rsvg-convert -w 2560`). Los fondos abstractos anteriores (aurora, cumbre, medianoche) quedan en `assets/wallpapers/anteriores/`, fuera de la ISO.
+
+![Los 7 fondos nuevos](capturas/fondos-anime-hoja.png)
+![Carrusel con el filtro de 7 colores](capturas/fondos-carrusel-7colores.png)
+
+Filtro del carrusel (`services/WallColors.qml`): rojo, naranja, amarillo, verde, azul, violeta, rosa y oscuros. Con colores automáticos, Matugen da un acento de su color a cada fondo; contraste comprobado: texto blanco sobre el acento 4,5:1 y texto sobre los paneles 18,9:1. Los temas Aurora, Cumbre y Brasa usan ahora `susej-verde`, `susej-violeta` y `susej-naranja`.
 
 Todos figuran en `configs/quickshell/susej/THIRD-PARTY.md` (actualizado el 2026-12-01).
 
