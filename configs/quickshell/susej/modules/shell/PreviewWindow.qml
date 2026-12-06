@@ -38,7 +38,7 @@ FloatingWindow {
     // SUSEJ_DEMO=sysmon|wallpaper → abre ese panel;  SUSEJ_DEMO=appmenu → menú de la 2.ª app del dock
     Timer {
         readonly property string demo: Quickshell.env("SUSEJ_DEMO") || ""
-        running: demo === "sysmon" || demo === "appmenu" || ShellState.overlays.indexOf(demo) >= 0
+        running: demo === "sysmon" || demo === "appmenu" || demo === "quick" || ShellState.overlays.indexOf(demo) >= 0
         interval: 300
         onTriggered: {
             if (demo !== "appmenu") { ShellState.panel = demo; return; }

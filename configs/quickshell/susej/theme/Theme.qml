@@ -11,11 +11,13 @@ Singleton {
     // Tema fijo SUSEJ: azul profundo, negro, azul eléctrico; acentos rojo/violeta.
     // Colores dinámicos: paleta de Matugen del fondo actual (theme/Matugen.qml), si el
     // ajuste está activo y hay paleta. El cambio entre paletas es una transición suave.
-    readonly property bool dynamic: Settings.dynamicColors && Matugen.colors !== null
+    readonly property var fixedAccent: Settings.accent !== "" ? Matugen.accentColors : null   // color elegido en Apariencia
+    readonly property bool dynamic: fixedAccent !== null || (Settings.dynamicColors && Matugen.colors !== null)
     // color de la paleta dinámica o, si no hay, el del tema elegido (theme/Themes.qml)
     function pick(name) {
-        var q = Matugen.colors, t = Themes.byId(Settings.theme).colors;
-        return Settings.dynamicColors && q && q[name] ? q[name] : t[name];
+        var t = Themes.byId(Settings.theme).colors;
+        var q = Settings.accent !== "" ? Matugen.accentColors : (Settings.dynamicColors ? Matugen.colors : null);
+        return q && q[name] ? q[name] : t[name];
     }
     // mismo color con otra transparencia (acepta color o texto; nunca devuelve undefined)
     function a(c, alpha) {

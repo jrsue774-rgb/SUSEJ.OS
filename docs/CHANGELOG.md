@@ -333,3 +333,9 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 - **Filtro del carrusel**: de 6 a 8 grupos (añadidos amarillo y rosa). Cada fondo cae en su color (cálculo con la misma fórmula); `susej-noche` (253°) queda en «azul» con el límite a 256°.
 - **Matugen**: probado con los 7; acento del color de cada fondo, contraste 4,5:1 (blanco sobre acento) y 18,9:1 (texto sobre paneles). Las imágenes de `~/Pictures/Wallpapers` siguen en el carrusel (probado con un HOME temporal).
 - Capturas (vista previa): `docs/capturas/dock-*.png`, `fondo-*.png`, `fondos-carrusel-7colores.png`, `fondos-anime-hoja.png`. Lo que solo se ve en Hyprland real (apps abiertas en el dock, reservas de espacio) queda pendiente de la VM.
+
+## 2026-12-06 — Selector de color de acento (Controles rápidos › Apariencia)
+- Opciones: **Automático** (colores del fondo, como antes), **Tema SUSEJ** fijo y 7 colores: rojo, azul, verde, amarillo, violeta, naranja y rosa. Se recuerda en `settings.json` (`accent`). Ningún atajo cambiado.
+- Con un color elegido, `matugen color hex <color>` genera la paleta completa y se aplica con las mismas reglas de legibilidad que la del fondo: acento, bordes, resaltados, cristal y texto de barra, dock y paneles, sea cual sea el fondo. El texto blanco sobre el acento queda en 4,5:1, por eso amarillo y naranja se oscurecen al rellenar botones (en bordes se ven más vivos).
+- Elegir un tema en el panel de temas, o activar los colores del fondo, quita el acento fijo.
+- Vista previa: `SUSEJ_DEMO=quick SUSEJ_DEMO_QUICK=apariencia` abre Controles rápidos en Apariencia. Capturas 1366×768: `docs/capturas/acento-1366x768-*.png` (verde, amarillo, verde sobre el fondo rojo, naranja sobre el fondo azul, automático).

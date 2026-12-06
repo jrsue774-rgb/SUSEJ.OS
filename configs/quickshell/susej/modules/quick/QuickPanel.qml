@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Services.UPower
 import qs.theme
 import qs.services
@@ -57,6 +58,12 @@ Glass {
         }
     }
 
+    // vista previa: SUSEJ_DEMO_QUICK=apariencia baja hasta la sección Apariencia (capturas de prueba)
+    Timer {
+        running: Config.isPreview && Quickshell.env("SUSEJ_DEMO_QUICK") === "apariencia"
+        interval: 900
+        onTriggered: flick.contentY = Math.max(0, Math.min(flick.contentHeight - flick.height, aparSection.y))
+    }
     Flickable {
         id: flick
         anchors { left: parent.left; right: parent.right; top: header.bottom; bottom: parent.bottom
@@ -260,16 +267,50 @@ Glass {
 
             // ---------------------------------------- apariencia (ajustes de SUSEJ)
             QuickSection {
+                id: aparSection
                 m: qp.m
                 Layout.fillWidth: true
                 icon: "image"
                 title: "Apariencia"
-                status: !Settings.dynamicColors ? "Tema " + Themes.byId(Settings.theme).name
+                status: Settings.accent !== "" ? "Acento " + Settings.accents.filter(function (x) { return x.id === Settings.accent; })[0].label.toLowerCase() + " fijo"
+                      : !Settings.dynamicColors ? "Tema " + Themes.byId(Settings.theme).name
                       : !Matugen.available ? "Matugen no disponible · tema fijo"
                       : Matugen.busy ? "Calculando colores del fondo…"
                       : Matugen.colors ? "Colores del fondo (Matugen)" : "Colores del fondo: sin paleta aún"
                 trailing: Toggle { checked: Settings.dynamicColors; onToggled: Settings.setDynamic(!Settings.dynamicColors) }
 
+                // color de acento: automático (fondo), tema SUSEJ fijo o un color elegido (se recuerda)
+                Txt { text: "Color de acento"; font.pixelSize: m.barFsSm; color: Theme.textMute }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Chip { m: qp.m; label: "Automático"; selected: Settings.accent === "" && Settings.dynamicColors; onClicked: Settings.setAccentMode("auto") }
+                    Chip { m: qp.m; label: "Tema SUSEJ"; selected: Settings.accent === "" && !Settings.dynamicColors && Settings.theme === "susej"; onClicked: Settings.setAccentMode("susej") }
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: m.compact ? 6 : 8
+                    Repeater {
+                        model: Settings.accents
+                        delegate: Item {
+                            id: sw
+                            required property var modelData
+                            readonly property bool sel: Settings.accent === modelData.id
+                            width: m.compact ? 26 : 28; height: width
+                            Rectangle {
+                                anchors.centerIn: parent
+                                width: sw.sel || swMa.containsMouse ? parent.width : parent.width - 6; height: width
+                                radius: width / 2
+                                color: sw.modelData.hex
+                                border.width: sw.sel ? 2 : 1
+                                border.color: sw.sel ? "white" : Theme.stroke
+                                Behavior on width { NumberAnimation { duration: 120 } }
+                                Ico { visible: sw.sel; anchors.centerIn: parent; name: "check"; font.pixelSize: 13; color: "white" }
+                            }
+                            Clickable { id: swMa; anchors.fill: parent; onClicked: Settings.setAccentMode(sw.modelData.id) }
+                        }
+                    }
+                }
                 Txt { text: "Idioma del reloj"; font.pixelSize: m.barFsSm; color: Theme.textMute }
                 Flow {
                     Layout.fillWidth: true

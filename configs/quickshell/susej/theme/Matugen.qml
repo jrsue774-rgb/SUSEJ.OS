@@ -12,6 +12,10 @@ Singleton {
     id: root
     readonly property string cacheFile: (Quickshell.env("HOME") || "") + "/.cache/susej/palette.json"
 
+    // paleta del color de acento fijo (Settings.accent): `matugen color`, mismas reglas de legibilidad
+    property var accentColors: null
+    readonly property string accentHex: Settings.accentHex
+    onAccentHexChanged: accentProc.start()
     property var colors: null          // { source, accent, accent2, bg, glass, glassHi, stroke, text, textDim, textMute }
     property string image: ""          // imagen de la que sale `colors`
     property bool available: true      // matugen instalado
@@ -83,6 +87,21 @@ Singleton {
                                          "sh", root.cacheFile, JSON.stringify({ image: proc.img, colors: c })]);
             } catch (e) { root.error = "Respuesta de Matugen no válida"; }
             if (root._pending) root.update(root._pending);
+        }
+    }
+
+    Process {
+        id: accentProc
+        function start() {
+            if (Settings.accentHex === "") { root.accentColors = null; return; }
+            running = false;
+            command = ["matugen", "color", "hex", Settings.accentHex, "-m", "dark", "--json", "hex", "--dry-run", "--quiet"];
+            running = true;
+        }
+        stdout: StdioCollector { id: accOut }
+        onExited: function (code) {
+            if (code !== 0) { root.accentColors = null; return; }
+            try { root.accentColors = root.fromJson(JSON.parse(accOut.text)); } catch (e) { root.accentColors = null; }
         }
     }
 
