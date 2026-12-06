@@ -46,11 +46,11 @@ QtObject {
     readonly property int margin: compact ? 4 : medium ? 5 : cpx(6)   // separación con el borde
 
     // barra superior
-    readonly property int barH:      Math.max(24, c(30, 34, 38))
-    readonly property int barFs:     Math.max(11, c(13.5, 14, 14.5))
-    readonly property int barFsSm:   Math.max(10, c(12, 12, 12))
-    readonly property int barFsLg:   Math.max(12, c(13.5, 15, 16))      // hora
-    readonly property int barIcon:   Math.max(13, c(16, 17, 18))
+    readonly property int barH:      Math.max(24, c(28, 31, 35))
+    readonly property int barFs:     Math.max(11, c(13, 13.5, 14))
+    readonly property int barFsSm:   Math.max(10, c(11.5, 11.5, 12))
+    readonly property int barFsLg:   Math.max(12, c(13, 14, 15))      // hora
+    readonly property int barIcon:   Math.max(13, c(15, 16, 17))
     readonly property int barRadius: c(10, 13, 14)
     readonly property int barPadX:   c(10, 12, 14)                      // relleno lateral de cada grupo
     readonly property int barSpace:  c(10, 15, 18)                      // separación entre indicadores
@@ -58,17 +58,11 @@ QtObject {
     readonly property int logoSz:    Math.round(barH * 0.6)
 
     // dock inferior
-    readonly property int dockIcon: Math.max(22, c(28, 34, 40))
-    readonly property int dockPad:  c(4, 6, 7)
+    readonly property int dockIcon: Math.max(22, c(26, 31, 36))
+    readonly property int dockPad:  c(4, 5, 6)
     readonly property int dockH:    dockIcon + 2 * dockPad
     readonly property int tipRoom:  c(34, 34, 40)                       // espacio para etiqueta/zoom
 
-    // UN SOLO DOCK: el lateral izquierdo siempre que quepa (alto ≥ 700; con etiquetas en «wide»,
-    // solo iconos en las demás). Donde no cabe (800×600, 1024×600) se usa solo el dock inferior.
-    readonly property bool railVisible: h >= 700
-    readonly property bool railLabels:  wide
-    readonly property int railIcon: c(24, 28, 32)
-    readonly property int railW:    railLabels ? cpx(72) : railIcon + cpx(18)
 
     // reloj grande: se ajusta al hueco libre (ancho y alto)
     readonly property int clockSize: Math.round(Math.max(56, Math.min(w * 0.11, h * 0.17, 210)))

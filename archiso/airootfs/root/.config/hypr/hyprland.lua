@@ -94,6 +94,7 @@ hl.bind(mod .. " + N",         toggle("notifs"))      -- centro de notificacione
 hl.bind(mod .. " + M",         toggle("sysmon"))      -- monitor del sistema
 hl.bind(mod .. " + SHIFT + M", toggle("sysmondesk"))  -- mostrar / ocultar el monitor fijo del escritorio (se recuerda)
 hl.bind(mod .. " + X",         toggle("power"))       -- menú de energía
+hl.bind(mod .. " + Escape",    toggle("bar"))         -- pantalla completa: mostrar / ocultar la barra (Esc solo no se toca)
 
 -- apps
 hl.bind(mod .. " + Return",    hl.dsp.exec_cmd("kitty"))

@@ -144,22 +144,17 @@ assets/          logo y fondos incluidos
 - `Workspaces.qml` (escritorios de Hyprland; en compacto solo 1-4 + el actual), `MiniPlayer.qml`
   (MPRIS), `StatChip.qml`, `BarClock.qml`. Logo: `assets/susej-logo.svg` (original, CC0).
 
-### Un solo dock — `modules/dock/`
-Nunca hay dos docks a la vez: el **lateral izquierdo** en toda pantalla con alto ≥ 700 px
-(`Metrics.railVisible`) y el **inferior** solo donde el lateral no cabe (800×600, 1024×600).
-Las ventanas no quedan tapadas: el dock visible reserva su espacio (`exclusiveZone`).
+### Dock — `modules/dock/`
+Un solo dock, **abajo, centrado y flotante**, en todos los tamaños (el lateral izquierdo se eliminó).
+Reserva su espacio (`exclusiveZone`): las ventanas no quedan tapadas.
 
-![Dock lateral y monitor en 1920×1080](capturas/dock-1920x1080-monitor.png)
-![Menú «Cerrar» desde el dock lateral, 1366×768](capturas/dock-1366x768-menu.png)
+![Dock en 1920×1080](capturas/v07-1920x1080-dock.png)
+![Menú «Cerrar» en 1366×768](capturas/v07-1366x768-menu-cerrar.png)
 
-- `SideDock.qml`: Apps, Inicio, Archivos, Terminal, Navegador, Juegos, Editor, Música y Papelera
-  (`Config.railSlots`; los que no estén instalados no aparecen), apps abiertas no fijadas tras un
-  separador (las que no caben en alto se omiten) y Energía al final. Indicador de app abierta a la
-  izquierda; clic = enfocar o abrir; **clic derecho = «Nueva ventana» / «Cerrar»**. Con etiquetas en
-  grande, solo iconos en mediano y compacto alto.
-- `Dock.qml` (solo pantallas bajas): apps fijadas (de `Config.dockSlots`, la primera candidata instalada) + apps
-  abiertas tras un separador, zoom al pasar el cursor, etiqueta, indicador de app abierta.
-  Clic = enfocar o abrir; **clic derecho = menú** «Nueva ventana» / «Cerrar» (`AppMenu.qml`).
+- `Dock.qml`: Aplicaciones, Inicio, Archivos, Terminal, Navegador, Juegos, Editor, Música, Papelera
+  (`Config.dockSlots`; lo no instalado no aparece) y **Energía** al final; las apps abiertas no fijadas
+  van tras un separador, con indicador (las que no caben en el ancho se omiten). Zoom y etiqueta al
+  pasar el cursor; clic = enfocar o abrir; **clic derecho = «Nueva ventana» / «Cerrar»** (`AppMenu.qml`).
 - `PowerMenu.qml`: Bloquear, Cerrar sesión, Reiniciar, Apagar. `AppIcon.qml`: icono (Papirus-Dark).
 
 ![Menú de app del dock](capturas/ajustes-800x600-appmenu.png)
@@ -203,6 +198,16 @@ Apariencia para volver al tema fijo SUSEJ (azul eléctrico y rojo).
 | Fondo verde | Tema fijo SUSEJ |
 |---|---|
 | ![](capturas/color-verde-1366x768.png) | ![](capturas/tema-fijo-800x600.png) |
+
+### Pantalla completa (Super + F)
+Si la pantalla tiene una ventana en pantalla completa (`HyprlandWorkspace.hasFullscreen`), la barra y el dock
+se ocultan y dejan de reservar espacio: la ventana usa toda la pantalla. La barra reaparece **por encima**
+al llevar el cursor al borde superior (franja invisible de 2 px) y se va al apartarlo, o con **Super + Esc**.
+El dock solo aparece si se abre su menú (Super + X, menú de app). Los paneles abiertos desde la barra se
+muestran encima de la ventana. Al salir de pantalla completa todo vuelve a su sitio. Vista previa:
+`SUSEJ_DEMO_FS=1` (ventana simulada) y `SUSEJ_DEMO_FS=reveal` (con la barra mostrada).
+
+![Pantalla completa con la barra mostrada](capturas/v07-1366x768-fs-barra.png)
 
 ### Monitor del sistema — `modules/sysmon/`
 `SysMonPanel.qml` (+ `MetricRow.qml`, `InfoRow.qml`): CPU, RAM y GPU con anillo y gráfica,
@@ -309,9 +314,9 @@ Cómo funciona:
 
 | Elemento | Compacto | Mediano | Grande |
 |---|---|---|---|
-| Alto de barra (base → ej.) | 32 → 24 px (800×600), 29 px (1024×600) | 38 → 32 px (1366×768) | 44 px (1920×1080) |
-| Iconos del dock inferior | 28 → 22–26 px | — (dock lateral) | — (dock lateral) |
-| Dock (uno solo) | inferior si alto < 700; lateral solo iconos si alto ≥ 700 | lateral, solo iconos | lateral con etiquetas |
+| Alto de barra (base) | 28 px (mín. 24) | 31 px | 35 px |
+| Iconos del dock | 26 → 22–24 px | 31 px | 36 px |
+| Dock | uno solo, abajo y centrado | uno solo, abajo y centrado | uno solo, abajo y centrado |
 | Barra derecha | un botón CPU que abre el monitor | CPU/RAM con etiqueta en línea | CPU/RAM/Temp con etiqueta encima |
 | Lema en la barra | no | no | sí |
 | Monitor del sistema | desplegable con scroll | fijo a la derecha, oculto por defecto | fijo a la derecha, oculto por defecto |
@@ -353,6 +358,7 @@ Tomados de `archiso/airootfs/root/.config/hypr/hyprland.lua` (tecla `mod` = **Su
 | Super + - | Lupa: alejar |
 | Super + 0 | Lupa: tamaño normal |
 | Ctrl + Shift + «+» / «-» (en Kitty) | Letra más grande / más pequeña (Ctrl + Shift + Retroceso: normal) |
+| Super + Esc | En pantalla completa: mostrar / ocultar la barra (Esc solo no se usa como atajo global) |
 | Super + X | Menú de energía (↑ ↓ y Enter) |
 | Super + V | Historial del portapapeles |
 | Super + Tab | Vista general de ventanas (repetir: siguiente) |

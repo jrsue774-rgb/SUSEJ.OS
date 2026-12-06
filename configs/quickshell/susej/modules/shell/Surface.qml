@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import qs.theme
 import qs.modules.desktop
 import qs.modules.bar
@@ -9,6 +10,7 @@ import qs.modules.launcher
 import qs.modules.quick
 import qs.modules.calendar
 import qs.services
+import qs.widgets
 
 // Composición completa de UNA pantalla como Item (usada por la vista previa).
 // En Hyprland real las mismas piezas van en ventanas layer-shell (ScreenShell).
@@ -20,11 +22,21 @@ Item {
     DesktopLayer {
         anchors.fill: parent
         m: met
-        reserveLeft: met.railVisible ? met.railW + met.margin : 0
-        reserveBottom: met.railVisible ? 0 : met.dockH + met.margin
+        reserveBottom: met.dockH + met.margin
+    }
+    // vista previa: SUSEJ_DEMO_FS=1 simula una ventana en pantalla completa (barra y dock ocultos);
+    // SUSEJ_DEMO_FS=reveal, además, la barra mostrada encima (como al tocar el borde o Super+Esc)
+    readonly property string demoFs: Quickshell.env("SUSEJ_DEMO_FS") || ""
+    Rectangle {
+        visible: s.demoFs !== ""
+        anchors.fill: parent
+        color: "#16181d"
+        Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: 38; color: "#23262d" }
+        Txt { anchors.centerIn: parent; text: "Ventana en pantalla completa (Super + F)"; font.pixelSize: 22; color: "#9aa0ad" }
     }
     Bar {
         id: bar
+        visible: s.demoFs === "" || s.demoFs === "reveal"
         m: met
         anchors { top: parent.top; left: parent.left; right: parent.right; margins: met.margin }
         onStatsClicked: ShellState.toggle("sysmon")
@@ -32,19 +44,10 @@ Item {
         onBellClicked: ShellState.toggle("notifs")
         onQuickClicked: ShellState.toggle("quick")
     }
-    SideDock {
-        id: sideDock
-        visible: met.railVisible
-        m: met
-        x: met.margin
-        maxH: s.height - met.barH - 3 * met.margin
-        // centrado en la pantalla, como en Hyprland (anclado solo a la izquierda), sin tocar la barra
-        y: Math.max(bar.y + bar.height + met.margin, (s.height - height) / 2)
-    }
-    property alias sideDock: sideDock
     Dock {
-        visible: !met.railVisible            // un solo dock
+        visible: s.demoFs === ""
         m: met
+        maxW: s.width - 2 * met.margin
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: met.margin }
     }
 

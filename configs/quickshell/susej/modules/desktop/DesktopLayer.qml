@@ -45,7 +45,7 @@ Item {
     // espacio que ocupa el panel abierto (arriba a la derecha o sobre el dock): el reloj se aparta
     readonly property int panelW: ["quick", "notifs", "calendar", "sysmon"].indexOf(ShellState.panel) >= 0
         ? Math.min(width * 0.6, (m.compact ? 330 : m.c(0, 360, 390)) + 2 * m.margin) : 0
-    readonly property int panelH: ShellState.powerOpen && !m.railVisible ? Power.actions.length * Math.max(28, m.c(28, 32, 36)) + 40 : 0
+    readonly property int panelH: ShellState.powerOpen ? Power.actions.length * Math.max(28, m.c(28, 32, 36)) + 40 : 0
 
     BigClock {
         m: d.m

@@ -47,6 +47,9 @@ Singleton {
     PanelIpc { name: "notifs" }         // Super+N
     PanelIpc { name: "sysmon" }         // Super+M
     PanelIpc { name: "power" }          // Super+X
+    // Super+Esc: en pantalla completa, muestra / oculta la barra (sin efecto fuera de ella)
+    property bool barReveal: false
+    IpcHandler { target: "bar"; function toggle(): void { st.barReveal = !st.barReveal; } }
     IpcHandler { target: "sysmondesk"; function toggle(): void { Settings.toggleSysmon(); } }   // Super+Shift+M
 
     // Super+Tab: abre la vista de ventanas; si ya está abierta, pasa a la siguiente

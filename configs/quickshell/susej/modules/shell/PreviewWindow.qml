@@ -42,10 +42,9 @@ FloatingWindow {
         interval: 300
         onTriggered: {
             if (demo !== "appmenu") { ShellState.panel = demo; return; }
-            var it = Apps.resolve([Config.dockSlots[2]])[0];
+            var it = Apps.resolve([Config.dockSlots[3]])[0];   // Terminal
             if (!it) return;
-            var sd = surface.sideDock;           // con dock lateral: altura del 4.º icono (Terminal)
-            ShellState.openAppMenu(it, surface.metrics.railVisible ? sd.pad + 3 * (sd.cellH + sd.spacing) + sd.cellH / 2 : surface.width / 2);
+            ShellState.openAppMenu(it, surface.width / 2);
         }
     }
     // SUSEJ_DEMO=notif → 3 avisos de prueba;  notifcenter → avisos + centro abierto;  dnd → centro con «No molestar»

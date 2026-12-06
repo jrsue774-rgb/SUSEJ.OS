@@ -23,6 +23,32 @@ Scope {
     // tamaño LÓGICO de la pantalla (Hyprland ya aplica la escala)
     Metrics { id: met; w: sc.modelData.width; h: sc.modelData.height }
 
+    // ---- pantalla completa (Super+F): barra y dock se ocultan y no reservan espacio.
+    // La barra reaparece (por encima de la ventana) al llevar el cursor al borde superior o con
+    // Super+Esc; el dock, solo si se abre su menú (energía, menú de app). Al salir, todo vuelve.
+    readonly property var hmon: Apps.hypr ? Hyprland.monitorFor(sc.modelData) : null
+    readonly property bool fs: !!(hmon && hmon.activeWorkspace && hmon.activeWorkspace.hasFullscreen)
+    property bool hoverShown: false
+    readonly property bool barShown: !fs || hoverShown || (sc.focusedScreen && (ShellState.barReveal || ShellState.panel !== ""))
+    readonly property bool dockShown: !fs || (sc.focusedScreen && (ShellState.powerOpen || ShellState.appMenuOpen))
+    onFsChanged: { hoverShown = false; if (!fs) ShellState.barReveal = false; }
+    Timer { id: hideBar; interval: 700; onTriggered: sc.hoverShown = false }
+
+    // franja de 2 px en el borde superior, solo en pantalla completa con la barra oculta
+    LazyLoader {
+      active: sc.fs && !sc.barShown
+      PanelWindow {
+        screen: sc.modelData
+        WlrLayershell.namespace: "susej-bar-edge"
+        WlrLayershell.layer: WlrLayer.Overlay
+        exclusionMode: ExclusionMode.Ignore
+        anchors { top: true; left: true; right: true }
+        implicitHeight: 2
+        color: "transparent"
+        MouseArea { anchors.fill: parent; hoverEnabled: true; onEntered: { hideBar.stop(); sc.hoverShown = true; } }
+      }
+    }
+
     PanelWindow {
         screen: sc.modelData
         WlrLayershell.layer: WlrLayer.Background
@@ -33,18 +59,21 @@ Scope {
         DesktopLayer {
             anchors.fill: parent
             m: met
-            reserveLeft: met.railVisible ? met.railW + met.margin : 0
-            reserveBottom: met.railVisible ? 0 : met.dockH + met.margin
+            reserveBottom: met.dockH + met.margin
         }
     }
 
     PanelWindow {
         screen: sc.modelData
         WlrLayershell.namespace: "susej-bar"
+        visible: sc.barShown
+        WlrLayershell.layer: sc.fs ? WlrLayer.Overlay : WlrLayer.Top
         anchors { top: true; left: true; right: true }
         implicitHeight: met.barH + met.margin
-        exclusiveZone: met.barH + met.margin
+        exclusiveZone: sc.fs ? 0 : met.barH + met.margin
         color: "transparent"
+        // mostrada al tocar el borde: se oculta al apartar el cursor (si no hay panel abierto)
+        HoverHandler { onHoveredChanged: if (hovered) hideBar.stop(); else if (sc.hoverShown) hideBar.restart() }
         Bar {
             m: met
             anchors { fill: parent; topMargin: met.margin; leftMargin: met.margin; rightMargin: met.margin }
@@ -57,37 +86,25 @@ Scope {
 
     PanelWindow {
         screen: sc.modelData
-        visible: !met.railVisible            // un solo dock: el inferior solo si no cabe el lateral
         WlrLayershell.namespace: "susej-dock"
+        visible: sc.dockShown
+        WlrLayershell.layer: sc.fs ? WlrLayer.Overlay : WlrLayer.Top
         // teclado solo con el menú de energía o de app abierto (Esc, flechas); al cerrarlo se suelta
         WlrLayershell.keyboardFocus: dock.popupOpen && sc.focusedScreen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         anchors { bottom: true; left: true; right: true }
         implicitHeight: dock.implicitHeight + met.margin
-        exclusiveZone: met.dockH + met.margin
+        exclusiveZone: sc.fs ? 0 : met.dockH + met.margin
         color: "transparent"
         mask: Region { item: dock.popupOpen ? dock : dock.body }
         Dock {
             id: dock
             m: met
             focus: true
+            maxW: sc.modelData.width - 2 * met.margin
             anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: met.margin }
         }
     }
 
-    PanelWindow {
-        screen: sc.modelData
-        visible: met.railVisible
-        WlrLayershell.namespace: "susej-rail"
-        WlrLayershell.keyboardFocus: rail.popupOpen && sc.focusedScreen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-        anchors { left: true }
-        margins.left: met.margin
-        implicitWidth: rail.implicitWidth
-        implicitHeight: rail.implicitHeight
-        exclusiveZone: met.railW + met.margin
-        color: "transparent"
-        mask: Region { item: rail.popupOpen ? rail : rail.body }
-        SideDock { id: rail; m: met; focus: true; maxH: sc.modelData.height - met.barH - 3 * met.margin }
-    }
 
     // monitor desplegable, sobre las ventanas (Super+M; en compacto también desde la barra)
     LazyLoader {
@@ -95,7 +112,7 @@ Scope {
       PanelWindow {
         screen: sc.modelData
         WlrLayershell.namespace: "susej-sysmon"
-        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.layer: sc.fs ? WlrLayer.Overlay : WlrLayer.Top
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
         anchors { top: true; right: true }
         margins { top: met.gap; right: met.margin }
@@ -163,7 +180,7 @@ Scope {
       PanelWindow {
         screen: sc.modelData
         WlrLayershell.namespace: "susej-quick"
-        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.layer: sc.fs ? WlrLayer.Overlay : WlrLayer.Top
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
         anchors { top: true; right: true }
         margins { top: met.gap; right: met.margin }
@@ -188,7 +205,7 @@ Scope {
       PanelWindow {
         screen: sc.modelData
         WlrLayershell.namespace: "susej-calendar"
-        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.layer: sc.fs ? WlrLayer.Overlay : WlrLayer.Top
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
         anchors { top: true; right: true }
         margins { top: met.gap; right: met.margin }
@@ -206,7 +223,7 @@ Scope {
       PanelWindow {
         screen: sc.modelData
         WlrLayershell.namespace: "susej-notifcenter"
-        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.layer: sc.fs ? WlrLayer.Overlay : WlrLayer.Top
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
         anchors { top: true; right: true }
         margins { top: met.gap; right: met.margin }

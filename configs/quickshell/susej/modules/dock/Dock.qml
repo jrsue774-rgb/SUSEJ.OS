@@ -9,17 +9,19 @@ import qs.widgets
 Item {
     id: dock
     required property var m
-    readonly property bool powerOpen: ShellState.powerOpen && !m.railVisible
-    readonly property bool menuOpen: ShellState.appMenuOpen && !m.railVisible
+    readonly property bool powerOpen: ShellState.powerOpen
+    readonly property bool menuOpen: ShellState.appMenuOpen
     // hay algo flotando sobre el dock (la ventana debe aceptar clics en toda su área)
     readonly property bool popupOpen: powerOpen || menuOpen
 
     readonly property var pinned: {
         var slots = Config.dockSlots.slice();
-        if (!m.railVisible) slots.push({ action: "power" });   // sin dock lateral, energía va aquí
+        slots.push({ action: "power", label: "Energía" });     // energía, siempre al final
         return Apps.resolve(slots);
     }
-    readonly property var extra: Apps.extraRunning(pinned.map(function (i) { return i.entry; }))
+    property int maxW: 100000                  // ancho disponible: las apps abiertas que no caben se omiten
+    readonly property var extraAll: Apps.extraRunning(pinned.map(function (i) { return i.entry; }))
+    readonly property var extra: extraAll.slice(0, Math.max(0, Math.floor((maxW - 2 * m.dockPad - m.cpx(14) - pinned.length * cell) / cell)))
     readonly property var items: pinned.concat(extra)
     property int hoverIndex: -1
 
