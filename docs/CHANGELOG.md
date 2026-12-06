@@ -339,3 +339,6 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 - Con un color elegido, `matugen color hex <color>` genera la paleta completa y se aplica con las mismas reglas de legibilidad que la del fondo: acento, bordes, resaltados, cristal y texto de barra, dock y paneles, sea cual sea el fondo. El texto blanco sobre el acento queda en 4,5:1, por eso amarillo y naranja se oscurecen al rellenar botones (en bordes se ven más vivos).
 - Elegir un tema en el panel de temas, o activar los colores del fondo, quita el acento fijo.
 - Vista previa: `SUSEJ_DEMO=quick SUSEJ_DEMO_QUICK=apariencia` abre Controles rápidos en Apariencia. Capturas 1366×768: `docs/capturas/acento-1366x768-*.png` (verde, amarillo, verde sobre el fondo rojo, naranja sobre el fondo azul, automático).
+
+## 2026-12-06 — ISO de prueba -shell0.6 (todos los cambios)
+- `out/susej-2026.12.06-shell0.6-x86_64.iso`, 2 119 729 152 bytes, sha256 `7de14a7168a92402fcb04a4f3e17fa620c8dd35b0e99bf3e66a1ae7d09430e70`, igual en `susej_compartido`; `airootfs.sfs` coincide con su sha512 y la shell de la ISO es idéntica a `configs/`. Incluye lo de `-shell0.5` + monitor ocultable, un solo dock, fondos anime con filtro de 7 colores y selector de acento. Una construcción anterior se detuvo a petición del usuario sin dejar montajes. **Pendiente: prueba en VM y laptop.**
