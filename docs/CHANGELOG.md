@@ -348,3 +348,6 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 - **Tamaños** (un poco menores, legibles): barra 38→35 px (grande), 34→31 (mediana), 30→28 (compacta); texto de barra 14,5→14, 14→13,5, 13,5→13; iconos de barra −1 px; iconos del dock 40→36, 34→31, 28→26.
 - **Pantalla completa** (Super+F, sin cambios): con una ventana en pantalla completa la barra y el dock se ocultan y no reservan espacio. La barra reaparece encima al tocar el borde superior o con **Super+Esc** (tecla antes libre; Esc solo no se usa). El dock aparece si se abre su menú (Super+X). Paneles abiertos en pantalla completa, por encima. Al salir, todo vuelve.
 - `--verify-config` correcto en PC y VM. Capturas (vista previa, pantalla completa simulada con `SUSEJ_DEMO_FS`): `docs/capturas/v07-*.png`. El ocultado real con Hyprland, pendiente de la VM. ISO no construida (a la espera del usuario).
+
+## 2026-12-06 — ISO de prueba -shell0.7
+- `out/susej-2026.12.06-shell0.7-x86_64.iso`, 2 119 729 152 bytes, sha256 `f43c7dc2f772998013450fae3c7463f9dc51953da24c8cc6b6238eda87b2cde0`, igual en `susej_compartido`; `airootfs.sfs` coincide con su sha512 y la shell es idéntica a `configs/`. `-shell0.6` + dock único abajo, barra y dock algo menores y pantalla completa con barra oculta (borde superior / Super+Esc). **Pendiente: prueba en VM y laptop.**
