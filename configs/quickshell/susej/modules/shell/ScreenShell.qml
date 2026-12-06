@@ -34,7 +34,7 @@ Scope {
             anchors.fill: parent
             m: met
             reserveLeft: met.railVisible ? met.railW + met.margin : 0
-            reserveBottom: met.dockH + met.margin
+            reserveBottom: met.railVisible ? 0 : met.dockH + met.margin
         }
     }
 
@@ -57,6 +57,7 @@ Scope {
 
     PanelWindow {
         screen: sc.modelData
+        visible: !met.railVisible            // un solo dock: el inferior solo si no cabe el lateral
         WlrLayershell.namespace: "susej-dock"
         // teclado solo con el menú de energía o de app abierto (Esc, flechas); al cerrarlo se suelta
         WlrLayershell.keyboardFocus: dock.popupOpen && sc.focusedScreen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -77,15 +78,15 @@ Scope {
         screen: sc.modelData
         visible: met.railVisible
         WlrLayershell.namespace: "susej-rail"
-        WlrLayershell.keyboardFocus: rail.powerOpen && sc.focusedScreen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        WlrLayershell.keyboardFocus: rail.popupOpen && sc.focusedScreen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         anchors { left: true }
         margins.left: met.margin
         implicitWidth: rail.implicitWidth
         implicitHeight: rail.implicitHeight
         exclusiveZone: met.railW + met.margin
         color: "transparent"
-        mask: Region { item: rail.powerOpen ? rail : rail.body }
-        SideDock { id: rail; m: met; focus: true }
+        mask: Region { item: rail.popupOpen ? rail : rail.body }
+        SideDock { id: rail; m: met; focus: true; maxH: sc.modelData.height - met.barH - 3 * met.margin }
     }
 
     // monitor desplegable, sobre las ventanas (Super+M; en compacto también desde la barra)

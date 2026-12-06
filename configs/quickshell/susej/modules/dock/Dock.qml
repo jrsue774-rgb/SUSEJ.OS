@@ -10,7 +10,7 @@ Item {
     id: dock
     required property var m
     readonly property bool powerOpen: ShellState.powerOpen && !m.railVisible
-    readonly property bool menuOpen: ShellState.appMenuOpen
+    readonly property bool menuOpen: ShellState.appMenuOpen && !m.railVisible
     // hay algo flotando sobre el dock (la ventana debe aceptar clics en toda su área)
     readonly property bool popupOpen: powerOpen || menuOpen
 

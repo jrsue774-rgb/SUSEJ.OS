@@ -28,6 +28,9 @@ Singleton {
         { apps: ["kitty", "org.kde.konsole", "foot", "Alacritty"], label: "Terminal" },
         { apps: ["firefox", "chromium", "brave-browser", "org.mozilla.firefox"], label: "Navegador" },
         { apps: ["steam", "net.lutris.Lutris", "com.heroicgameslauncher.hgl"], label: "Juegos" },
+        { apps: ["code", "code-oss", "codium", "org.kde.kate", "org.gnome.TextEditor"], label: "Editor" },
+        { apps: ["spotify", "org.gnome.Rhythmbox3", "io.bassi.Amberol", "mpv", "vlc"], label: "Música" },
+        { action: "trash", label: "Papelera" },
         { action: "power", label: "Energía" }
     ]
 

@@ -66,6 +66,17 @@ Item {
             anchors.centerIn: parent
             spacing: m.barSpace
 
+            // medianas/grandes: mostrar / ocultar el monitor del sistema fijo (igual que Super+Shift+M)
+            Rectangle {
+                visible: !m.compact
+                Layout.preferredHeight: m.barH - 10; Layout.preferredWidth: Layout.preferredHeight
+                radius: height / 2
+                color: monMa.containsMouse || Settings.sysmonShown ? Theme.glassHi : "transparent"
+                border.width: Settings.sysmonShown ? 1 : 0
+                border.color: Theme.strokeHi
+                Ico { anchors.centerIn: parent; name: "pulse"; font.pixelSize: m.barIcon; color: Settings.sysmonShown ? Theme.accent : Theme.textDim }
+                Clickable { id: monMa; anchors.fill: parent; onClicked: Settings.toggleSysmon() }
+            }
             // medianas/grandes: CPU, RAM y temperatura por separado
             StatChip { visible: !m.compact; m: bar.m; icon: "cpu"; label: "CPU"; value: bar.pct(Stats.cpu) }
             StatChip { visible: !m.compact; m: bar.m; icon: "ram"; label: "RAM"; value: bar.pct(Stats.mem) }

@@ -8,7 +8,8 @@ import Quickshell.Io
 //   dynamicColors  true = colores del fondo (Matugen) · false = tema fijo SUSEJ
 //   clockLang      "es" (por defecto), "en", "ja", "zh" — idioma del día y la fecha
 //   clockStyle     "fino" (por defecto), "negrita" o "geometrico"
-//   sysmonShown    monitor fijo del escritorio visible (pantallas medianas y grandes); Super+Shift+M
+//   sysmonShown    monitor fijo del escritorio visible (medianas y grandes; por defecto no): Super+Shift+M,
+//                  botón de la barra o X del panel
 //   clockAccent    reloj «Geométrico» en el color de acento (por defecto, el del texto)
 Singleton {
     id: root
@@ -22,7 +23,7 @@ Singleton {
     property bool clockAccent: false
     property string clockStyle: "fino"
     property int autoLock: 0               // minutos sin uso para bloquear; 0 = nunca
-    property bool sysmonShown: true
+    property bool sysmonShown: false     // por defecto oculto
     property bool welcomed: false          // la app de bienvenida ya se mostró
     property bool loaded: false
 
@@ -70,7 +71,7 @@ Singleton {
                 root.welcomed = o.welcomed === true;
                 if ([0, 5, 10, 30].indexOf(o.autoLock) >= 0) root.autoLock = o.autoLock;
                 root.clockAccent = o.clockAccent === true;
-                root.sysmonShown = o.sysmonShown !== false;
+                root.sysmonShown = o.sysmonShown === true;
                 var cp = o.clockPos;
                 if (cp && cp.x >= 0 && cp.x <= 1 && cp.y >= 0 && cp.y <= 1) root.clockPos = { x: cp.x, y: cp.y };
                 if (["es", "en", "ja", "zh"].indexOf(o.clockLang) >= 0) root.clockLang = o.clockLang;

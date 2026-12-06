@@ -35,6 +35,8 @@ Item {
         anchors { right: parent.right; rightMargin: m.margin; top: parent.top; topMargin: d.reserveTop + m.gap }
         sourceComponent: SysMonPanel {
             m: d.m
+            hideable: true
+            onHideRequested: Settings.toggleSysmon()
             width: implicitWidth
             maxHeight: d.height - d.reserveTop - d.reserveBottom - 2 * m.gap
         }

@@ -15,6 +15,8 @@ Glass {
     property bool closable: false
     property bool showProcs: false
     signal closeRequested()
+    property bool hideable: false        // monitor fijo del escritorio: X para ocultarlo (se recuerda)
+    signal hideRequested()
 
     radius: m.radius
     implicitWidth: m.wide ? m.px(350) : m.px(300)
@@ -49,8 +51,15 @@ Glass {
             // cabecera
             RowLayout {
                 Layout.fillWidth: true
+                spacing: m.px(10)
                 Ico { name: "pulse"; font.pixelSize: m.iconSz; color: Theme.accent }
                 Txt { text: "Monitor del sistema"; font.pixelSize: m.fsLg; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                Ico {   // ocultar el monitor fijo
+                    visible: panel.hideable && !panel.closable
+                    name: "close"
+                    font.pixelSize: m.iconSz - 2; color: hideMa.containsMouse ? Theme.text : Theme.textDim
+                    Clickable { id: hideMa; anchors.fill: parent; anchors.margins: -8; onClicked: panel.hideRequested() }
+                }
                 Ico {
                     name: panel.closable ? "close" : (panel.showProcs ? "chevDown" : "chevRight")
                     font.pixelSize: m.iconSz - 2; color: hdr.containsMouse ? Theme.text : Theme.textDim

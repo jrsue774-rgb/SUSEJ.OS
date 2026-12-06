@@ -63,10 +63,9 @@ QtObject {
     readonly property int dockH:    dockIcon + 2 * dockPad
     readonly property int tipRoom:  c(34, 34, 40)                       // espacio para etiqueta/zoom
 
-    // dock lateral: con etiquetas en «wide»; solo iconos en «medium» si hay altura;
-    // oculto en «compact» y en pantallas medianas bajas (1366×768): sus funciones
-    // (energía incluida) pasan al dock inferior.
-    readonly property bool railVisible: wide || (medium && h >= 800)
+    // UN SOLO DOCK: el lateral izquierdo siempre que quepa (alto ≥ 700; con etiquetas en «wide»,
+    // solo iconos en las demás). Donde no cabe (800×600, 1024×600) se usa solo el dock inferior.
+    readonly property bool railVisible: h >= 700
     readonly property bool railLabels:  wide
     readonly property int railIcon: c(24, 28, 32)
     readonly property int railW:    railLabels ? cpx(72) : railIcon + cpx(18)

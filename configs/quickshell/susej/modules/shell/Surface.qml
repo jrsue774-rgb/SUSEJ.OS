@@ -21,7 +21,7 @@ Item {
         anchors.fill: parent
         m: met
         reserveLeft: met.railVisible ? met.railW + met.margin : 0
-        reserveBottom: met.dockH + met.margin
+        reserveBottom: met.railVisible ? 0 : met.dockH + met.margin
     }
     Bar {
         id: bar
@@ -33,13 +33,17 @@ Item {
         onQuickClicked: ShellState.toggle("quick")
     }
     SideDock {
+        id: sideDock
         visible: met.railVisible
         m: met
         x: met.margin
-        // centrado en el hueco entre barra y dock
-        y: bar.y + bar.height + Math.max(met.gap, (s.height - bar.y - bar.height - met.dockH - met.margin - height) / 2)
+        maxH: s.height - met.barH - 3 * met.margin
+        // centrado en la pantalla, como en Hyprland (anclado solo a la izquierda), sin tocar la barra
+        y: Math.max(bar.y + bar.height + met.margin, (s.height - height) / 2)
     }
+    property alias sideDock: sideDock
     Dock {
+        visible: !met.railVisible            // un solo dock
         m: met
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: met.margin }
     }
