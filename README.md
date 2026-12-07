@@ -41,3 +41,21 @@ de Arch. No pongas una contraseña débil a `root` si está conectada a una red.
 [Código y recursos de terceros](configs/quickshell/susej/THIRD-PARTY.md)
 
 La versión anterior al reinicio del 1 de diciembre de 2026 está en la etiqueta `v0-anterior`.
+
+## Licencia
+Copyright © 2026 Proyecto SUSEJ.
+
+SUSEJ es software libre: puedes redistribuirlo y modificarlo bajo los términos de la
+**GNU General Public License, versión 3 o (a tu elección) cualquier versión posterior**
+(`SPDX-License-Identifier: GPL-3.0-or-later`). Se distribuye SIN NINGUNA GARANTÍA. Texto completo: [LICENSE](LICENSE).
+
+Lo que cubre: lo propio de SUSEJ (la shell en `configs/`, los scripts, la configuración y el perfil de la ISO).
+Cada programa incluido en la ISO (Linux, Hyprland, Firefox…) conserva su propia licencia.
+
+Excepciones:
+- **Fondos de pantalla** de SUSEJ (`configs/quickshell/susej/assets/wallpapers/`, `assets/wallpapers/`): CC0, dominio público.
+- **Nombre y logotipo de SUSEJ** (`susej-logo.svg`, `susej-logo.png`): no están cubiertos por la GPL. Se pueden
+  usar para referirse al proyecto oficial; las versiones modificadas deben usar otro nombre y otro logo para no
+  presentarse como SUSEJ oficial.
+- **Código y recursos de terceros** (fuentes OFL, código MIT de MC-shell, datos de Open-Meteo…): sus licencias, en
+  [THIRD-PARTY.md](configs/quickshell/susej/THIRD-PARTY.md).

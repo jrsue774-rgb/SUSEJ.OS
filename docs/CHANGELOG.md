@@ -351,3 +351,8 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 
 ## 2026-12-06 — ISO de prueba -shell0.7
 - `out/susej-2026.12.06-shell0.7-x86_64.iso`, 2 119 729 152 bytes, sha256 `f43c7dc2f772998013450fae3c7463f9dc51953da24c8cc6b6238eda87b2cde0`, igual en `susej_compartido`; `airootfs.sfs` coincide con su sha512 y la shell es idéntica a `configs/`. `-shell0.6` + dock único abajo, barra y dock algo menores y pantalla completa con barra oculta (borde superior / Super+Esc). **Pendiente: prueba en VM y laptop.**
+
+## 2026-12-07 — Licencia del proyecto: GPL-3.0-or-later
+- Decidido por el usuario. `LICENSE` con el texto oficial de la GPL-3.0 (copia literal del paquete `licenses` de Arch, `/usr/share/licenses/spdx/GPL-3.0-or-later.txt`).
+- `README.md`: sección «Licencia» (Copyright © 2026 Proyecto SUSEJ). Excepciones: los fondos siguen en CC0; el nombre y el logo de SUSEJ no los cubre la GPL (las versiones modificadas deben usar otro nombre y logo); lo de terceros conserva su licencia (`THIRD-PARTY.md`, que ahora remite a `LICENSE`).
+- La ISO `-shell0.7` no lleva aún el archivo `LICENSE`: entrará en la próxima ISO.

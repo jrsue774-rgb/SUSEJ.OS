@@ -1,3 +1,5 @@
+> SUSEJ se distribuye bajo **GPL-3.0-or-later** (ver `LICENSE` en la raíz del proyecto). Esta lista recoge lo que viene de terceros y conserva su propia licencia.
+
 # Código y recursos de terceros en susej-shell
 
 | Origen | Licencia | Uso en SUSEJ |
