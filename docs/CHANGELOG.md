@@ -356,3 +356,6 @@ Comprobado en el sistema construido de `-shell0.2`; las causas en la VM de prueb
 - Decidido por el usuario. `LICENSE` con el texto oficial de la GPL-3.0 (copia literal del paquete `licenses` de Arch, `/usr/share/licenses/spdx/GPL-3.0-or-later.txt`).
 - `README.md`: sección «Licencia» (Copyright © 2026 Proyecto SUSEJ). Excepciones: los fondos siguen en CC0; el nombre y el logo de SUSEJ no los cubre la GPL (las versiones modificadas deben usar otro nombre y logo); lo de terceros conserva su licencia (`THIRD-PARTY.md`, que ahora remite a `LICENSE`).
 - La ISO `-shell0.7` no lleva aún el archivo `LICENSE`: entrará en la próxima ISO.
+
+## 2026-12-07 — README al día para subir a GitHub
+- Versión actual (`-shell0.7`, tamaño y SHA-256), «Qué incluye» según lo actual (un solo dock, monitor oculto, acento, pantalla completa, lupa, fondos), «Estado» (audio y franjas abiertos, sin instalador propio, requisitos sin medir) y capturas recientes. Enlaces a capturas comprobados.
